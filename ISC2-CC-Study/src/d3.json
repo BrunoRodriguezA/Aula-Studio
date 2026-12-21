@@ -1,0 +1,593 @@
+{
+  "sources": {
+    "controls": [
+      "NIST · Controles",
+      "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+    ],
+    "auth": [
+      "NIST · Autenticación",
+      "https://csrc.nist.gov/pubs/sp/800/63/b/4/final"
+    ],
+    "fed": [
+      "NIST · Federación",
+      "https://csrc.nist.gov/pubs/sp/800/63/c/4/final"
+    ]
+  },
+  "lessons": {
+    "12": {
+      "definition": "El identity lifecycle abarca desde el alta de una identidad hasta su retirada. Provisioning crea cuentas y asigna permisos. Cuando cambia el trabajo, también deben cambiar los permisos efectivos.",
+      "deeper": [
+        "Una persona puede tener una única cuenta de directorio y muchos caminos de acceso. A los grupos de AD se suman concesiones directas en aplicaciones, roles heredados y permisos temporales. Retirar un grupo elimina solo uno de esos caminos.",
+        "Privilege creep aparece cuando los permisos se acumulan con cada traslado. Para detectarlo, compara lo que la persona puede hacer hoy con lo necesario en su puesto actual. Revisa también combinaciones que le permitan controlar una operación completa.",
+        "Una herramienta de Identity Governance and Administration (IGA) puede relacionar altas de RR. HH., roles y certificaciones de acceso. El directorio mantiene cuentas y grupos. El responsable del recurso valida qué permisos tienen sentido para el trabajo."
+      ],
+      "scenario": [
+        "Una analista pasa de registrar proveedores a aprobar facturas. RR. HH. actualiza el puesto y el flujo le concede el nuevo rol. Conserva acceso de edición a proveedores por pertenecer a un grupo regional.",
+        "El responsable examina el acceso efectivo en el ERP, retira la pertenencia antigua y valida que puede aprobar facturas sin alterar datos bancarios. El flujo de traslados pasa a comprobar permisos residuales antes de cerrar cada ticket."
+      ],
+      "vocab": [
+        [
+          "change of duties",
+          "cambio de funciones"
+        ],
+        [
+          "inherited permissions",
+          "permisos heredados"
+        ],
+        [
+          "accumulation of privileges",
+          "acumulación de privilegios"
+        ],
+        [
+          "no longer required",
+          "que ya no se necesita"
+        ]
+      ],
+      "refs": [
+        "controls"
+      ],
+      "question": {
+        "key": "B",
+        "q": "An employee transfers to finance. The old role was removed, but a nested group still allows vendor changes. Which control would BEST prevent similar issues during future transfers?",
+        "options": [
+          "Require a fresh sign-in after updating the employee record.",
+          "Match effective access to the new job during each transfer.",
+          "Review direct role assignments at the end of each quarter.",
+          "Require manager approval before assigning the new finance role."
+        ],
+        "why": [
+          "Renovar la sesión aplica los permisos vigentes. El grupo anidado sigue concediendo el acceso anterior.",
+          "El control examina todos los caminos de autorización en el momento del cambio y permite retirar los que sobran.",
+          "Además del retraso, la revisión se limita a asignaciones directas. El acceso residual procede de un grupo heredado.",
+          "Aprobar el alta del rol nuevo deja sin revisar qué permisos arrastra la persona."
+        ]
+      },
+      "compare": {
+        "title": "Dónde está el problema",
+        "rows": [
+          [
+            "Provisioning",
+            "Crea la cuenta o concede los permisos aprobados."
+          ],
+          [
+            "Privilege creep",
+            "Se acumulan permisos antiguos todavía utilizables."
+          ],
+          [
+            "Access review",
+            "Se comprueba si el acceso efectivo sigue justificado."
+          ],
+          [
+            "Deprovisioning",
+            "Se retiran cuentas o autorizaciones."
+          ]
+        ]
+      }
+    },
+    "13": {
+      "definition": "Un access control model determina de dónde sale la autoridad para permitir una acción. Fíjate en quién decide y qué información usa el sistema para decidir.",
+      "deeper": [
+        "En discretionary access control (DAC), el dueño autorizado decide con quién comparte. En mandatory access control (MAC), una política central impone restricciones como etiquetas y habilitaciones que el dueño no puede saltarse.",
+        "Role-based access control (RBAC) agrupa permisos por función. Attribute-based access control (ABAC) evalúa propiedades del sujeto, del recurso, de la operación o del entorno. Un producto puede combinar varios modelos. Localiza la regla concreta que pregunta el enunciado."
+      ],
+      "scenario": [
+        "En un hospital, el rol de enfermería habilita la aplicación. Una regla adicional comprueba que la planta del paciente coincide con la asignación del profesional durante su turno.",
+        "Al acabar el turno, la misma cuenta conserva el rol pero pierde acceso a esa historia. El cambio entre ambas decisiones se explica por la hora y la asignación, aunque nadie haya editado el rol."
+      ],
+      "vocab": [
+        [
+          "at the owner's discretion",
+          "a criterio del propietario"
+        ],
+        [
+          "centrally enforced",
+          "impuesto de forma centralizada"
+        ],
+        [
+          "based on job duties",
+          "según las funciones del puesto"
+        ],
+        [
+          "request context",
+          "contexto de la solicitud"
+        ]
+      ],
+      "refs": [
+        "controls"
+      ],
+      "question": {
+        "key": "D",
+        "q": "A project owner may invite colleagues to a repository. A separate rule blocks access unless the user's clearance covers the document label, even when the owner grants access. Which model BEST describes that overriding rule?",
+        "options": [
+          "Discretionary access control.",
+          "Role-based access control.",
+          "Rule-based filtering by network location.",
+          "Mandatory access control."
+        ],
+        "why": [
+          "Explica la invitación que decide el propietario. La pregunta se centra en el veto que prevalece sobre ella.",
+          "Un rol agrupa permisos por función. El caso describe una restricción obligatoria entre habilitación y etiqueta.",
+          "Una regla de red podría limitar el origen de la conexión, pero la decisión descrita depende de la sensibilidad del documento.",
+          "La política de etiquetas y habilitaciones se impone incluso al propietario. Overriding indica qué regla tiene prioridad."
+        ]
+      }
+    },
+    "14": {
+      "definition": "Authentication comprueba que controlas los autenticadores asociados a una cuenta. Multi-factor authentication (MFA) exige factores de categorías distintas. Single sign-on (SSO) permite reutilizar un inicio de sesión.",
+      "deeper": [
+        "Las categorías habituales son conocimiento, posesión y rasgo biométrico. Cuenta qué necesita demostrar la persona, no cuántas pantallas atraviesa. Una contraseña y una respuesta secreta siguen dependiendo de lo que sabe.",
+        "Un único dispositivo puede combinar factores si el autenticador exige activación local mediante PIN o biometría para usar una clave que posee. En cambio, que el sistema registre la ubicación como señal de riesgo no convierte por sí solo el inicio de sesión en MFA."
+      ],
+      "scenario": [
+        "Una VPN pregunta contraseña y PIN en dos formularios del mismo servidor. Auditoría pide dos factores. El equipo dibuja el flujo y observa que ambas respuestas se pueden memorizar.",
+        "En el nuevo flujo la persona presenta su contraseña y demuestra el control de una llave física registrada. El equipo comprueba también que el método de recuperación respeta la política para evitar una ruta alternativa más débil."
+      ],
+      "vocab": [
+        [
+          "something you possess",
+          "algo que posees"
+        ],
+        [
+          "knowledge factor",
+          "factor de conocimiento"
+        ],
+        [
+          "distinct factor types",
+          "tipos de factor diferentes"
+        ],
+        [
+          "additional verification step",
+          "paso adicional de verificación"
+        ]
+      ],
+      "refs": [
+        "auth"
+      ],
+      "question": {
+        "key": "A",
+        "q": "A portal already checks a password. Which additional requirement provides the STRONGEST evidence that a different authentication factor is being verified?",
+        "options": [
+          "Use a registered hardware security key.",
+          "Enter a separate PIN verified by the portal.",
+          "Answer two randomly selected enrollment questions.",
+          "Connect from a previously observed office network."
+        ],
+        "why": [
+          "La llave demuestra posesión de un autenticador asociado a la cuenta. Complementa el conocimiento de la contraseña.",
+          "El portal compara dos secretos memorizados. Aquí el PIN no activa un dispositivo físico.",
+          "Variar las preguntas dificulta anticiparlas, pero las respuestas siguen siendo conocimiento.",
+          "La red aporta contexto para valorar riesgo. Compartir ubicación con otros usuarios no acredita posesión de un autenticador."
+        ]
+      }
+    },
+    "26": {
+      "definition": "Identity proofing vincula una identidad declarada con una persona antes de entregarle credenciales. Una access review comprueba después si esa identidad debe conservar cada acceso.",
+      "deeper": [
+        "Durante el alta se distingue a la persona de otras, se valida la evidencia y se comprueba que pertenece al solicitante. Vincular un autenticador a la cuenta equivale a preparar el medio con el que se reconocerá en el futuro.",
+        "El día del acceso, authentication comprueba ese medio. Authorization decide qué acción se permite. Un usuario perfectamente autenticado puede conservar permisos injustificados, de ahí que el responsable de negocio deba revisarlos."
+      ],
+      "scenario": [
+        "Una consultora presenta documentación válida al incorporarse. El equipo comprueba que los documentos le pertenecen y registra una llave de seguridad. Recibe acceso al proyecto durante seis meses.",
+        "El proyecto termina antes. La llave todavía funciona porque la consultora sigue en la empresa. En la revisión, el dueño del proyecto retira ese acceso específico y conserva los del siguiente contrato."
+      ],
+      "vocab": [
+        [
+          "claim an identity",
+          "declarar una identidad"
+        ],
+        [
+          "validate evidence",
+          "validar las pruebas aportadas"
+        ],
+        [
+          "bind an authenticator",
+          "vincular un autenticador"
+        ],
+        [
+          "recertify access",
+          "ratificar que un acceso sigue justificado"
+        ]
+      ],
+      "refs": [
+        "controls"
+      ],
+      "question": {
+        "key": "C",
+        "q": "A contractor signs in with a valid security key. A project owner discovers that the contractor still has access to a closed engagement. Which activity MOST directly addresses the underlying authorization issue?",
+        "options": [
+          "Repeat the contractor's identity proofing.",
+          "Replace the contractor's security key.",
+          "Review and revoke unjustified project permissions.",
+          "Shorten the maximum duration of authenticated sessions."
+        ],
+        "why": [
+          "La identidad de la persona está establecida. Verificarla otra vez no examina la necesidad actual.",
+          "Cambiar la llave modifica cómo se autentica la persona y conserva las autorizaciones de la cuenta.",
+          "El responsable puede contrastar cada permiso con la actividad actual y retirar el acceso al proyecto finalizado.",
+          "La sesión terminaría antes, pero al volver a entrar la persona recuperaría los mismos permisos."
+        ]
+      },
+      "compare": {
+        "title": "Qué se comprueba",
+        "rows": [
+          [
+            "Proofing",
+            "¿La identidad declarada pertenece a esta persona?"
+          ],
+          [
+            "Authentication",
+            "¿Controla el autenticador de esa cuenta?"
+          ],
+          [
+            "Authorization",
+            "¿Puede realizar esta acción sobre este recurso?"
+          ],
+          [
+            "Recertification",
+            "¿Sigue necesitando este acceso?"
+          ]
+        ]
+      }
+    },
+    "45": {
+      "definition": "Joiner, mover, leaver (JML) convierte las altas, cambios y bajas de personal en acciones concretas sobre cuentas, permisos, sesiones y credenciales.",
+      "deeper": [
+        "El evento de RR. HH. inicia el proceso. Cada sistema conectado debe confirmar que aplicó la acción. Un flujo que termina con éxito en el directorio puede dejar pendientes aplicaciones externas que gestionan sus propias cuentas.",
+        "Al salir una persona, diferencia iniciar una sesión nueva de seguir usando una ya emitida. Algunas aplicaciones aceptan tokens hasta que caducan o se revocan. Revisa también las credenciales personales que una automatización pudiera estar usando."
+      ],
+      "scenario": [
+        "Al salir un técnico, AD bloquea su cuenta. Un informe del proveedor muestra actividad posterior desde una integración autorizada meses antes con un token personal.",
+        "El equipo revoca el token en el proveedor, comprueba los registros y migra la integración a una identidad de servicio con dueño. El proceso de baja incorpora confirmación del proveedor y una alerta si falta."
+      ],
+      "vocab": [
+        [
+          "upon termination",
+          "al finalizar la relación laboral"
+        ],
+        [
+          "revoke outstanding tokens",
+          "revocar tokens aún vigentes"
+        ],
+        [
+          "downstream application",
+          "aplicación que depende del sistema de origen"
+        ],
+        [
+          "orphaned account",
+          "cuenta sin responsable vigente"
+        ]
+      ],
+      "refs": [
+        "controls"
+      ],
+      "question": {
+        "key": "D",
+        "q": "A departing engineer's directory account was disabled on schedule. A SaaS provider confirms that a personal API token remains valid independently of the directory. Which action should the team take FIRST to remove that access?",
+        "options": [
+          "Force a directory password reset.",
+          "Remove the engineer from directory synchronization.",
+          "Invalidate the engineer's browser sessions at the identity provider.",
+          "Revoke the token at the SaaS provider and verify the result."
+        ],
+        "why": [
+          "El proveedor ha confirmado que el token se valida por separado. El cambio de contraseña no lo invalida.",
+          "Dejar de sincronizar una cuenta puede dejar el estado remoto como estaba. No retira el token ya emitido.",
+          "Cierra sesiones interactivas en el proveedor de identidad, pero el token de API sigue otra ruta.",
+          "El emisor controla la validez de esta credencial independiente. Comprobar el resultado cierra la baja efectiva."
+        ]
+      },
+      "compare": {
+        "title": "Qué queda activo",
+        "rows": [
+          [
+            "Disabled account",
+            "Impide nuevos accesos en el sistema que aplica el bloqueo."
+          ],
+          [
+            "Active session",
+            "Puede seguir siendo válida hasta su cierre o expiración."
+          ],
+          [
+            "Personal API token",
+            "Puede tener vigencia propia en el servicio que lo emitió."
+          ]
+        ]
+      }
+    },
+    "46": {
+      "definition": "Para elegir entre DAC, MAC, RBAC y ABAC, busca qué dato cambia el resultado de la solicitud. Una política puede usar el rol como un atributo entre varios.",
+      "deeper": [
+        "En ABAC se evalúa una proposición sobre una solicitud concreta. El sujeto tiene departamento y puesto, el recurso tiene propietario y sensibilidad, la acción puede ser leer o exportar, y el entorno aporta hora o estado del dispositivo.",
+        "RBAC resulta práctico para permisos estables por puesto. Crear un rol distinto para cada combinación de cliente, horario y dispositivo multiplica el mantenimiento. Una regla por atributos puede reevaluar esas condiciones sin cambiar el puesto de nadie."
+      ],
+      "scenario": [
+        "Dos analistas del mismo SOC tienen el rol de investigación. Solo pueden exportar alertas del cliente asignado desde un equipo gestionado y durante la guardia.",
+        "Una analista termina el turno con el portal abierto. Al pedir una nueva exportación, el servicio vuelve a comprobar hora, equipo y cliente. La denegación deja constancia de la condición incumplida para poder revisarla."
+      ],
+      "vocab": [
+        [
+          "at request time",
+          "en el momento de la solicitud"
+        ],
+        [
+          "managed endpoint",
+          "equipo gestionado"
+        ],
+        [
+          "provided that",
+          "siempre que se cumpla que"
+        ],
+        [
+          "regardless of role",
+          "independientemente del rol"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "A",
+        "q": "A firm grants analysts a common role. Export is allowed only when the analyst's assigned region matches the record's region and the device is compliant at request time. Which design BEST avoids creating a role for every combination?",
+        "options": [
+          "Evaluate user, data, and device attributes at export time.",
+          "Assign regional export roles during onboarding.",
+          "Allow each record owner to maintain an individual list of approved analysts.",
+          "Match fixed sensitivity labels to employee clearances."
+        ],
+        "why": [
+          "La comparación entre regiones y la postura actual del equipo encajan en una evaluación ABAC por solicitud.",
+          "Los roles regionales distinguen destinos, pero el estado del equipo puede cambiar después del alta.",
+          "DAC delega la concesión. La lista por sí sola no comprueba el dispositivo al exportar.",
+          "La habilitación puede limitar información sensible. Aquí se necesita correlacionar regiones y comprobar una condición dinámica."
+        ]
+      },
+      "compare": {
+        "title": "Pista decisiva del enunciado",
+        "rows": [
+          [
+            "DAC",
+            "El propietario elige a quién dar permiso."
+          ],
+          [
+            "MAC",
+            "Una política obligatoria impone etiquetas y habilitaciones."
+          ],
+          [
+            "RBAC",
+            "La función laboral determina un conjunto de permisos."
+          ],
+          [
+            "ABAC",
+            "Se combinan condiciones del sujeto, recurso, acción o entorno."
+          ]
+        ]
+      }
+    },
+    "47": {
+      "definition": "Single sign-on (SSO) permite entrar en varias aplicaciones tras autenticarse una vez. Federation permite a un servicio confiar en una declaración de identidad emitida por otra entidad. MFA describe los factores exigidos.",
+      "deeper": [
+        "El Identity Provider (IdP) autentica al usuario y comunica una declaración (assertion) al servicio que confía en él. El servicio verifica que procede del emisor esperado, que está destinada a él y que sigue vigente. Después aplica sus propios permisos.",
+        "Puedes tener SSO en una sola organización o usar federación con socios que exijan volver a autenticarse. Para distinguir los términos pregunta si el enunciado habla del número de inicios, de quién acredita la identidad o de cómo se demuestra."
+      ],
+      "scenario": [
+        "Una consultora entra en el portal de un cliente con su cuenta corporativa. Su empresa comprueba la contraseña y una llave. El cliente acepta la identidad y asigna acceso de lectura al contrato correspondiente.",
+        "Al abrir otra aplicación no vuelve a introducir credenciales. La confianza entre empresas explica la federación, la reutilización explica SSO y la llave junto con la contraseña explica MFA. Ninguno concede automáticamente acceso de edición."
+      ],
+      "vocab": [
+        [
+          "relying party",
+          "servicio que confía en la declaración"
+        ],
+        [
+          "identity assertion",
+          "declaración de identidad"
+        ],
+        [
+          "establish trust",
+          "establecer una relación de confianza"
+        ],
+        [
+          "sign in once",
+          "iniciar sesión una sola vez"
+        ]
+      ],
+      "refs": [
+        "auth",
+        "fed"
+      ],
+      "question": {
+        "key": "C",
+        "q": "A partner portal accepts assertions from a supplier's identity provider but requires a fresh authentication for each visit. Which capability is CLEARLY demonstrated by accepting those assertions?",
+        "options": [
+          "Single sign-on across partner applications.",
+          "Multi-factor authentication by the supplier.",
+          "Federated identity between the organizations.",
+          "Automated provisioning of local accounts."
+        ],
+        "why": [
+          "El portal exige una autenticación nueva. El caso no demuestra que una sesión se reutilice en otras aplicaciones.",
+          "El proveedor puede usar varios factores, pero se desconoce el método empleado.",
+          "El portal confía en declaraciones emitidas fuera de su propia organización. Esa relación define la federación.",
+          "Aceptar una declaración no demuestra que se creen cuentas locales. Podrían existir previamente."
+        ]
+      },
+      "compare": {
+        "title": "Tres preguntas distintas",
+        "rows": [
+          [
+            "SSO",
+            "¿Cuántas veces hay que iniciar sesión?"
+          ],
+          [
+            "Federation",
+            "¿De qué emisor acepta identidades el servicio?"
+          ],
+          [
+            "MFA",
+            "¿Cuántas categorías de factor se verifican?"
+          ],
+          [
+            "Authorization",
+            "¿Qué puede hacer la persona una vez identificada?"
+          ]
+        ]
+      }
+    },
+    "48": {
+      "definition": "Una service identity representa a un proceso, bot o aplicación. Necesita permisos limitados, un responsable humano y un momento de revisión o retirada, aunque ninguna persona inicie sesión con ella.",
+      "deeper": [
+        "Identifica qué acción exacta necesita cada integración. Una identidad por tarea permite distinguir en los registros quién leyó, quién decidió y quién ejecutó. Si un agente recomienda una acción y además la aprueba, se pierde el control independiente.",
+        "Interpreta las alertas según el tipo de identidad. Impossible travel compara conexiones geográficamente incompatibles para una persona. En un servicio distribuido, comprueba los nodos autorizados y la actividad esperada antes de atribuir el salto a un compromiso."
+      ],
+      "scenario": [
+        "Un asistente de XSOAR resume incidentes del SIEM. Solo necesita leer casos y guardar borradores. La cuenta heredada también puede cerrar incidentes y desactivar usuarios.",
+        "Se asigna una identidad de lectura y escritura de borradores. Un flujo independiente ejecuta medidas aprobadas. El dueño revisa permisos al cambiar el proyecto y valida las regiones donde debe aparecer actividad."
+      ],
+      "vocab": [
+        [
+          "non-human identity",
+          "identidad no humana"
+        ],
+        [
+          "service account owner",
+          "responsable de la cuenta de servicio"
+        ],
+        [
+          "approved workload",
+          "carga de trabajo autorizada"
+        ],
+        [
+          "standing privileges",
+          "privilegios permanentes"
+        ]
+      ],
+      "refs": [
+        "controls"
+      ],
+      "question": {
+        "key": "B",
+        "q": "An AI assistant needs to draft incident summaries. Policy requires a human to approve closure. Which design BEST preserves accountability while allowing automation?",
+        "options": [
+          "Run the assistant under the on-duty analyst's account and retain chat transcripts.",
+          "Limit the bot to drafts and require a named analyst to approve closure.",
+          "Allow a dedicated bot to draft and close incidents subject to weekly human review.",
+          "Use separate drafting and closure accounts controlled by the same assistant."
+        ],
+        "why": [
+          "Las acciones compartirían identidad con el analista. El historial de conversación no sustituye la separación de permisos.",
+          "La identidad del asistente puede preparar el trabajo sin cerrarlo. El registro identifica a la persona que toma la decisión.",
+          "La revisión posterior podría detectar errores, pero la política exige autorización antes del cierre.",
+          "Hay dos nombres en los registros, pero la misma entidad puede completar la operación sin una aprobación humana."
+        ]
+      },
+      "compare": {
+        "title": "Qué identidad o permiso investigar",
+        "rows": [
+          [
+            "Human account",
+            "Representa a una persona con su propio ciclo laboral."
+          ],
+          [
+            "Service account",
+            "Representa una carga de trabajo con dueño y alcance definidos."
+          ],
+          [
+            "Shared account",
+            "Varias personas o procesos usan la misma identidad y dificultan la atribución."
+          ],
+          [
+            "Impossible travel",
+            "Señal de ubicaciones incompatibles que necesita contexto."
+          ]
+        ]
+      }
+    },
+    "49": {
+      "definition": "Least privilege limita las acciones permitidas. Need to know limita la información accesible al trabajo asignado. Separation of duties (SoD) reparte decisiones incompatibles para que una persona no controle toda la operación.",
+      "deeper": [
+        "Piensa en una matriz con expedientes en las filas y acciones en las columnas. Ocultar expedientes ajenos limita el alcance de información. Deshabilitar exportación cuando basta con leer reduce capacidades. Las dos medidas pueden aplicarse a la vez.",
+        "Hay conflictos que dependen de la transacción. Dos empleados pueden estar autorizados para solicitar y aprobar por separado, siempre que el sistema impida que quien solicitó una operación la apruebe también. Esto es separación dinámica de funciones."
+      ],
+      "scenario": [
+        "En una mesa de cambios, los técnicos ven solo servicios asignados y pueden proponer modificaciones. Dos responsables de guardia tienen capacidad para crear y aprobar cambios por motivos operativos.",
+        "El flujo compara al autor con quien intenta aprobar. Si coinciden, envía el cambio al otro responsable. El registro conserva las dos identidades y el motivo, incluso en cambios urgentes."
+      ],
+      "vocab": [
+        [
+          "on a need-to-know basis",
+          "según la necesidad de conocer"
+        ],
+        [
+          "conflicting duties",
+          "funciones incompatibles"
+        ],
+        [
+          "approve one's own request",
+          "aprobar la propia solicitud"
+        ],
+        [
+          "independent approver",
+          "aprobador independiente"
+        ]
+      ],
+      "refs": [
+        "controls"
+      ],
+      "question": {
+        "key": "D",
+        "q": "Two managers must each be able to submit and approve purchases, but neither may approve a purchase they submitted. Which control BEST satisfies both requirements?",
+        "options": [
+          "Permanently assign one manager to submission and the other to approval.",
+          "Require a second authentication factor for all approvals.",
+          "Limit each manager's access to purchases in their department.",
+          "Reject each approval if the approver also submitted that purchase."
+        ],
+        "why": [
+          "Es separación estática. Evita la autoaprobación a costa de impedir que ambos desempeñen las dos funciones requeridas.",
+          "Refuerza la comprobación de identidad. La persona que inició la compra podría autenticarse de nuevo.",
+          "Limita el conjunto de datos, pero aún permite aprobar las propias compras del departamento.",
+          "Separa las funciones en cada compra y conserva la flexibilidad de ambos responsables en operaciones diferentes."
+        ]
+      },
+      "compare": {
+        "title": "Cuál es la restricción",
+        "rows": [
+          [
+            "Least privilege",
+            "Solo las operaciones imprescindibles."
+          ],
+          [
+            "Need to know",
+            "Solo la información que se necesita para la tarea."
+          ],
+          [
+            "Separation of duties",
+            "Una identidad no puede completar por sí sola pasos incompatibles."
+          ],
+          [
+            "Time-bound access",
+            "El acceso queda limitado al periodo necesario."
+          ]
+        ]
+      }
+    }
+  }
+}

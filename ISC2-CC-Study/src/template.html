@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>CC Studio · ISC2</title><style>/*STYLE*/</style>
+<body><aside id="side"></aside><main><div id="warning" role="alert"></div><header id="head"></header><div id="view"></div></main>
+<div id="dock" role="navigation" aria-label="Accesos rápidos"></div>
+<dialog id="finder" aria-label="Búsqueda rápida">
+<div class="query"><input id="lookup" autocomplete="off" type="search" aria-label="Buscar teoría y glosario" placeholder="Concepto, sigla o traducción…" oninput="findItems()"><button aria-label="Cerrar" onclick="closeFinder()">×</button></div>
+<div id="matches"><small id="matchCount" role="status"></small><div id="hits"></div></div><div id="preview" hidden></div></dialog>
+<dialog id="info" aria-labelledby="modalTitle"><form method="dialog"><button aria-label="Cerrar">×</button></form><div id="infoBody"></div></dialog>
+<template id="art"><svg class="art" viewBox="0 0 450 250" aria-hidden="true">
+<defs>
+<linearGradient id="plate" x2="0.8" y2="1"><stop stop-color="#35e4b7"/><stop offset="1" stop-color="#066760"/></linearGradient>
+<linearGradient id="shield" x1="0" y1="0" x2=".95" y2=".75"><stop stop-color="#d0ffdd"/><stop offset=".46" stop-color="#50f8bb"/><stop offset="1" stop-color="#00b28c"/></linearGradient>
+<pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#86ffdc" opacity=".27"/></pattern>
+<path id="tile" d="M-104 0Q-112 -5 -102 -10L-9 -52Q0 -56 10 -52L102 -10Q112 -5 104 0L10 44Q0 49 -10 44Z"/>
+<path id="crest" d="M0 -71Q25 -54 60 -49V-7Q60 43 0 76Q-60 43 -60 -7V-49Q-25 -54 0 -71Z"/>
+<g id="wires" fill="none" stroke="#52deb3"><path d="M8 135h70l78 42M32 47l83 42v32l66 36M77 213l34 -19h34l37 -21M87 73V43l-56 -28M111 250l91 -49" opacity=".48"/><g fill="#72fed1"><circle cx="78" cy="135" r="3"/><circle cx="32" cy="47" r="2"/><circle cx="77" cy="213" r="3"/><circle cx="87" cy="73" r="3"/></g></g>
+</defs>
+<rect width="450" height="250" fill="url(#dots)"/><use href="#wires"/><use href="#wires" transform="translate(480 -20) scale(-1 1)"/>
+<g transform="translate(236 177)" stroke="#59ffce"><use href="#tile" y="13" fill="#083e40" opacity=".6"/><use href="#tile" y="4" fill="#0b615a"/><use href="#tile" y="-6" fill="#10776c"/><use href="#tile" y="-19" fill="url(#plate)"/><use href="#tile" transform="translate(0 -20) scale(.8)" fill="#075451" opacity=".62"/></g>
+<g transform="translate(232 100) skewY(-8)"><g class="float"><use href="#crest" x="10" y="3" fill="#07836b" stroke="#84ffca" stroke-width="2"/><use href="#crest" fill="url(#shield)" stroke="#c6ffdd" stroke-width="2"/><use href="#crest" transform="scale(.86)" fill="#086458" stroke="#fff" stroke-opacity=".7"/><path d="M0 -60Q24 -45 51 -42V-6Q51 36 0 64Z" fill="#0a473f"/><path d="M-24 0l17 17 33 -39" stroke="#8affc7" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g></g>
+<path fill="#bcffe7" d="M132 45l2 8 8 2-8 2-2 8-2-8-8-2 8-2zM337 104l2 8 8 2-8 2-2 8-2-8-8-2 8-2zM321 18l1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/>
+</svg></template>
+<!-- Banco ampliable. Cada id debe ser único. key usa A-D y why sigue el orden de options. -->
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*APP*/</script></body></html>

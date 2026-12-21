@@ -1,0 +1,669 @@
+{
+  "sources": {
+    "ot": [
+      "NIST · OT",
+      "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+    ]
+  },
+  "lessons": {
+    "15": {
+      "definition": "Una trust zone agrupa sistemas con reglas de acceso parecidas. Una DMZ es una zona intermedia para servicios expuestos. Zero Trust exige evaluar el acceso al recurso incluso desde la red interna.",
+      "deeper": [
+        "Una petición web pública debe llegar a un punto de entrada, pero eso no obliga a hacer accesibles las bases de datos. Separa el punto que recibe peticiones de los sistemas que procesan o almacenan información y define los flujos indispensables entre zonas.",
+        "La ubicación aporta contexto. En un enfoque Zero Trust también se comprueban identidad, dispositivo y acción solicitada. Una conexión legítima con un servicio no equivale a permiso para consultar cualquier otro.",
+        "Una Virtual Private Network (VPN) establece un túnel protegido entre puntos, por ejemplo entre el portátil de un empleado y la empresa. Entrar por VPN permite alcanzar ciertos recursos de red. La aplicación sigue teniendo que decidir si ese empleado puede aprobar una factura."
+      ],
+      "scenario": [
+        "Una empresa publica un portal de facturas. Un proxy en la DMZ recibe las solicitudes y solo puede comunicarse con el servicio de facturación por el canal previsto. La base de datos acepta conexiones desde ese servicio.",
+        "Un empleado en la oficina intenta abrir la consola de administración. La política comprueba además su rol y si el equipo está gestionado. Se registra la denegación aunque la dirección de origen sea interna."
+      ],
+      "vocab": [
+        [
+          "public-facing service",
+          "servicio expuesto al público"
+        ],
+        [
+          "perimeter network",
+          "red perimetral"
+        ],
+        [
+          "implicit trust",
+          "confianza implícita"
+        ],
+        [
+          "regardless of location",
+          "sin importar la ubicación"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "C",
+        "q": "A company moves its public portal to a DMZ. Administrators on the corporate LAN can still open the management console without proving identity. Which change BEST aligns with Zero Trust?",
+        "options": [
+          "Move the console to a second internal subnet.",
+          "Require encrypted connections from the corporate LAN.",
+          "Check admin identity, device health, and console permissions.",
+          "Limit console traffic to office IP ranges during business hours."
+        ],
+        "why": [
+          "Añade una frontera de red, pero quienes entren en ella seguirían accediendo sin demostrar identidad.",
+          "Cifrar el canal protege el tráfico. Por sí solo no verifica que quien opera la consola sea un administrador autorizado.",
+          "La política evalúa persona, dispositivo y recurso incluso en la LAN. Resuelve la confianza implícita descrita.",
+          "Combina ubicación y horario, pero cualquier equipo del rango podría cumplir ambas condiciones."
+        ]
+      },
+      "compare": {
+        "title": "Qué frontera establece cada término",
+        "rows": [
+          [
+            "DMZ",
+            "Separa componentes expuestos de sistemas internos."
+          ],
+          [
+            "Internal network",
+            "Delimita una ubicación de red corporativa."
+          ],
+          [
+            "Zero Trust",
+            "Evalúa el acceso a cada recurso sin dar confianza automática por ubicación."
+          ]
+        ]
+      }
+    },
+    "16": {
+      "definition": "Un switch de capa 2 entrega tramas en el enlace local usando direcciones MAC. Un router de capa 3 elige una ruta hacia otra red según la dirección IP de destino.",
+      "deeper": [
+        "Un paquete IP puede viajar dentro de varias tramas sucesivas. En Ethernet, la trama lleva las direcciones del salto local. Al cruzar un router, este retira la envoltura de enlace y prepara otra para el siguiente tramo.",
+        "En una ruta sin traducción de direcciones, la IP de destino sigue señalando al equipo final. La MAC de destino señala al siguiente receptor local. Un switch multicapa puede hacer ambas funciones. Identifica qué decisión está tomando."
+      ],
+      "scenario": [
+        "Un colector de eventos envía registros a un SIEM en otra subred. El switch del colector entrega la trama al gateway. El router consulta su tabla de rutas y envía el paquete por la interfaz correspondiente.",
+        "En el último segmento, la trama va dirigida a la MAC del SIEM. El equipo compara capturas autorizadas a cada lado del router y encuentra la misma IP final con cabeceras Ethernet distintas. Es el resultado esperado."
+      ],
+      "vocab": [
+        [
+          "forward a frame",
+          "reenviar una trama"
+        ],
+        [
+          "route a packet",
+          "encaminar un paquete"
+        ],
+        [
+          "destination address",
+          "dirección de destino"
+        ],
+        [
+          "across a subnet boundary",
+          "al cruzar una frontera de subred"
+        ]
+      ],
+      "refs": [
+        "zt",
+        "ip"
+      ],
+      "question": {
+        "key": "A",
+        "q": "A packet crosses an ordinary IP router between two Ethernet networks. There is no address translation or tunneling. Which observation is MOST consistent with normal forwarding?",
+        "options": [
+          "The destination IP stays the same while the Ethernet destination changes.",
+          "The Ethernet destination stays the same while the destination IP changes.",
+          "Both destination addresses remain unchanged across the router.",
+          "Both destination addresses become those of the next router."
+        ],
+        "why": [
+          "La IP sigue identificando al destinatario final. El router crea una trama para el siguiente salto.",
+          "La MAC del tramo anterior no sirve para entregar en el enlace siguiente. Tampoco se ha indicado traducción IP.",
+          "Podría observarse al atravesar un switch de capa 2 dentro de la misma red. Aquí se cruza un router.",
+          "La entrega local puede apuntar al próximo router, pero la IP de destino sigue siendo la del equipo final."
+        ]
+      },
+      "compare": {
+        "title": "Qué examina cada capa",
+        "rows": [
+          [
+            "Layer 2 · Frame",
+            "MAC para entrega dentro del enlace."
+          ],
+          [
+            "Layer 3 · Packet",
+            "IP para seleccionar una ruta entre redes."
+          ],
+          [
+            "Layer 4 · Segment or datagram",
+            "Puertos para identificar los extremos de transporte."
+          ]
+        ]
+      }
+    },
+    "17": {
+      "definition": "IaaS ofrece infraestructura para instalar sistemas. PaaS ofrece un entorno gestionado donde desplegar código. SaaS ofrece una aplicación lista para utilizar.",
+      "deeper": [
+        "Imagina que quieres tramitar incidencias. Puedes alquilar una máquina e instalar todo, entregar una aplicación propia a una plataforma que la ejecuta o configurar una herramienta ya construida. La diferencia es qué capa administra tu equipo.",
+        "Al subir de IaaS a SaaS, el proveedor suele asumir más mantenimiento técnico. Sigue haciendo falta decidir qué datos cargar, quién puede verlos y cómo se configura su uso. El contrato concreta los límites."
+      ],
+      "scenario": [
+        "Un equipo mantiene una API Python en una máquina virtual. Cada actualización del sistema invitado obliga a programar mantenimiento. Quiere seguir publicando su código sin gestionar el sistema operativo.",
+        "Migra a una plataforma que mantiene el sistema y el entorno de ejecución. El equipo conserva las pruebas de la API, los permisos, los secretos y las bibliotecas que empaqueta. Cambió el reparto del mantenimiento, pero la aplicación sigue siendo suya."
+      ],
+      "vocab": [
+        [
+          "guest operating system",
+          "sistema operativo invitado"
+        ],
+        [
+          "managed runtime",
+          "entorno de ejecución gestionado"
+        ],
+        [
+          "deploy custom code",
+          "desplegar código propio"
+        ],
+        [
+          "ready-to-use application",
+          "aplicación lista para usar"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "D",
+        "q": "A team must retain its custom business logic and deploy code directly. It wants the provider to maintain the operating system and runtime. Which offering BEST matches those constraints?",
+        "options": [
+          "A virtual machine with a provider-maintained hypervisor.",
+          "A hosted business application configured through user preferences.",
+          "A private virtual network containing self-managed application servers.",
+          "A managed application platform that accepts the team's code."
+        ],
+        "why": [
+          "El proveedor mantiene la virtualización. La máquina invitada y el entorno de ejecución siguen a cargo del cliente.",
+          "SaaS permite configurar una aplicación terminada. La oferta no incluye desplegar el código propio requerido.",
+          "El aislamiento de red no transfiere el mantenimiento de los servidores al proveedor.",
+          "PaaS deja al equipo el código y asigna al proveedor el mantenimiento de las capas indicadas."
+        ]
+      },
+      "compare": {
+        "title": "Qué entrega el cliente",
+        "rows": [
+          [
+            "IaaS",
+            "Instala y mantiene sistema invitado, programas y configuración."
+          ],
+          [
+            "PaaS",
+            "Entrega código y configuración para una plataforma administrada."
+          ],
+          [
+            "SaaS",
+            "Configura usuarios, datos y uso de una aplicación existente."
+          ]
+        ]
+      }
+    },
+    "27": {
+      "definition": "OSI y TCP/IP son modelos para separar tareas de comunicación. OSI distingue siete capas. El modelo TCP/IP de cuatro capas agrupa varias funciones que OSI explica por separado.",
+      "deeper": [
+        "De abajo arriba, la capa física transporta bits, enlace organiza tramas, red encamina paquetes y transporte comunica procesos mediante puertos. TCP ofrece un flujo ordenado y fiable. UDP entrega datagramas sin garantizar su llegada ni su orden.",
+        "En OSI, sesión organiza el diálogo, presentación representa los datos y aplicación proporciona servicios como DNS. TCP/IP suele reunir estas tres en aplicación. Si el enunciado especifica OSI, usa ese nivel de detalle."
+      ],
+      "scenario": [
+        "Una API recibe todos los bytes enviados y confirma el transporte, pero muestra caracteres extraños en los apellidos. El emisor usa una codificación y el receptor interpreta otra.",
+        "El equipo reproduce el problema con un registro ficticio y acuerda el mismo formato en ambos extremos. En términos de OSI es una cuestión de presentación, aunque el arreglo esté en el código de aplicación."
+      ],
+      "vocab": [
+        [
+          "in the correct order",
+          "en el orden correcto"
+        ],
+        [
+          "data representation",
+          "representación de los datos"
+        ],
+        [
+          "reliable delivery",
+          "entrega fiable"
+        ],
+        [
+          "end-to-end communication",
+          "comunicación de extremo a extremo"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "B",
+        "q": "Two applications exchange a complete, ordered byte stream. One interprets a date field using a different encoding. Under the OSI model, which layer MOST directly describes the mismatch?",
+        "options": [
+          "Application layer.",
+          "Presentation layer.",
+          "Session layer.",
+          "Transport layer."
+        ],
+        "why": [
+          "El software aplica la corrección, pero el modelo solicitado separa la representación de datos de los servicios de aplicación.",
+          "La incompatibilidad está en cómo ambos extremos representan e interpretan el mismo campo. Es la función de la capa 6.",
+          "La sesión organiza el diálogo. Los sistemas ya han mantenido la conversación y transferido el registro.",
+          "El flujo llegó íntegro y ordenado. TCP puede entregar los bytes correctamente sin conocer el formato de la fecha."
+        ]
+      }
+    },
+    "28": {
+      "definition": "Wi-Fi conecta equipos a una red inalámbrica y Bluetooth suele enlazar dispositivos cercanos. Internet of Things (IoT) incluye sensores y objetos conectados. Los Industrial Control Systems (ICS) supervisan o controlan procesos físicos.",
+      "deeper": [
+        "Un captive portal decide quién obtiene acceso tras conectarse. La protección del enlace depende de cómo se configure la red inalámbrica. En Bluetooth importa con qué dispositivo se establece la relación y si sigue siendo necesaria.",
+        "En entornos industriales, cortar comunicaciones puede tener efectos físicos. Antes de cambiar un controlador, identifica sus dependencias, acuerda la intervención con operaciones y valida que el proceso siga siendo seguro. Un sensor conectado puede formar parte de ese proceso."
+      ],
+      "scenario": [
+        "Una planta incorpora sensores Wi-Fi de temperatura y tabletas que se emparejan por Bluetooth para mantenimiento. Un proveedor pide conectarlos a la red de invitados porque ya exige registro.",
+        "Operaciones separa los sensores, protege el enlace y permite solo comunicación con el colector. Las tabletas mantienen los emparejamientos aprobados. Se prueba en una ventana acordada que las alarmas siguen llegando antes de extender el cambio."
+      ],
+      "vocab": [
+        [
+          "pair a device",
+          "emparejar un dispositivo"
+        ],
+        [
+          "wireless link",
+          "enlace inalámbrico"
+        ],
+        [
+          "safety implications",
+          "consecuencias para la seguridad física"
+        ],
+        [
+          "scheduled maintenance window",
+          "ventana de mantenimiento programada"
+        ]
+      ],
+      "refs": [
+        "ot",
+        "zt"
+      ],
+      "question": {
+        "key": "C",
+        "q": "Legacy wireless sensors feed a production safety dashboard. A security change could interrupt telemetry. No active incident is reported. What should the security team do FIRST?",
+        "options": [
+          "Migrate all sensors to a new encrypted wireless network during the current shift.",
+          "Add a captive portal to require individual user authentication.",
+          "Plan and validate the change with operators after mapping dependencies.",
+          "Block all sensor traffic until the devices receive firmware updates."
+        ],
+        "why": [
+          "El cifrado es útil, pero la migración podría dejar sin señal al panel antes de comprobar compatibilidad.",
+          "Los sensores pueden carecer de interfaz para completar el portal. Tampoco se ha evaluado la continuidad de las alarmas.",
+          "La telemetría influye en la seguridad física. Conocer las dependencias permite ensayar el cambio y su reversión.",
+          "Se interrumpiría de inmediato la visibilidad de producción sin una emergencia que lo justifique."
+        ]
+      },
+      "compare": {
+        "title": "Qué se controla",
+        "rows": [
+          [
+            "Captive portal",
+            "Condiciona el acceso a la red al completar un paso."
+          ],
+          [
+            "Wi-Fi link protection",
+            "Protege la comunicación inalámbrica local."
+          ],
+          [
+            "Bluetooth pairing",
+            "Establece una relación entre dispositivos."
+          ],
+          [
+            "ICS safety",
+            "Considera el efecto sobre personas, equipos y procesos."
+          ]
+        ]
+      }
+    },
+    "29": {
+      "definition": "Cloud computing ofrece recursos bajo demanda que pueden crecer o reducirse con rapidez. Un Service Level Agreement (SLA) recoge compromisos medibles del servicio y las condiciones para evaluarlos.",
+      "deeper": [
+        "NIST distingue autoservicio, acceso amplio por red, recursos compartidos, elasticidad rápida y servicio medido. Elasticity describe ajustar capacidad a la demanda. Measured service permite contabilizar el uso. Una factura detallada por sí sola no demuestra ajuste automático.",
+        "Public, private, community e hybrid describen quién utiliza la infraestructura y cómo se combinan entornos. Para evaluar disponibilidad contractual, revisa el componente cubierto, periodo, exclusiones y método de cálculo del SLA.",
+        "En inglés, on-demand self-service indica que el consumidor solicita recursos sin intervención manual del proveedor. Broad network access describe el acceso por red desde distintos clientes. Resource pooling agrupa recursos del proveedor para varios consumidores."
+      ],
+      "scenario": [
+        "Una tienda añade instancias durante una campaña y las libera al terminar. El proveedor registra los minutos de cómputo. El portal sufre un corte aunque las instancias siguen activas.",
+        "Compras revisa si el acuerdo cubre el portal completo o únicamente las instancias. Operaciones mide la compra de extremo a extremo y detecta que falló un servicio de identidad externo. Las dos mediciones responden a preguntas distintas."
+      ],
+      "vocab": [
+        [
+          "scale out and back in",
+          "añadir y retirar instancias"
+        ],
+        [
+          "metered usage",
+          "uso medido"
+        ],
+        [
+          "pooled resources",
+          "recursos compartidos"
+        ],
+        [
+          "service credits",
+          "compensaciones en forma de crédito"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "A",
+        "q": "A cloud application was unavailable for an hour. Its compute provider reports full availability. What should the customer examine FIRST to determine whether the provider missed a contractual target?",
+        "options": [
+          "The SLA scope, exclusions, and availability formula.",
+          "The application's internal recovery time objective.",
+          "The provider's metered compute usage for the month.",
+          "The deployment model used by the application."
+        ],
+        "why": [
+          "Primero se determina qué prometió medir el proveedor. La caída de la aplicación podría quedar fuera del componente cubierto.",
+          "El RTO expresa la necesidad de recuperación del negocio. Solo sería contractual si se hubiera incorporado al acuerdo.",
+          "El consumo ayuda a entender costes y actividad. No define qué cuenta como indisponibilidad contractual.",
+          "Saber si la nube es privada o pública describe su uso, pero no especifica el compromiso adquirido."
+        ]
+      }
+    },
+    "50": {
+      "definition": "Un port number identifica un extremo de transporte TCP o UDP. Los puertos registrados ayudan a reconocer servicios habituales, pero para confirmar qué aplicación hay detrás hace falta más evidencia.",
+      "deeper": [
+        "En una conexión típica el cliente utiliza un puerto temporal y contacta con un puerto conocido del servidor. Al responder, el servidor invierte origen y destino. Por eso ver 443 como origen puede corresponder a la respuesta de un servidor web.",
+        "Aprende las asociaciones por función. DNS resuelve nombres, DHCPv4 entrega configuración y NTP sincroniza relojes. DNS utiliza tanto UDP como TCP. Un filtro que contemple solo un transporte puede dejar parte del servicio sin funcionar."
+      ],
+      "scenario": [
+        "El SIEM muestra que un inicio de sesión precede a la solicitud que lo originó. Los equipos resuelven nombres y tienen IP válida, pero uno de ellos lleva cuatro minutos de retraso.",
+        "El equipo comprueba la fuente horaria autorizada y encuentra que la nueva política de red interrumpe NTP. Tras restablecer la sincronización, valida las marcas de tiempo con un evento común y documenta el desfase anterior."
+      ],
+      "vocab": [
+        [
+          "well-known port",
+          "puerto conocido"
+        ],
+        [
+          "source port",
+          "puerto de origen"
+        ],
+        [
+          "name resolution",
+          "resolución de nombres"
+        ],
+        [
+          "clock skew",
+          "desfase entre relojes"
+        ]
+      ],
+      "refs": [
+        "ips"
+      ],
+      "question": {
+        "key": "D",
+        "q": "After a policy change, hosts obtain leases and resolve names, but their event timestamps gradually diverge. Which permitted flow should the team verify FIRST?",
+        "options": [
+          "UDP to destination port 67 on the DHCP server.",
+          "TCP to destination port 53 on the DNS server.",
+          "TCP to destination port 636 on the directory server.",
+          "UDP to port 123 on the approved time server."
+        ],
+        "why": [
+          "El puerto 67 recibe peticiones DHCPv4. Los equipos ya obtienen concesiones y el síntoma es que sus relojes se separan.",
+          "DNS puede usar TCP y UDP para resolver nombres. Esa función sigue operativa.",
+          "LDAPS permite consultar el directorio por un canal protegido. La hora puede afectar a la autenticación, pero este servicio no sincroniza relojes.",
+          "NTP utiliza habitualmente UDP 123. El desfase progresivo entre hosts apunta al servicio de hora."
+        ]
+      }
+    },
+    "51": {
+      "definition": "DNS resuelve nombres, DHCP proporciona parámetros de red y ARP averigua la dirección MAC de un vecino IPv4 en el enlace local. La tabla de rutas determina qué vecino interesa.",
+      "deeper": [
+        "Primero necesitas una IP de destino. Con ella, el equipo consulta las rutas. Si el destino está directamente conectado, puede entregar la trama al propio destino. Si está en otra red, debe entregarla a un router accesible localmente.",
+        "En Ethernet con IPv4, ARP consulta la MAC de ese siguiente salto si falta en caché. IPv6 utiliza Neighbor Discovery para la resolución de vecinos. En ambos casos la entrega de enlace llega solo al siguiente receptor.",
+        "IPv4 usa direcciones de 32 bits e IPv6 de 128 bits. DNS puede devolver una dirección IPv4 en un registro A o una IPv6 en uno AAAA. La familia de la dirección ayuda a elegir entre ARP y Neighbor Discovery."
+      ],
+      "scenario": [
+        "Una estación resuelve el nombre de la API a una IP de otra sede. Tiene dirección y máscara válidas, pero se ha sustituido el router de salida. El equipo quiere explicar por qué la estación busca la MAC de la puerta de enlace.",
+        "La ruta a la sede remota apunta al gateway. La primera trama debe llegar a ese router aunque el paquete se dirija a la API. Buscar la MAC del servidor remoto en la LAN sería investigar el segmento equivocado."
+      ],
+      "vocab": [
+        [
+          "next hop",
+          "siguiente salto"
+        ],
+        [
+          "default gateway",
+          "puerta de enlace predeterminada"
+        ],
+        [
+          "directly connected",
+          "conectado directamente"
+        ],
+        [
+          "address lease",
+          "concesión temporal de una dirección"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "B",
+        "q": "An IPv4 client has resolved a remote server's name. Its route points to a local gateway and its ARP cache is empty. Which information does the client need NEXT to build the first Ethernet frame?",
+        "options": [
+          "The remote server's Ethernet address.",
+          "The local gateway's Ethernet address.",
+          "The IPv4 address of the remote server's default gateway.",
+          "The authoritative name server's Ethernet address."
+        ],
+        "why": [
+          "La MAC del servidor se usa en su enlace local, situado después del router.",
+          "El gateway es el vecino al que se entrega la primera trama. El cliente necesita su MAC para completar la cabecera Ethernet.",
+          "La estación ya conoce su siguiente salto. Las decisiones en la red remota corresponden a otros equipos.",
+          "El nombre ya se ha resuelto. La dirección del servidor DNS no participa en esta entrega de datos."
+        ]
+      },
+      "compare": {
+        "title": "Qué dato hace falta",
+        "rows": [
+          [
+            "DNS",
+            "Nombre a registro de dirección, como A o AAAA."
+          ],
+          [
+            "DHCP",
+            "Configuración como IP, máscara y puerta de enlace en IPv4."
+          ],
+          [
+            "Routing",
+            "Interfaz y siguiente salto para el destino."
+          ],
+          [
+            "ARP / Neighbor Discovery",
+            "Dirección de enlace de un vecino IPv4 o IPv6, respectivamente."
+          ]
+        ]
+      }
+    },
+    "52": {
+      "definition": "Un firewall aplica reglas de tráfico. Intrusion Detection System (IDS) detecta y alerta. Intrusion Prevention System (IPS) puede intervenir sobre el tráfico para detenerlo. Un mismo producto puede desempeñar varias funciones.",
+      "deeper": [
+        "Distingue cómo se reconoce una actividad de qué se hace con ella. Una firma busca un patrón conocido. La detección por anomalía compara el comportamiento con una referencia. Un modelo de IA puede ayudar a identificar desviaciones en ambos sistemas de monitorización.",
+        "Para bloquear directamente el flujo hace falta capacidad de intervención. Un sensor que recibe una copia puede alertar y pedir a otro control que actúe. Si ese otro control bloquea, distingue quién detectó y quién ejecutó la medida.",
+        "Un firewall que filtra por puerto puede permitir TCP 443. Uno que reconoce aplicaciones puede distinguir servicios que comparten ese puerto si dispone de visibilidad suficiente. El número de puerto es una pista, no una prueba de qué aplicación utiliza el canal."
+      ],
+      "scenario": [
+        "El SOC entrena una referencia de tráfico mensual. Durante una migración legítima, el volumen se dispara y el sensor que observa una copia emite una alerta. La transferencia continúa.",
+        "XSOAR consulta el ticket aprobado y pide confirmación al responsable. El equipo ajusta el contexto de la alerta y mantiene vigilancia. Un bloqueo automático basado solo en la anomalía habría interrumpido la migración."
+      ],
+      "vocab": [
+        [
+          "out-of-band monitoring",
+          "monitorización fuera del flujo de tráfico"
+        ],
+        [
+          "inline enforcement",
+          "aplicación de controles en línea"
+        ],
+        [
+          "deviation from baseline",
+          "desviación del comportamiento de referencia"
+        ],
+        [
+          "drop traffic",
+          "descartar tráfico"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "A",
+        "q": "A sensor analyzes mirrored traffic and flags an unusual transfer. An orchestration platform then asks a firewall to block it. Which statement BEST describes the sensor's role?",
+        "options": [
+          "It detected an anomaly and alerted.",
+          "It performed inline intrusion prevention.",
+          "It enforced the firewall's access policy.",
+          "It matched a known malicious signature."
+        ],
+        "why": [
+          "El sensor comparó el comportamiento y alertó sobre una copia. La intervención posterior correspondió a otros componentes.",
+          "El resultado conjunto fue un bloqueo, pero el sensor no estaba en el camino del flujo original.",
+          "El firewall aplicó la regla solicitada. El sensor aportó la señal para decidir.",
+          "Se indica que la transferencia era inusual. No se aporta evidencia de un patrón malicioso conocido."
+        ]
+      },
+      "compare": {
+        "title": "Método frente a actuación",
+        "rows": [
+          [
+            "Signature-based",
+            "Reconoce un patrón previamente definido."
+          ],
+          [
+            "Anomaly-based",
+            "Detecta una desviación del perfil habitual."
+          ],
+          [
+            "IDS",
+            "Observa y avisa."
+          ],
+          [
+            "IPS",
+            "Puede detener el tráfico detectado."
+          ],
+          [
+            "Firewall",
+            "Permite o deniega según la política."
+          ]
+        ]
+      }
+    },
+    "53": {
+      "definition": "Network segmentation divide la red y permite limitar las comunicaciones entre zonas. Defense in depth combina controles para que el fallo de uno deje otras barreras útiles.",
+      "deeper": [
+        "Una VLAN separa dominios de difusión. Si el enrutamiento entre VLAN permite cualquier comunicación, esa separación aporta pocas restricciones al tráfico IP. Para controlar el acceso especifica origen, destino, servicio y sentido permitido.",
+        "Microsegmentation permite aplicar límites entre cargas individuales, incluso dentro de un segmento. Combina esos límites con autenticación, permisos de aplicación y registros para reducir el alcance de un fallo y poder investigarlo."
+      ],
+      "scenario": [
+        "Impresoras y nóminas están en VLAN distintas, pero el router permite todo el tráfico interno. El equipo documenta que las impresoras solo necesitan el servidor de impresión y servicios básicos autorizados.",
+        "La empresa limita las rutas permitidas mediante reglas entre zonas y conserva los permisos de aplicación en nóminas. Verifica que una impresión legítima termina bien y que un intento de acceso no permitido queda registrado."
+      ],
+      "vocab": [
+        [
+          "lateral movement",
+          "desplazamiento lateral entre sistemas"
+        ],
+        [
+          "broadcast domain",
+          "dominio de difusión"
+        ],
+        [
+          "restrict east-west traffic",
+          "limitar tráfico entre sistemas internos"
+        ],
+        [
+          "defense in depth",
+          "defensa en profundidad"
+        ]
+      ],
+      "refs": [
+        "ips"
+      ],
+      "question": {
+        "key": "D",
+        "q": "A review finds that printers and payroll servers use separate VLANs, yet unrestricted routing connects them. Which change MOST directly reduces unnecessary connectivity while preserving printing?",
+        "options": [
+          "Require encryption for all sessions to payroll servers.",
+          "Create additional printer VLANs with the existing routing policy.",
+          "Monitor printer connections to payroll servers in the SIEM.",
+          "Limit inter-zone traffic to approved printing and support flows."
+        ],
+        "why": [
+          "Protege el contenido en tránsito y deja abierta la conectividad que se quiere limitar.",
+          "Aumenta la separación de difusión, pero las mismas reglas siguen permitiendo comunicación entre todas las redes.",
+          "Aporta visibilidad para investigar intentos. El tráfico continuaría llegando a nóminas.",
+          "Restringe los caminos de red al conjunto necesario y conserva la función de impresión."
+        ]
+      },
+      "compare": {
+        "title": "Alcance de la protección",
+        "rows": [
+          [
+            "VLAN",
+            "Separa el tráfico de difusión de capa 2."
+          ],
+          [
+            "Inter-zone filtering",
+            "Limita qué flujos pueden cruzar una frontera."
+          ],
+          [
+            "Microsegmentation",
+            "Aplica restricciones entre cargas concretas."
+          ],
+          [
+            "Encryption",
+            "Protege el contenido frente a lectura no autorizada."
+          ]
+        ]
+      }
+    },
+    "54": {
+      "definition": "Shared responsibility reparte tareas de seguridad entre proveedor y cliente. Para decidir quién actúa, identifica la capa afectada y quién puede configurarla según el contrato.",
+      "deeper": [
+        "En IaaS, el proveedor suele mantener el hardware y la virtualización. El cliente mantiene su sistema invitado. En PaaS el proveedor puede mantener también el runtime, mientras el cliente sigue siendo responsable del comportamiento de su código.",
+        "En SaaS, mantener el producto corresponde normalmente al proveedor. Elegir destinatarios de una carpeta o retirar usuarios de la organización suele corresponder al cliente. El modelo de despliegue público o privado por sí solo no resuelve el reparto."
+      ],
+      "scenario": [
+        "Una empresa descubre que una carpeta de su gestor documental SaaS permite enlaces públicos. El proveedor confirma que el producto funciona según la configuración elegida por el administrador del cliente.",
+        "El responsable del espacio restringe los enlaces, revisa accesos y aplica valores seguros a carpetas nuevas. El proveedor facilita los registros previstos en el acuerdo. Actualizar los servidores no habría cambiado el permiso de la carpeta."
+      ],
+      "vocab": [
+        [
+          "under the customer's control",
+          "bajo control del cliente"
+        ],
+        [
+          "provider-managed",
+          "administrado por el proveedor"
+        ],
+        [
+          "tenant settings",
+          "configuración del entorno del cliente"
+        ],
+        [
+          "division of responsibilities",
+          "reparto de responsabilidades"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "B",
+        "q": "A SaaS contract assigns platform patching to the vendor and tenant permissions to the customer. An internal folder is public because of a tenant sharing setting. Who should take the PRIMARY action to stop exposure?",
+        "options": [
+          "The vendor's platform team should patch the hosting environment.",
+          "The tenant administrator should restrict sharing and check access.",
+          "The vendor's compliance team should issue a new assurance report.",
+          "The customer's network team should limit outbound office traffic."
+        ],
+        "why": [
+          "El comportamiento procede de una opción de uso. No hay indicios de un defecto del alojamiento.",
+          "El contrato asigna al cliente los permisos del entorno. El administrador puede corregir el ajuste y comprobar quién conserva acceso.",
+          "Un informe puede aportar evidencia sobre controles del proveedor. No cambia el permiso de esta carpeta.",
+          "Limitar la salida desde la oficina dejaría el enlace accesible desde otras redes. El permiso se controla en SaaS."
+        ]
+      }
+    }
+  }
+}

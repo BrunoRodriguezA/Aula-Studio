@@ -1,0 +1,806 @@
+{
+  "sources": {
+    "config": [
+      "NIST · Configuración",
+      "https://csrc.nist.gov/pubs/sp/800/128/upd1/final"
+    ],
+    "testing": [
+      "NIST · Pruebas",
+      "https://csrc.nist.gov/pubs/sp/800/115/final"
+    ],
+    "controls": [
+      "NIST · Controles",
+      "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+    ]
+  },
+  "lessons": {
+    "18": {
+      "definition": "Incident response (IR) coordina las decisiones para limitar el daño de un incidente, eliminar su causa y recuperar el servicio de forma segura.",
+      "deeper": [
+        "Un evento es algo observable. Una alerta llama la atención sobre uno o más eventos. El triaje contrasta los datos con el contexto para decidir si hay un incidente y con qué prioridad tratarlo. Una alerta grave del producto puede corresponder a una actividad ya bloqueada.",
+        "En la terminología operativa clásica, containment frena la propagación, eradication elimina la causa o presencia no autorizada y recovery devuelve la operación a un estado verificado. Pregúntate qué consigue la acción concreta. Las actividades pueden solaparse."
+      ],
+      "scenario": [
+        "El SIEM relaciona actividad no autorizada en varios recursos con un mismo portátil. El procedimiento permite aislarlo manteniendo un canal de gestión para el equipo de respuesta. Así se limita el daño mientras se preservan evidencias.",
+        "Después se corrige la causa y se valida el equipo en condiciones controladas. El dueño del servicio comprueba que puede trabajar y el SOC vigila si reaparecen indicios. El aislamiento inicial por sí solo no demostraba que el equipo estuviera limpio."
+      ],
+      "vocab": [
+        [
+          "limit the spread",
+          "limitar la propagación"
+        ],
+        [
+          "remove the underlying cause",
+          "eliminar la causa de fondo"
+        ],
+        [
+          "return to normal operations",
+          "volver al funcionamiento normal"
+        ],
+        [
+          "affected scope",
+          "alcance de la afectación"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "B",
+        "q": "Responders confirm ongoing unauthorized activity from a workstation. The approved plan permits immediate isolation while preserving evidence. The team isolates the device before identifying the cause. What is the PRIMARY purpose of that action?",
+        "options": [
+          "Determine the full scope of the incident.",
+          "Contain the incident and limit further damage.",
+          "Eradicate the source of the unauthorized activity.",
+          "Recover the workstation to a trusted state."
+        ],
+        "why": [
+          "El aislamiento puede favorecer el análisis posterior, pero la extensión se determina contrastando actividad en más sistemas.",
+          "La acción corta la interacción del equipo con otros recursos mientras sigue la investigación. Su objetivo inmediato es contener.",
+          "Separar el equipo de la red no elimina la causa. De hecho, aún se desconoce.",
+          "Todavía faltan la corrección, la validación y la vuelta controlada al servicio."
+        ]
+      }
+    },
+    "19": {
+      "definition": "Data protection parte de qué quieres preservar. Encryption mantiene el contenido confidencial. Masking limita lo que se muestra. Un hash comparado con una referencia fiable ayuda a comprobar la integridad.",
+      "deeper": [
+        "El cifrado simétrico usa una clave secreta compartida y resulta adecuado para grandes volúmenes. El asimétrico utiliza claves relacionadas, una pública y otra privada, para funciones como proteger intercambios o verificar firmas. Importa qué operación se realiza y qué clave controla cada parte.",
+        "Una huella calculada hoy describe los bytes de hoy. Para saber si cambiaron, compárala con una huella anterior protegida. Si además necesitas acreditar quién publicó el archivo, una firma válida ligada a una identidad de confianza aporta esa evidencia."
+      ],
+      "scenario": [
+        "El equipo de nóminas deposita un informe cifrado en almacenamiento compartido. Soporte necesita localizar expedientes sin ver identificadores completos. El portal muestra solo los últimos cuatro caracteres y registra quién consulta la vista.",
+        "Para verificar la copia archivada, el proceso guarda la huella del archivo en un registro protegido independiente. Una pantalla enmascarada resuelve la exposición visual. La comparación de huellas resuelve otra pregunta, si el archivo sigue intacto."
+      ],
+      "vocab": [
+        [
+          "trusted reference value",
+          "valor de referencia fiable"
+        ],
+        [
+          "detect unintended changes",
+          "detectar cambios involuntarios"
+        ],
+        [
+          "conceal part of a field",
+          "ocultar parte de un campo"
+        ],
+        [
+          "at the time of collection",
+          "en el momento de la recogida"
+        ]
+      ],
+      "refs": [
+        "signature"
+      ],
+      "question": {
+        "key": "D",
+        "q": "An archive stores a file and its checksum in the same editable folder. Reviewers need reliable evidence that the file has remained unchanged since collection. Which improvement BEST meets that need?",
+        "options": [
+          "Encrypt the archive folder and its checksum using a team key.",
+          "Recalculate and replace the checksum before each review.",
+          "Mask sensitive fields in the reviewers' copy.",
+          "Keep the original hash in a separately protected log."
+        ],
+        "why": [
+          "Limita quién puede leer, pero usuarios con acceso de escritura podrían cambiar el contenido y su referencia.",
+          "Sustituir la referencia por una calculada sobre el estado actual elimina la posibilidad de comparar con el original.",
+          "Ocultar campos limita la divulgación. Esa copia modificada tampoco sirve para demostrar la integridad de los bytes originales.",
+          "Se preserva una referencia desde la recogida que los editores de la carpeta no pueden modificar junto con el archivo. Durante la revisión se calcula de nuevo la huella y se compara con esa referencia."
+        ]
+      }
+    },
+    "20": {
+      "definition": "Threat modeling anticipa problemas de diseño. Static Application Security Testing (SAST) analiza el software sin ejecutarlo. Dynamic Application Security Testing (DAST) evalúa el comportamiento de la aplicación en marcha.",
+      "deeper": [
+        "Antes de programar puedes dibujar flujos de datos, límites de confianza y decisiones de autorización. Eso permite formular requisitos que después tendrán que comprobarse. Cuando hay código, el análisis estático aporta observaciones sobre su estructura.",
+        "En un entorno de prueba autorizado, las comprobaciones dinámicas permiten observar la respuesta real del conjunto desplegado. Una revisión de código limpia deja abiertas cuestiones de configuración e integración. Cada técnica aporta evidencia diferente."
+      ],
+      "scenario": [
+        "Una API de expedientes se diseña para varias empresas. El equipo dibuja dónde debe comprobarse el cliente al que pertenece cada expediente y convierte esa regla en un criterio de aceptación.",
+        "En cada cambio revisa el código sin arrancar la API. Más tarde, con datos ficticios en un entorno de pruebas, comprueba el comportamiento de la versión desplegada. Así distingue lo que se pretendía, lo que se programó y lo que realmente se ejecuta."
+      ],
+      "vocab": [
+        [
+          "prior to implementation",
+          "antes de la implementación"
+        ],
+        [
+          "without executing code",
+          "sin ejecutar código"
+        ],
+        [
+          "running application",
+          "aplicación en ejecución"
+        ],
+        [
+          "trust boundary",
+          "límite de confianza"
+        ]
+      ],
+      "refs": [
+        "testing"
+      ],
+      "question": {
+        "key": "A",
+        "q": "A team wants automated feedback on its own source code at each commit. No runnable environment exists yet. Which activity BEST fits this stage?",
+        "options": [
+          "Run static security analysis on each commit.",
+          "Perform dynamic application security testing on each release.",
+          "Update the threat model whenever a trust boundary changes.",
+          "Compare third-party packages against a dependency inventory."
+        ],
+        "why": [
+          "SAST permite analizar cada cambio de código automáticamente sin arrancar el servicio.",
+          "DAST necesita una aplicación en marcha. Además, comprobar cada versión publicada retrasa la respuesta respecto a cada cambio.",
+          "Es una tarea de diseño valiosa, pero no revisa automáticamente el código de cada entrega.",
+          "La revisión de componentes externos no cubre la lógica propia que pide evaluar el equipo."
+        ]
+      },
+      "compare": {
+        "title": "Qué material se necesita",
+        "rows": [
+          [
+            "Threat modeling",
+            "Diseño, activos y flujos para anticipar amenazas."
+          ],
+          [
+            "SAST",
+            "Código u otros artefactos analizables sin ejecución."
+          ],
+          [
+            "DAST",
+            "Aplicación funcionando en un entorno de prueba autorizado."
+          ],
+          [
+            "Code review",
+            "Una persona revisa lógica, supuestos y decisiones del código."
+          ]
+        ]
+      }
+    },
+    "30": {
+      "definition": "Cyber threat intelligence (CTI) transforma observaciones en información útil para decidir. Añade contexto sobre actualidad, fiabilidad, comportamientos observados y relevancia para el entorno.",
+      "deeper": [
+        "Un indicador puede ser una dirección IP observada en un incidente. Antes de actuar, pregunta cuándo se vio, si se comparte con otros servicios y qué ocurrió en tu organización. MITRE ATT&CK ayuda a describir comportamientos con un vocabulario común. Una táctica expresa un objetivo y una técnica describe cómo se persigue.",
+        "La motivación orienta hipótesis. Un delincuente puede buscar dinero, un hacktivist una causa y un actor estatal información estratégica. Insider describe una relación de confianza. Una amenaza persistente avanzada (APT) implica capacidad y persistencia. Un único indicador no basta para atribuir autoría."
+      ],
+      "scenario": [
+        "El SIEM relaciona una conexión al servicio de facturación con una IP de una lista externa antigua. La dirección pertenece hoy a infraestructura compartida por varios proveedores.",
+        "El analista contrasta fechas, servicio utilizado y registros de la aplicación. Documenta el nivel de confianza y pide más contexto antes de interrumpir facturación. El resultado útil es una decisión explicable y revisable."
+      ],
+      "vocab": [
+        [
+          "threat actor",
+          "actor de amenaza"
+        ],
+        [
+          "financially motivated",
+          "motivado por beneficio económico"
+        ],
+        [
+          "confidence level",
+          "grado de confianza"
+        ],
+        [
+          "corroborating evidence",
+          "evidencia adicional que confirma una hipótesis"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "C",
+        "q": "A six-month-old intelligence report links a shared hosting address to a campaign. One internal application now contacts that address. What should the analyst do NEXT before recommending a disruptive block?",
+        "options": [
+          "Attribute the connection to the actor named in the report.",
+          "Classify the connection as benign because the hosting provider is reputable.",
+          "Check indicator freshness against current local activity.",
+          "Raise the severity based on the historical campaign's impact alone."
+        ],
+        "why": [
+          "Una dirección compartida puede representar a varios clientes y haber cambiado de uso. La coincidencia no identifica al autor.",
+          "La reputación del proveedor tampoco acredita la legitimidad de cada servicio alojado.",
+          "Combina vigencia, contexto local y evidencia independiente para estimar si el riesgo justifica interrumpir el servicio.",
+          "La gravedad de aquella campaña no demuestra exposición actual ni impacto en esta aplicación."
+        ]
+      },
+      "compare": {
+        "title": "Del indicio a la decisión",
+        "rows": [
+          [
+            "Indicator",
+            "Dato concreto que merece contraste."
+          ],
+          [
+            "Tactic",
+            "Objetivo que persigue el actor."
+          ],
+          [
+            "Technique",
+            "Forma de lograr un objetivo."
+          ],
+          [
+            "Attribution",
+            "Evaluación de quién está detrás con evidencia y grado de confianza."
+          ]
+        ]
+      }
+    },
+    "31": {
+      "definition": "Un Incident Response Plan (IRP) asigna funciones, autoridad y canales para responder. La data handling policy indica cómo recoger, compartir, proteger y conservar la información durante esa respuesta.",
+      "deeper": [
+        "Un tabletop exercise reúne a los responsables para debatir un incidente ficticio. Permite descubrir quién puede aislar un sistema o contactar con un proveedor. Para demostrar que un procedimiento técnico funciona hay que ejecutarlo en una prueba controlada.",
+        "Cuando se conservan evidencias, chain of custody documenta quién tuvo cada elemento, cuándo y con qué propósito. Verificar integridad ayuda a detectar cambios en el contenido. Son pruebas complementarias. Hay que respetar permisos, canales autorizados y seguridad de las personas."
+      ],
+      "scenario": [
+        "Durante un ejercicio, el SOC necesita enviar registros con datos de clientes a un perito. El equipo conoce el canal seguro, pero nadie sabe quién autoriza la entrega ni dónde registrar la recepción.",
+        "Se designan responsable y suplente, se limita la información a la necesaria y se ensaya con datos ficticios. El ejercicio termina cuando se puede reconstruir el recorrido de la evidencia y queda programada la prueba técnica del canal."
+      ],
+      "vocab": [
+        [
+          "chain of custody",
+          "cadena de custodia"
+        ],
+        [
+          "evidence handoff",
+          "entrega de evidencias"
+        ],
+        [
+          "authorized recipient",
+          "destinatario autorizado"
+        ],
+        [
+          "discussion-based exercise",
+          "ejercicio basado en debate"
+        ]
+      ],
+      "refs": [
+        "controls"
+      ],
+      "question": {
+        "key": "B",
+        "q": "An incident team has matching file hashes before and after a transfer. An auditor asks who held the evidence during the intervening period. Which record BEST answers that question?",
+        "options": [
+          "The original collection hash and its timestamp.",
+          "The custody log documenting each handoff.",
+          "The incident plan's list of authorized evidence handlers.",
+          "The encryption settings used by the transfer service."
+        ],
+        "why": [
+          "Permite identificar el contenido inicial y cuándo se calculó la huella. No identifica a los custodios intermedios.",
+          "Aporta la secuencia de entregas que permite reconstruir la responsabilidad sobre la evidencia.",
+          "Indica quién podía acceder, pero el auditor necesita saber quién tuvo realmente la evidencia.",
+          "Documentan protección del canal. No indican qué persona asumió la custodia en cada momento."
+        ]
+      },
+      "compare": {
+        "title": "Qué acredita cada acción",
+        "rows": [
+          [
+            "Tabletop",
+            "Que se han recorrido decisiones y responsabilidades."
+          ],
+          [
+            "Technical exercise",
+            "Que una acción se ha ejecutado y medido en condiciones definidas."
+          ],
+          [
+            "Integrity check",
+            "Que el contenido coincide con la referencia protegida."
+          ],
+          [
+            "Chain of custody",
+            "Quién custodió cada elemento a lo largo del tiempo."
+          ]
+        ]
+      }
+    },
+    "32": {
+      "definition": "Asset lifecycle management sigue un activo desde la adquisición hasta la retirada. Change management controla las transiciones para que el estado real y el estado aprobado sigan coincidiendo.",
+      "deeper": [
+        "Inventariar significa identificar el activo, su propietario, su función, sus dependencias y su versión. Clasificar su criticidad orienta cuánto rigor aplicar al cambio. Antes de modificarlo se evalúan impacto, pruebas, autorización y plan de reversión.",
+        "Después se compara el resultado con los criterios de aceptación. Un despliegue puede terminar sin errores y dejar de enviar registros. Documentar el estado final y actualizar el inventario permite que la siguiente persona parta de información fiable."
+      ],
+      "scenario": [
+        "Una actualización del colector del SIEM corrige un defecto y cambia el formato de fecha. El instalador informa de éxito. La prueba acordada exige que un evento de cada origen llegue con la hora correcta.",
+        "El equipo detecta que AD aparece con dos horas de diferencia. Como se supera el límite previsto, aplica la reversión acordada y comprueba la recepción normal. Registra la versión efectiva y deja pendiente corregir el formato."
+      ],
+      "vocab": [
+        [
+          "asset owner",
+          "responsable del activo"
+        ],
+        [
+          "rollback plan",
+          "plan de reversión"
+        ],
+        [
+          "acceptance criteria",
+          "criterios de aceptación"
+        ],
+        [
+          "post-change validation",
+          "validación posterior al cambio"
+        ]
+      ],
+      "refs": [
+        "config"
+      ],
+      "question": {
+        "key": "D",
+        "q": "A connector upgrade was approved and installed successfully. The change ticket requires verification of event delivery and timestamps. What should the engineer do NEXT before closing the ticket?",
+        "options": [
+          "Update the standard build to include the new connector version.",
+          "Close the ticket using the installation success message as evidence.",
+          "Roll back immediately because the connector affects a critical service.",
+          "Test delivery and timestamps end to end and record the results."
+        ],
+        "why": [
+          "Adoptar la versión como referencia antes de validar su funcionamiento podría propagar un defecto.",
+          "El mensaje solo confirma la instalación. Quedan dos criterios funcionales explícitos.",
+          "La criticidad exige cuidado, pero por ahora no hay evidencia de fallo ni un criterio de reversión cumplido.",
+          "Comprueba ambos requisitos en el servicio real y deja evidencia para decidir si el cambio puede cerrarse."
+        ]
+      },
+      "compare": {
+        "title": "Qué pregunta resuelve cada documento",
+        "rows": [
+          [
+            "Inventory",
+            "¿Qué hay instalado y quién responde por ello?"
+          ],
+          [
+            "Change request",
+            "¿Qué se propone modificar y por qué?"
+          ],
+          [
+            "Rollback plan",
+            "¿Cómo volver a un estado aceptable si falla?"
+          ],
+          [
+            "Validation record",
+            "¿Qué resultado se comprobó tras actuar?"
+          ]
+        ]
+      }
+    },
+    "33": {
+      "definition": "Data at rest son datos almacenados. Data in transit son datos que viajan entre sistemas. Data in use son datos que un proceso está utilizando. Una misma pieza de información puede pasar por los tres estados en segundos.",
+      "deeper": [
+        "Al abrir un expediente, el cifrado de disco protege el almacenamiento y TLS protege el trayecto. Cuando la aplicación muestra el contenido necesita tratar datos legibles. En ese punto cuentan los permisos del proceso, lo que se muestra y qué termina en registros o exportaciones.",
+        "Post-quantum cryptography (PQC) engloba mecanismos diseñados para resistir también ataques con ordenadores cuánticos. En una empresa, preparar la transición implica identificar dónde se usan mecanismos criptográficos, quién mantiene los productos y cuánto tiempo deben protegerse los datos."
+      ],
+      "scenario": [
+        "Una API recibe por TLS un expediente y lo almacena cifrado. Un error provoca que el sistema de observabilidad registre el contenido completo mientras la aplicación lo procesa. El equipo de soporte puede leer ese registro.",
+        "El responsable reduce los campos registrados, revisa quién puede consultarlos y aplica la política de conservación a las copias existentes. El nuevo registro constituye otra copia en reposo con su propio ciclo de protección."
+      ],
+      "vocab": [
+        [
+          "at rest",
+          "en reposo"
+        ],
+        [
+          "in transit",
+          "en tránsito"
+        ],
+        [
+          "in use",
+          "en uso"
+        ],
+        [
+          "quantum-resistant",
+          "resistente a ataques cuánticos"
+        ]
+      ],
+      "refs": [
+        "signature"
+      ],
+      "question": {
+        "key": "A",
+        "q": "A service uses TLS and encrypted storage. Support staff can still read complete customer records in diagnostic logs. Which control MOST directly reduces this exposure while retaining useful diagnostics?",
+        "options": [
+          "Log only required fields and restrict access to the resulting logs.",
+          "Require a newer TLS version between the application and the log collector.",
+          "Rotate the storage encryption keys more frequently.",
+          "Digitally sign each log batch before archiving it."
+        ],
+        "why": [
+          "Evita crear copias innecesarias y limita la lectura de las restantes, manteniendo los campos útiles para diagnóstico.",
+          "El transporte podría estar mejor protegido. El personal seguiría leyendo el contenido después de su recepción.",
+          "La rotación gestiona el ciclo de las claves. Los lectores autorizados de la aplicación seguirían viendo los mismos campos.",
+          "Una firma ayuda a comprobar origen e integridad, pero deja visible el contenido de cada registro."
+        ]
+      },
+      "compare": {
+        "title": "Qué operación necesitas",
+        "rows": [
+          [
+            "Encryption",
+            "Mantener confidencialidad con posibilidad de descifrar con la clave adecuada."
+          ],
+          [
+            "Hashing",
+            "Obtener una huella para comparar con una referencia."
+          ],
+          [
+            "Digital signature",
+            "Comprobar integridad y origen con una clave pública de confianza."
+          ],
+          [
+            "Masking",
+            "Limitar qué parte del valor queda visible en una vista."
+          ]
+        ]
+      }
+    },
+    "34": {
+      "definition": "STRIDE clasifica amenazas según lo que puede salir mal. Sirve para revisar un diseño de forma ordenada antes de seleccionar controles o pruebas.",
+      "deeper": [
+        "S es spoofing, suplantar una identidad. T es tampering, modificar sin permiso. R es repudiation, poder negar una acción sin que haya evidencia suficiente para resolver la disputa. I es information disclosure, revelar información a quien no corresponde.",
+        "D es denial of service, impedir el uso legítimo. E es elevation of privilege, obtener capacidades superiores a las autorizadas. En un incidente pueden coexistir varias categorías. Identifica el hecho exacto por el que pregunta el enunciado antes de clasificarlo."
+      ],
+      "scenario": [
+        "Un sistema registra que alguien aprobó una transferencia, pero todas las aprobaciones aparecen a nombre de una cuenta compartida. Una responsable niega haber pulsado el botón. El importe coincide con el original.",
+        "El equipo distingue la disputa sobre autoría de una posible alteración del importe. Adopta identidades individuales y conserva registros de aprobación protegidos con hora, importe y persona. Así puede investigar una negación posterior."
+      ],
+      "vocab": [
+        [
+          "deny having performed an action",
+          "negar haber realizado una acción"
+        ],
+        [
+          "alter a record",
+          "modificar un registro"
+        ],
+        [
+          "gain additional privileges",
+          "obtener privilegios adicionales"
+        ],
+        [
+          "disclose information",
+          "divulgar información"
+        ]
+      ],
+      "refs": [
+        "testing"
+      ],
+      "question": {
+        "key": "C",
+        "q": "A reviewer is identified correctly, and the audit log records a change to an approved invoice amount without the required consent. Which STRIDE category BEST describes the unauthorized alteration itself?",
+        "options": [
+          "Spoofing.",
+          "Repudiation.",
+          "Tampering.",
+          "Elevation of privilege."
+        ],
+        "why": [
+          "Se conoce la identidad real del revisor. El caso no describe que se haya hecho pasar por otra persona.",
+          "La cuestión sería si el revisor pudiera negar la acción sin evidencia suficiente. Aquí se pregunta por la modificación en sí.",
+          "Cambiar el contenido de un documento sin autorización afecta a su integridad. La pista es unauthorized change.",
+          "No se describe adquisición de un rol o capacidad superior como objeto de análisis. El enunciado aísla el cambio del importe."
+        ]
+      }
+    },
+    "55": {
+      "definition": "Data handling aplica reglas de uso según la sensibilidad del dato. Antes de enviar contenido a una herramienta de IA hay que identificar qué incluye, qué necesita la tarea y si ese destino está autorizado.",
+      "deeper": [
+        "Classification asigna sensibilidad. Labeling la comunica. Masking oculta partes de una vista. Sustituir nombres por códigos puede dejar datos vinculables mediante otra tabla o detalles del relato. Un texto libre también puede identificar a alguien.",
+        "Media sanitization se ocupa de la recuperabilidad de datos en un soporte. El método depende del medio, su destino y el nivel de protección requerido. Borrar una fila de un informe no resuelve qué queda en el almacenamiento original, réplicas o archivos históricos."
+      ],
+      "scenario": [
+        "Una analista quiere resumir un ticket con IA. Ha ocultado el correo, pero el texto conserva número de incidencia, ubicación y una descripción clínica. El servicio público no está aprobado para esa categoría.",
+        "La analista usa la herramienta interna autorizada y reduce los campos al mínimo. Para enseñar el flujo en una formación crea un ejemplo ficticio. Al retirar el equipo de trabajo, el área responsable verifica por separado el saneamiento del soporte."
+      ],
+      "vocab": [
+        [
+          "approved destination",
+          "destino autorizado"
+        ],
+        [
+          "free-text field",
+          "campo de texto libre"
+        ],
+        [
+          "re-identification risk",
+          "riesgo de reidentificación"
+        ],
+        [
+          "media sanitization",
+          "saneamiento de soportes"
+        ]
+      ],
+      "refs": [
+        "controls"
+      ],
+      "question": {
+        "key": "B",
+        "q": "Policy permits sensitive tickets only in an approved internal AI service. A ticket contains names, unique case details, and medical information. Which approach BEST supports summarization under this policy?",
+        "options": [
+          "Remove names and submit the remaining narrative to a public service.",
+          "Minimize the ticket content and use the approved internal service.",
+          "Replace names with stable identifiers and use a public service with short retention.",
+          "Use a public service over an encrypted connection with history disabled."
+        ],
+        "why": [
+          "Los detalles singulares y médicos siguen siendo sensibles. Quitar nombres no autoriza el destino.",
+          "Combina la autorización del destino con la reducción de datos innecesarios para la tarea.",
+          "La seudonimización y una retención breve reducen ciertos riesgos, pero la política sigue restringiendo el servicio permitido.",
+          "El cifrado protege el trayecto y desactivar el historial cambia una opción del servicio. El destino continúa sin aprobación."
+        ]
+      },
+      "compare": {
+        "title": "Qué cambia con cada medida",
+        "rows": [
+          [
+            "Labeling",
+            "Comunica la clasificación a personas y sistemas."
+          ],
+          [
+            "Masking",
+            "Oculta información en una representación concreta."
+          ],
+          [
+            "Pseudonymization",
+            "Sustituye identificadores y puede permitir revincular datos con información adicional."
+          ],
+          [
+            "Sanitization",
+            "Busca impedir que se recupere información del medio con el nivel de esfuerzo contemplado."
+          ]
+        ]
+      }
+    },
+    "56": {
+      "definition": "Un SIEM reúne y correlaciona eventos. SOAR coordina tareas entre herramientas mediante flujos o playbooks. Triage consiste en decidir qué atender antes según la evidencia y el impacto.",
+      "deeper": [
+        "Correlacionar es conectar hechos que aislados dirían poco. Una hora, una identidad y un activo comunes pueden relacionar una alerta con un cambio. Para priorizar, verifica si la acción tuvo éxito, qué activo afecta, cuántos sistemas alcanza y si el daño continúa.",
+        "Una herramienta de IA puede agrupar duplicados para reducir la fatiga por alertas. Revisa muestras de lo descartado para detectar falsos negativos. Una regla que deja de avisar puede parecer más precisa mientras pierde incidentes reales."
+      ],
+      "scenario": [
+        "El SIEM registra cientos de intentos bloqueados contra un equipo de laboratorio y un cambio de privilegios exitoso en producción. XSOAR busca el responsable del activo y el ticket asociado al cambio. No encuentra autorización.",
+        "La guardia prioriza verificar el cambio con el dueño de la cuenta y aplica el procedimiento de escalado. Agrupa los bloqueos para analizarlos después. El volumen de avisos y la gravedad del producto no decidieron por sí solos el orden."
+      ],
+      "vocab": [
+        [
+          "alert fatigue",
+          "fatiga por alertas"
+        ],
+        [
+          "successful action",
+          "acción realizada con éxito"
+        ],
+        [
+          "correlate related events",
+          "relacionar eventos vinculados"
+        ],
+        [
+          "miss a genuine incident",
+          "pasar por alto un incidente real"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "D",
+        "q": "A SOC must prioritize one event for immediate human review. Which event presents the GREATEST concern based on the available evidence?",
+        "options": [
+          "Repeated blocked sign-ins to a disabled test account with no successful session.",
+          "A high-volume data transfer matching an approved backup job and destination.",
+          "An unusual login location for a service identity running in a verified secondary region.",
+          "An unauthorized production identity privilege grant that was used immediately."
+        ],
+        "why": [
+          "Conviene analizar el patrón, pero los controles bloquearon los intentos y la cuenta es de prueba.",
+          "El volumen merece contexto. El trabajo autorizado y su destino explican la actividad observada.",
+          "La ubicación coincide con una carga autorizada. Hay una explicación comprobada de la anomalía.",
+          "Hay una acción efectiva sobre un activo crítico y uso posterior del privilegio. La combinación exige revisión prioritaria."
+        ]
+      }
+    },
+    "57": {
+      "definition": "NIST SP 800-61 Rev. 3 integra incident response en la gestión continua del riesgo. Govern, Identify y Protect ayudan a preparar la organización. Detect, Respond y Recover articulan la gestión del incidente.",
+      "deeper": [
+        "El modelo de funciones y el vocabulario de las tareas operativas responden a niveles distintos. Detect incluye descubrir y analizar señales. Limitar daños y retirar la causa son actuaciones de Respond. Recover incluye restablecer capacidades y comprobar que el negocio puede utilizarlas.",
+        "Las lecciones aprendidas pueden modificar cualquier función. Una mejora queda incompleta si solo se comenta en una reunión. Conviene asignar responsable, fecha y una forma de comprobar si el cambio resuelve el problema observado."
+      ],
+      "scenario": [
+        "Tras un incidente, la API vuelve a responder, pero las colas de pedidos siguen retrasadas. El responsable verifica que se procesan pedidos nuevos y pendientes antes de comunicar la recuperación completa.",
+        "La revisión descubre que el turno nocturno tardó en localizar al responsable. Se actualiza el árbol de contactos y se ensaya fuera del horario habitual. El ejercicio permite medir si la corrección funciona en las mismas condiciones."
+      ],
+      "vocab": [
+        [
+          "restore business capabilities",
+          "restablecer capacidades del negocio"
+        ],
+        [
+          "lessons learned",
+          "lecciones aprendidas"
+        ],
+        [
+          "after-action review",
+          "revisión posterior a la actuación"
+        ],
+        [
+          "follow-up action",
+          "acción de seguimiento"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "A",
+        "q": "Service has been restored and validated. A review finds that an outdated contact list delayed containment. Which action BEST demonstrates that the organization has addressed the finding?",
+        "options": [
+          "Update the list, assign an owner, and run a contact drill.",
+          "Record the delay in the incident report and archive the timeline.",
+          "Repeat the application recovery test using the same backup.",
+          "Increase the severity assigned to future alerts for the same service."
+        ],
+        "why": [
+          "La acción corrige la causa concreta del retraso y verifica que el nuevo canal funciona. Queda una persona responsable.",
+          "Conserva la experiencia, pero los datos de contacto desactualizados seguirían ralentizando la respuesta.",
+          "Verifica restauración. El fallo observado afectaba a la localización de responsables durante la contención.",
+          "Cambiar la prioridad podría adelantar el aviso. El equipo seguiría sin localizar a la persona adecuada."
+        ]
+      },
+      "compare": {
+        "title": "Cómo encajan las tareas",
+        "rows": [
+          [
+            "Preparation",
+            "Políticas, inventario, responsabilidades y protección previos."
+          ],
+          [
+            "Detect",
+            "Identificar y analizar señales relevantes."
+          ],
+          [
+            "Respond",
+            "Coordinar, comunicar y mitigar el incidente."
+          ],
+          [
+            "Recover",
+            "Restablecer y comprobar las operaciones afectadas."
+          ],
+          [
+            "Improvement",
+            "Incorporar lo aprendido a controles, decisiones y ejercicios."
+          ]
+        ]
+      }
+    },
+    "58": {
+      "definition": "Una configuration baseline describe el estado aprobado. Hardening reduce la superficie expuesta. End of life (EOL) señala una etapa del ciclo del producto y conviene comprobar por separado cuándo termina el soporte.",
+      "deeper": [
+        "Una diferencia entre inventario y baseline puede ser un cambio autorizado, una excepción o una desviación. Antes de corregirla, consulta las aprobaciones, su alcance y vigencia. Esto evita deshacer una necesidad operativa documentada.",
+        "Los fabricantes pueden distinguir fin de venta, fin de mantenimiento y fin de soporte. Comprueba qué actualizaciones seguirán disponibles. Si la sustitución tarda, evalúa el riesgo, limita temporalmente la exposición y asigna una fecha para retirar la dependencia."
+      ],
+      "scenario": [
+        "Un colector antiguo utiliza un servicio deshabilitado en la baseline. La excepción permitía mantenerlo hasta migrar un conector, pero ya ha vencido. El proveedor confirma que dejará de publicar correcciones.",
+        "El dueño identifica los sistemas que dependen del colector. Con gestión de riesgos acuerda restricciones temporales y un plan de migración con responsable y fecha. Antes de retirar el equipo verifica que el nuevo recibe todos los registros."
+      ],
+      "vocab": [
+        [
+          "approved baseline",
+          "configuración de referencia aprobada"
+        ],
+        [
+          "configuration drift",
+          "desviación de la configuración"
+        ],
+        [
+          "end of support",
+          "fin del soporte"
+        ],
+        [
+          "time-limited exception",
+          "excepción de duración limitada"
+        ]
+      ],
+      "refs": [
+        "config"
+      ],
+      "question": {
+        "key": "C",
+        "q": "A configuration scan finds a service enabled against the approved baseline. Operations says it supports a critical dependency under an exception. No active compromise is suspected. What should the analyst do FIRST?",
+        "options": [
+          "Disable the service immediately to restore the baseline.",
+          "Adopt the observed configuration as the new baseline.",
+          "Check exception approval, asset scope, and expiry.",
+          "Suppress future alerts for the service on all critical assets."
+        ],
+        "why": [
+          "La corrección inmediata podría interrumpir una dependencia autorizada. No se ha indicado una emergencia.",
+          "El estado observado no se convierte en estándar aprobado por el hecho de estar en producción.",
+          "Se comprueba si la excepción cubre realmente ese equipo, servicio y periodo antes de elegir una actuación.",
+          "Incluso una excepción válida podría limitarse a un activo y a unas fechas. La supresión general ocultaría otras desviaciones."
+        ]
+      },
+      "compare": {
+        "title": "Qué conviene consultar",
+        "rows": [
+          [
+            "Asset inventory",
+            "Versiones y equipos que existen realmente."
+          ],
+          [
+            "Baseline",
+            "Configuración aprobada para ese tipo de activo."
+          ],
+          [
+            "Exception register",
+            "Desviaciones autorizadas, condiciones y caducidad."
+          ],
+          [
+            "Vendor lifecycle notice",
+            "Fechas y alcance del soporte del fabricante."
+          ]
+        ]
+      }
+    },
+    "59": {
+      "definition": "Una security assessment debe elegirse según la evidencia que necesitas. La revisión de diseño anticipa riesgos, las pruebas técnicas observan controles y los ejercicios de equipo comprueban cómo se detecta y responde.",
+      "deeper": [
+        "Un vulnerability scan señala posibles debilidades para revisar. Una prueba de penetración autorizada evalúa el impacto dentro de un alcance acordado. Para controles físicos, una evaluación autorizada puede comprobar si se detecta una entrada sin acreditación individual (tailgating).",
+        "Red team simula comportamientos adversarios dentro de las reglas acordadas. Blue team defiende y responde. Purple teaming implica colaboración para comparar lo simulado con lo observado y volver a probar las mejoras. El objetivo determina cuánto se comparte durante el ejercicio."
+      ],
+      "scenario": [
+        "La dirección quiere saber por qué un ejercicio autorizado generó registros pero ninguna alerta. El equipo de simulación y el SOC comparan sus cronologías. Descubren que el colector omitía un campo que necesitaba la regla.",
+        "Corrigen la recogida en pruebas y repiten el ejercicio acordado. Esta vez el SIEM genera el caso y la guardia recibe la información necesaria. El resultado demuestra la mejora para esa situación concreta."
+      ],
+      "vocab": [
+        [
+          "rules of engagement",
+          "reglas y límites autorizados del ejercicio"
+        ],
+        [
+          "within scope",
+          "dentro del alcance acordado"
+        ],
+        [
+          "detection coverage",
+          "cobertura de detección"
+        ],
+        [
+          "tailgating",
+          "entrada detrás de otra persona sin acreditación propia"
+        ]
+      ],
+      "refs": [
+        "testing"
+      ],
+      "question": {
+        "key": "B",
+        "q": "An authorized exercise exposed a monitoring gap. Management wants defenders and simulation staff to compare observations in real time, tune alerts, and repeat the same scenario. Which approach BEST fits?",
+        "options": [
+          "An independent red team assessment with findings withheld until completion.",
+          "A purple team exercise with shared objectives and iterative validation.",
+          "A blue team tabletop focused on escalation responsibilities.",
+          "A scheduled vulnerability scan followed by a remediation report."
+        ],
+        "why": [
+          "Una evaluación independiente puede medir la reacción sin aviso. Retener los hallazgos impide la colaboración inmediata solicitada.",
+          "Ambos equipos comparten evidencia, ajustan la detección y repiten el caso para comprobar que la mejora funciona.",
+          "Permite discutir decisiones, pero no genera por sí mismo la telemetría que se quiere cotejar y volver a validar.",
+          "Aporta indicios sobre debilidades técnicas. El objetivo de la empresa es observar y afinar la respuesta conjunta."
+        ]
+      }
+    }
+  }
+}

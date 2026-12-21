@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AZ-900 · Aula Studio</title>
+<link rel="stylesheet" href="../studio/base.css">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<aside id="rail"></aside>
+<main>
+<header class="between"><div><small class="caps">Microsoft · AZ-900</small><h1 id="title"></h1></div>
+<div class="row"><button id="search" aria-label="Buscar conceptos" onclick="searchOpen()"></button><button id="theme" onclick="theme(true)"></button></div></header>
+<p id="alert" role="alert"></p>
+<div id="active"></div>
+<div id="view" tabindex="-1"></div>
+<footer>Práctica independiente · Progreso guardado en este navegador</footer>
+</main>
+<nav id="dock" aria-label="Accesos rápidos"></nav>
+<dialog id="modal" aria-labelledby="modalName"><div class="between"><h2 id="modalName"></h2><button id="close" aria-label="Cerrar" onclick="$('modal').close()">×</button></div><div id="body"></div></dialog>
+<script src="../studio/ui.js"></script>
+<script src="../studio/art.js"></script>
+<script src="content.js"></script>
+<script src="maps.js"></script>
+<script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="labs.js"></script>
+<script>theme(); render()</script>
+</body></html>

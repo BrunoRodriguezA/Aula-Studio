@@ -1,0 +1,667 @@
+{
+  "sources": {
+    "learning": [
+      "NIST · Formación",
+      "https://csrc.nist.gov/pubs/sp/800/50/r1/final"
+    ],
+    "metrics": [
+      "NIST · Medición",
+      "https://csrc.nist.gov/pubs/sp/800/55/v1/final"
+    ],
+    "supply": [
+      "NIST · Cadena de suministro",
+      "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final"
+    ]
+  },
+  "lessons": {
+    "9": {
+      "definition": "Governance, Risk and Compliance (GRC) conecta tres decisiones. ¿Quién fija las reglas? ¿Qué podría salir mal y cuánto nos importa? ¿Cómo comprobamos que cumplimos nuestras obligaciones?",
+      "deeper": [
+        "Governance reparte autoridad y responsabilidades. La dirección fija cuánto riesgo está dispuesta a asumir para alcanzar un objetivo (risk appetite). Un responsable puede aceptar riesgo dentro de la autoridad delegada.",
+        "Risk management compara la exposición con esos límites y propone medidas. Compliance comprueba obligaciones concretas. Incluso si una auditoría sale bien, puede quedar riesgo residual. NIST CSF 2.0 sitúa estas decisiones en Govern, que orienta las demás funciones.",
+        "Un framework organiza los resultados que se quieren conseguir. Una herramienta GRC relaciona obligaciones con controles, responsables y evidencias. Si un informe cambia a verde porque alguien adjuntó un documento, todavía hay que valorar si ese documento demuestra la eficacia del control."
+      ],
+      "scenario": [
+        "Un área pide conectar XSOAR con una API externa para enriquecer alertas. La API recibe direcciones de clientes. El contrato permite el envío, pero el proveedor conserva los datos más tiempo del admitido por dirección.",
+        "El equipo propone filtrar los campos antes del envío y documenta qué datos quedarían expuestos. El dueño del riesgo compara el resultado con su límite de decisión. Si lo supera, lo eleva a quien pueda autorizar la excepción."
+      ],
+      "vocab": [
+        [
+          "risk appetite",
+          "nivel de riesgo que se está dispuesto a asumir"
+        ],
+        [
+          "within delegated authority",
+          "dentro de la autoridad delegada"
+        ],
+        [
+          "be held accountable",
+          "responder por el resultado"
+        ],
+        [
+          "meet an obligation",
+          "cumplir una obligación"
+        ]
+      ],
+      "refs": [
+        "appetite",
+        "response"
+      ],
+      "question": {
+        "key": "C",
+        "q": "A business owner wants to launch a compliant service. Residual risk exceeds the owner's delegated limit. What should the owner do NEXT?",
+        "options": [
+          "Record compliance as evidence of risk acceptance.",
+          "Seek an independent risk acceptance decision from the external auditor.",
+          "Escalate the risk and options to the authorized decision maker.",
+          "Assign acceptance to the team that implemented the controls."
+        ],
+        "why": [
+          "Cumplir una obligación no demuestra que alguien autorizado haya aceptado la exposición restante.",
+          "El auditor aporta una evaluación independiente. Aprobar el riesgo sería una decisión de gestión.",
+          "El límite de delegación determina quién puede decidir. Esa persona necesita conocer la exposición y las opciones.",
+          "Quien implanta los controles puede informar de sus límites, pero esa función no le da autoridad para aceptar la excepción."
+        ]
+      },
+      "compare": {
+        "title": "Quién decide y quién ejecuta",
+        "rows": [
+          [
+            "Risk owner",
+            "Responde por la gestión del riesgo y decide dentro de su autoridad."
+          ],
+          [
+            "Control owner",
+            "Se ocupa del funcionamiento de una medida concreta."
+          ],
+          [
+            "Auditor",
+            "Evalúa con independencia las evidencias del control."
+          ]
+        ]
+      }
+    },
+    "10": {
+      "definition": "Business continuity (BC) mantiene las actividades esenciales durante una interrupción. Disaster recovery (DR) recupera los sistemas y datos que las sostienen.",
+      "deeper": [
+        "Imagina dos relojes al producirse el fallo. Recovery time objective (RTO) mira hacia delante y fija cuánto tiempo se admite hasta recuperar el servicio acordado. Recovery point objective (RPO) mira hacia atrás y limita cuánta actividad reciente se puede perder, medida en tiempo.",
+        "El Business Impact Analysis (BIA) ayuda a fijar ambos objetivos. Para comprobarlos, distingue la hora del último dato recuperable, la hora del fallo y el momento en que el negocio pudo volver a operar. Los objetivos se fijan antes del incidente."
+      ],
+      "scenario": [
+        "A las 14.00 cae la plataforma de pedidos. El equipo recoge compras por teléfono mientras restaura el sistema. A las 15.30 la aplicación permite vender con datos de las 13.40.",
+        "Con un RTO de dos horas la recuperación llega a tiempo. Con un RPO de diez minutos, faltan diez minutos más de lo tolerado. Los pedidos telefónicos cubren la caída, pero hay que reconciliar también los veinte minutos anteriores al fallo."
+      ],
+      "vocab": [
+        [
+          "resume operations",
+          "reanudar la actividad"
+        ],
+        [
+          "allowable data loss",
+          "pérdida de datos admisible"
+        ],
+        [
+          "point in time",
+          "instante de referencia"
+        ],
+        [
+          "within the target",
+          "dentro del objetivo"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "A",
+        "q": "A payroll system fails at 09:00. Its RTO is 90 minutes and its RPO is 15 minutes. Staff can process payroll again at 10:40 using records through 08:50. Which assessment is MOST accurate?",
+        "options": [
+          "The recovery time target was missed, but the recovery point target was met.",
+          "Both targets were met because the recovered records were recent enough.",
+          "The recovery point target was missed, but the recovery time target was met.",
+          "Both targets were missed because the records were 110 minutes old at restart."
+        ],
+        "why": [
+          "Transcurrieron 100 minutos hasta volver a operar, diez más del límite. Solo se perdieron diez minutos de datos, dentro de los quince permitidos.",
+          "La antigüedad de los registros solo permite evaluar el RPO. Hay que medir también la duración del corte.",
+          "Esta lectura intercambia los relojes. Los diez minutos anteriores al fallo miden pérdida y los cien posteriores miden interrupción.",
+          "El RPO se calcula respecto al fallo. Sumarle el tiempo de restauración cuenta dos veces el efecto de la caída."
+        ]
+      }
+    },
+    "11": {
+      "definition": "Un alternate site es una sede alternativa para recuperar la operación. Hot, warm y cold indican cuánto trabajo queda por hacer antes de poder usarla.",
+      "deeper": [
+        "Una sala con electricidad y comunicaciones puede seguir necesitando equipos, programas y datos. Cuantos más elementos estén preparados, menos tareas quedarán durante la emergencia. Mantenerlos listos consume recursos incluso en días normales.",
+        "La etiqueta de la sede orienta, pero el tiempo de recuperación se demuestra con pruebas. Un KPI permite seguir el tiempo real de activación. Un KRI puede advertir que las réplicas se están quedando atrasadas antes de una caída."
+      ],
+      "scenario": [
+        "Una aseguradora tolera ocho horas sin su aplicación. Equipar una sala vacía llevaría dos días. En la sede intermedia ya hay servidores y red, y el ensayo de configuración y carga de datos termina en cuatro horas.",
+        "La empresa elige la sede intermedia por coste y margen. En cada ensayo cronometra también el acceso de los agentes y la primera póliza emitida. Así detecta si el directorio añade una espera que el equipo de servidores no midió."
+      ],
+      "vocab": [
+        [
+          "standby facility",
+          "instalación de reserva"
+        ],
+        [
+          "fully operational",
+          "plenamente operativo"
+        ],
+        [
+          "lead time",
+          "tiempo necesario para estar listo"
+        ],
+        [
+          "at the lowest recurring cost",
+          "con el menor coste recurrente"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "D",
+        "q": "A recovery plan allows six hours of downtime. Each option meets the data loss target. Which tested arrangement meets the time objective at the LOWEST monthly cost?",
+        "options": [
+          "A ready-to-use site activated in 15 minutes for $9,000.",
+          "A powered facility equipped within 12 hours for $1,200.",
+          "An active secondary region with immediate failover for $12,000.",
+          "A pre-equipped site validated in four hours for $4,000."
+        ],
+        "why": [
+          "Una sede hot da margen de sobra, pero se paga por una rapidez que el requisito no exige.",
+          "El coste de la sede cold atrae, pero preparar los equipos supera las seis horas.",
+          "La conmutación inmediata reduce el corte al mínimo y tiene el coste más alto. El criterio es coste entre las opciones viables.",
+          "La sede warm ya probada cumple los dos objetivos y cuesta menos que las otras dos alternativas capaces de hacerlo."
+        ]
+      }
+    },
+    "23": {
+      "definition": "Redundancy mantiene disponible una función si falla un componente. Un backup permite volver a una versión anterior cuando el contenido se pierde o se daña.",
+      "deeper": [
+        "Una réplica fiel copia las operaciones válidas, incluidos los borrados accidentales. Pregunta si necesitas otro sistema que siga funcionando o el estado de ayer. Pueden hacer falta las dos cosas.",
+        "Failover prueba el cambio al recurso alternativo. Restore prueba la recuperación de datos. Para comprobar la duración máxima tolerable de la interrupción (MAD), incluye el tiempo que necesita el negocio para validar datos y ponerse al día."
+      ],
+      "scenario": [
+        "Una sincronización de AD elimina por error la pertenencia de varios usuarios a grupos. Los dos centros siguen disponibles y ambos muestran el mismo error. Cambiar de centro deja a los usuarios igual.",
+        "El equipo recupera una versión protegida en un entorno aislado, compara los grupos con las altas recientes y valida el resultado con cada área. El ensayo descubre que reconciliar cambios tarda más que leer la copia."
+      ],
+      "vocab": [
+        [
+          "single point of failure",
+          "punto único de fallo"
+        ],
+        [
+          "switch over",
+          "pasar al sistema alternativo"
+        ],
+        [
+          "last known good state",
+          "último estado correcto conocido"
+        ],
+        [
+          "catch up on pending work",
+          "ponerse al día con el trabajo pendiente"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "B",
+        "q": "Two synchronized replicas passed a failover test. Management now wants evidence that a corrupted table can be recovered without losing valid later transactions. Which test BEST addresses that concern?",
+        "options": [
+          "Run another replica failover test at peak transaction volume.",
+          "Restore in isolation and reconcile later valid entries.",
+          "Measure replication lag during a batch update.",
+          "Verify that scheduled backup jobs report success."
+        ],
+        "why": [
+          "Verifica capacidad durante la conmutación, pero ambas réplicas pueden contener la misma corrupción.",
+          "Demuestra tanto la recuperación histórica como la posibilidad de conservar cambios posteriores legítimos.",
+          "El retraso indica lo reciente que es la réplica. Una réplica perfectamente actual puede estar dañada.",
+          "El informe acredita la ejecución de tareas. Falta demostrar que la tabla se puede restaurar y conciliar."
+        ]
+      },
+      "compare": {
+        "title": "Qué fallo resuelve",
+        "rows": [
+          [
+            "Failover",
+            "Cambia el servicio a otro componente operativo."
+          ],
+          [
+            "Replication",
+            "Mantiene copias sincronizadas y puede propagar errores."
+          ],
+          [
+            "Versioned backup",
+            "Conserva estados anteriores para recuperar información."
+          ]
+        ]
+      }
+    },
+    "24": {
+      "definition": "Security awareness ayuda a reconocer una situación de riesgo. Una cultura de seguridad se observa en lo que hace la gente cuando actuar de forma segura cuesta tiempo o implica admitir un error.",
+      "deeper": [
+        "Reconocer una señal, saber actuar y comprender por qué se actúa son logros diferentes. Una campaña recuerda el riesgo. Training permite practicar una tarea. Education construye criterios para resolver situaciones nuevas.",
+        "Mide lo que quieres cambiar. Para estudiar conductas, compara grupos y simulaciones similares, usa como denominador las personas expuestas y observa también cuánto tardan en avisar. Una subida de avisos puede indicar más confianza.",
+        "El liderazgo refuerza la conducta con el ejemplo. Si un directivo pide que le envíen una contraseña por chat, el equipo debe usar el proceso de recuperación aprobado aunque la solicitud parezca urgente. Un gestor de contraseñas autorizado ayuda a usar secretos distintos en cada servicio."
+      ],
+      "scenario": [
+        "Una empleada de compras abrió un adjunto y tardó una hora en avisar por miedo a una sanción. Durante ese tiempo el SOC desconocía qué equipo debía revisar.",
+        "El equipo simplifica el botón de aviso, ensaya el proceso y agradece las comunicaciones tempranas. Al mes compara el porcentaje de destinatarios que avisaron en diez minutos ante mensajes de dificultad similar."
+      ],
+      "vocab": [
+        [
+          "report promptly",
+          "avisar sin demora"
+        ],
+        [
+          "raise awareness",
+          "sensibilizar"
+        ],
+        [
+          "hands-on training",
+          "formación práctica"
+        ],
+        [
+          "completion rate",
+          "porcentaje de finalización"
+        ]
+      ],
+      "refs": [
+        "learning"
+      ],
+      "question": {
+        "key": "C",
+        "q": "After a reporting campaign, simulated phishing messages reach twice as many employees. Which metric BEST shows whether employees now report suspicious messages sooner and more consistently?",
+        "options": [
+          "The total number of reports received in each campaign.",
+          "The average score on the follow-up knowledge quiz.",
+          "The share of recipients reporting similar messages within ten minutes.",
+          "The median time taken by analysts to respond to reports during each campaign."
+        ],
+        "why": [
+          "Al duplicar destinatarios pueden duplicarse los avisos sin cambiar la conducta individual.",
+          "El cuestionario mide reconocimiento de conceptos. La pregunta quiere observar una acción bajo presión.",
+          "Usa una base comparable e incorpora frecuencia y rapidez. Cada destinatario cuenta una vez.",
+          "Ese reloj empieza cuando el empleado ya ha avisado. Mide la capacidad del SOC."
+        ]
+      }
+    },
+    "25": {
+      "definition": "Un dashboard selecciona métricas para tomar decisiones. Un Key Performance Indicator (KPI) sigue un objetivo de rendimiento. Un Key Risk Indicator (KRI) avisa de cambios en la exposición al riesgo.",
+      "deeper": [
+        "Un número aislado carece de contexto. Define qué entra en el recuento, con qué total se compara, durante qué periodo y qué decisión se tomará al cruzar el umbral.",
+        "La misma medida puede tener dos usos. El tiempo de parcheo puede medir el rendimiento del equipo o advertir de exposición prolongada. Busca si la pregunta pide evaluar el trabajo realizado o anticipar una pérdida.",
+        "Un dashboard ayuda a vigilar señales actuales. Una scorecard compara resultados con metas durante un periodo. Un informe (report) explica causas y recomienda acciones. Si piden al comité saber qué áreas cumplieron sus metas trimestrales, piensa en la scorecard."
+      ],
+      "scenario": [
+        "El SOC cierra el 98 % de tickets en plazo, pero las excepciones de MFA crecen. El volumen de incidencias resueltas oculta cuentas privilegiadas desprotegidas.",
+        "El panel de dirección muestra la proporción de cuentas privilegiadas con excepción vencida, su tendencia y quién revisará cada desviación. El equipo conserva el detalle por cuenta para actuar."
+      ],
+      "vocab": [
+        [
+          "exceed a threshold",
+          "superar un umbral"
+        ],
+        [
+          "leading indicator",
+          "indicador anticipado"
+        ],
+        [
+          "overdue review",
+          "revisión fuera de plazo"
+        ],
+        [
+          "trend over time",
+          "evolución en el tiempo"
+        ]
+      ],
+      "refs": [
+        "metrics"
+      ],
+      "question": {
+        "key": "B",
+        "q": "Management wants early warning that access risk is growing as the workforce expands. Which measure is the BEST fit for the executive dashboard?",
+        "options": [
+          "Number of access requests completed per analyst.",
+          "Share of privileged accounts overdue for review.",
+          "Total losses from confirmed access incidents last year.",
+          "Average approval time for new employee accounts."
+        ],
+        "why": [
+          "Mide productividad. Procesar muchas solicitudes es compatible con dejar privilegios sin revisar.",
+          "Una proporción permite comparar plantillas distintas. El vencimiento anticipa la posibilidad de permisos indebidos.",
+          "Cuantifica consecuencias ya materializadas. La dirección quiere actuar antes del próximo incidente.",
+          "Informa de la rapidez del alta. No dice si los accesos sensibles siguen justificados."
+        ]
+      }
+    },
+    "40": {
+      "definition": "Un Business Impact Analysis (BIA) estudia qué consecuencias tendría interrumpir una actividad a medida que pasa el tiempo y qué necesita esa actividad para funcionar.",
+      "deeper": [
+        "Empieza por el resultado de negocio. Pregunta qué entrega se retrasaría, en qué momento el daño sería inaceptable y si existe una alternativa manual. Después identifica personas, proveedores, instalaciones, datos y sistemas indispensables.",
+        "Una dependencia puede tener poca visibilidad y ser urgente. Si dos aplicaciones necesitan el mismo servicio de identidad, recuperar ambas requiere incluir ese servicio en su presupuesto de tiempo. El orden técnico se deduce de las dependencias."
+      ],
+      "scenario": [
+        "Un almacén debe despachar pedidos en tres horas. El sistema de etiquetas necesita el directorio y tarda una hora en arrancar y validar impresiones. El directorio necesita dos horas para recuperarse.",
+        "Arrancar primero el portal comercial consumiría el margen disponible. La prueba empieza por identidad y continúa con etiquetas. Al quedar sin margen para incidencias, el negocio ensaya también etiquetas manuales."
+      ],
+      "vocab": [
+        [
+          "time-sensitive process",
+          "proceso sensible al tiempo"
+        ],
+        [
+          "upstream dependency",
+          "dependencia previa"
+        ],
+        [
+          "maximum tolerable downtime",
+          "tiempo máximo tolerable de interrupción"
+        ],
+        [
+          "manual workaround",
+          "alternativa manual provisional"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "D",
+        "q": "A dispatch service must be usable within four hours. It needs one hour of validation after identity services return. No workaround exists. What is the LATEST time identity services can return after the outage?",
+        "options": [
+          "One hour.",
+          "Four hours.",
+          "Five hours.",
+          "Three hours."
+        ],
+        "why": [
+          "La hora corresponde a la validación posterior. Restaurar identidad tan pronto daría margen, pero se pregunta por el límite.",
+          "A las cuatro horas debe funcionar el despacho completo. Aún faltaría una hora de validación.",
+          "Sumar la validación al objetivo amplía unilateralmente el tiempo admitido por el negocio.",
+          "Se trabaja hacia atrás desde la hora límite. Cuatro horas menos una de validación dejan tres para identidad."
+        ]
+      },
+      "compare": {
+        "title": "Qué pregunta se investiga",
+        "rows": [
+          [
+            "BIA",
+            "¿Qué daño causa el corte según su duración?"
+          ],
+          [
+            "Risk assessment",
+            "¿Qué puede pasar, con qué probabilidad y con qué impacto?"
+          ],
+          [
+            "Recovery sequence",
+            "¿En qué orden se deben restablecer las dependencias?"
+          ]
+        ]
+      }
+    },
+    "41": {
+      "definition": "Un full backup guarda todo el conjunto seleccionado. Un differential guarda los cambios desde la última copia completa. Un incremental guarda los cambios desde la última copia de la cadena.",
+      "deeper": [
+        "Imagina una carpeta que recibe un archivo diario. El diferencial del miércoles contiene los archivos de lunes, martes y miércoles si la completa fue el domingo. El incremental del miércoles solo aporta el archivo nuevo de ese día.",
+        "Para restaurar, reconstruye la secuencia necesaria. Los incrementales suelen reducir lo escrito cada día, pero exigen más piezas al recuperar. La frecuencia determina qué periodos quedan sin copia y la prueba de restauración indica cuánto se tarda."
+      ],
+      "scenario": [
+        "Una empresa guarda un full el domingo y pruebas de compra cada noche. El martes se daña la copia de ese día. Un fallo obliga a regresar al cierre del miércoles.",
+        "Si todos los días fueron incrementales se rompe la cadena. Si fueron diferenciales, el miércoles vuelve a incluir los cambios del martes. El equipo documenta las piezas necesarias y verifica el último pedido recuperado."
+      ],
+      "vocab": [
+        [
+          "since the last full backup",
+          "desde la última copia completa"
+        ],
+        [
+          "restore chain",
+          "cadena de restauración"
+        ],
+        [
+          "most recent usable copy",
+          "copia utilizable más reciente"
+        ],
+        [
+          "in chronological order",
+          "en orden cronológico"
+        ]
+      ],
+      "refs": [],
+      "question": {
+        "key": "A",
+        "q": "A team takes a full backup on Sunday, a differential on Monday, a differential on Tuesday, and an incremental on Wednesday relative to Tuesday's backup. Which MINIMUM set restores Wednesday's state?",
+        "options": [
+          "Sunday, Tuesday, and Wednesday.",
+          "Sunday and Wednesday.",
+          "Sunday, Monday, and Wednesday.",
+          "Sunday, Monday, Tuesday, and Wednesday."
+        ],
+        "why": [
+          "El martes acumula todo desde el domingo. El miércoles añade solo lo ocurrido después de ese diferencial.",
+          "El incremental del miércoles presupone el estado del martes. Faltarían los cambios anteriores.",
+          "El lunes no contiene los cambios del martes, que tampoco aparecen en el incremental del miércoles.",
+          "Incluye las piezas necesarias, pero el diferencial del martes ya incorpora lo acumulado desde el domingo. Sobra el lunes."
+        ]
+      },
+      "compare": {
+        "title": "Piezas para recuperar el miércoles",
+        "rows": [
+          [
+            "Full diario",
+            "Solo la copia completa del miércoles."
+          ],
+          [
+            "Differential diario",
+            "Completa del domingo y diferencial del miércoles."
+          ],
+          [
+            "Incremental diario",
+            "Completa del domingo y cada incremento hasta el miércoles en orden."
+          ]
+        ]
+      }
+    },
+    "42": {
+      "definition": "Social engineering manipula decisiones aprovechando confianza, urgencia o autoridad. Un deepfake puede imitar voz o imagen y hacer que una petición falsa parezca familiar.",
+      "deeper": [
+        "Distingue el contenido de la solicitud del canal que acredita su origen. Una voz conocida y un número de devolución incluidos en el mismo mensaje pueden estar bajo el mismo control.",
+        "La comprobación independiente (out-of-band verification) parte de un dato fiable obtenido antes de la solicitud. Incluso una persona auténtica puede carecer de autoridad para saltarse una segunda aprobación."
+      ],
+      "scenario": [
+        "Una nota de voz del supuesto director financiero pide a Tesorería cambiar el IBAN de un proveedor antes del cierre. Un correo adjunto ofrece un teléfono para confirmar.",
+        "La analista pausa el cambio y consulta el contacto del proveedor en la ficha validada. El proveedor desmiente la petición. Tesorería conserva la solicitud y avisa al equipo de seguridad sin modificar la cuenta."
+      ],
+      "vocab": [
+        [
+          "impersonate an executive",
+          "suplantar a un directivo"
+        ],
+        [
+          "call back on a known number",
+          "devolver la llamada a un número conocido"
+        ],
+        [
+          "bypass approval",
+          "saltarse la aprobación"
+        ],
+        [
+          "under time pressure",
+          "con presión de tiempo"
+        ]
+      ],
+      "refs": [
+        "learning"
+      ],
+      "question": {
+        "key": "C",
+        "q": "A familiar supplier joins a video call and requests a bank change. Policy requires independent supplier confirmation before internal approval. What should the analyst do FIRST?",
+        "options": [
+          "Ask the caller to confirm the amount of the last invoice.",
+          "Forward the recording to a manager for a second opinion.",
+          "Pause the change and call the supplier's verified number on file.",
+          "Request written confirmation at the new address supplied during the call."
+        ],
+        "why": [
+          "El dato puede figurar en correspondencia previa. La comprobación seguiría dependiendo del mismo interlocutor.",
+          "Dos personas juzgarían la misma grabación. La aprobación interna viene después de confirmar con el proveedor.",
+          "El directorio aporta un canal establecido de antemano y cumple el orden de verificación.",
+          "Cambiar de medio ayuda poco cuando el propio solicitante controla la nueva dirección."
+        ]
+      },
+      "compare": {
+        "title": "Qué describe cada término",
+        "rows": [
+          [
+            "Pretexting",
+            "Historia que justifica la petición, por ejemplo un cierre urgente."
+          ],
+          [
+            "Vishing",
+            "Engaño que utiliza la voz como canal."
+          ],
+          [
+            "Deepfake",
+            "Contenido sintético que imita a alguien."
+          ],
+          [
+            "Independent verification",
+            "Comprobación mediante una fuente de confianza distinta."
+          ]
+        ]
+      }
+    },
+    "43": {
+      "definition": "Model drift describe cambios en los datos o en su relación con el resultado esperado que pueden degradar un modelo con el tiempo. Un sistema puede seguir disponible y tomar decisiones cada vez peores.",
+      "deeper": [
+        "Si cambian los importes típicos de compra, cambia la distribución de entrada. Si una señal antes asociada a fraude pasa a ser habitual en compras válidas, cambia su significado predictivo. Para saber si hay daño necesitas resultados verificados.",
+        "Vigila los errores por grupo y periodo, define un umbral y acuerda qué hacer al cruzarlo. Una caída de precisión justifica investigar. Atribuirla a manipulación deliberada requiere evidencia adicional."
+      ],
+      "scenario": [
+        "Un modelo de triaje reduce la prioridad de conexiones desde una nueva región. Tras una expansión legítima, los analistas detectan incidentes reales entre alertas que el modelo descartó.",
+        "El SOC revisa una muestra de descartes, compara los fallos por región y deriva temporalmente los casos afectados a revisión humana. Solo reactiva la automatización tras probarla con ejemplos recientes ya clasificados."
+      ],
+      "vocab": [
+        [
+          "drift over time",
+          "deriva con el tiempo"
+        ],
+        [
+          "missed cases",
+          "casos que pasaron inadvertidos"
+        ],
+        [
+          "verified outcome",
+          "resultado verificado"
+        ],
+        [
+          "fall back to manual review",
+          "recurrir a revisión manual"
+        ]
+      ],
+      "refs": [
+        "metrics"
+      ],
+      "question": {
+        "key": "B",
+        "q": "An automated triage model stays online after a merger. Analysts suspect it is missing incidents from the acquired business. Which measure would MOST directly test that concern?",
+        "options": [
+          "The percentage of time the model responds within its service target.",
+          "Missed incidents as a share of verified incidents per unit.",
+          "The percentage of escalated alerts confirmed as genuine.",
+          "The difference in average event volume before and after the merger."
+        ],
+        "why": [
+          "El servicio puede responder con rapidez y aun así equivocarse al clasificar.",
+          "Se parte de incidentes verificados incluso fuera de las alertas del modelo. Separar unidades permite detectar el problema local.",
+          "Mide la precisión de las alertas elevadas. Los casos descartados quedan fuera de ese cálculo.",
+          "Un cambio de volumen da contexto, pero no permite saber qué incidentes quedaron sin detectar."
+        ]
+      },
+      "compare": {
+        "title": "Señal, consecuencia y causa",
+        "rows": [
+          [
+            "Data drift",
+            "Cambia el perfil de las entradas."
+          ],
+          [
+            "Concept drift",
+            "Cambia la relación entre señales y resultado."
+          ],
+          [
+            "Data poisoning",
+            "Manipulación deliberada de datos para influir en el aprendizaje."
+          ],
+          [
+            "Fallback",
+            "Procedimiento alternativo para mantener la operación."
+          ]
+        ]
+      }
+    },
+    "44": {
+      "definition": "Third-party risk es la exposición que introduce depender de otra organización. Contratar un servicio reparte tareas, pero la empresa sigue teniendo que decidir si el riesgo para su negocio es aceptable.",
+      "deeper": [
+        "Antes de contratar, due diligence comprueba si el proveedor puede cumplir lo requerido. El acuerdo concreta alcance, responsabilidades, avisos y evidencias. Durante el servicio, ongoing monitoring comprueba si sigue funcionando lo pactado.",
+        "Distingue el diseño del control de su eficacia en el tiempo. Una política dice qué debería suceder. Para evaluar la ejecución, busca muestras fechadas, quién revisó, a qué cuentas afectó y cómo se cerraron las excepciones."
+      ],
+      "scenario": [
+        "Un proveedor mantiene conectores del SIEM. Promete retirar accesos al terminar cada intervención. En la revisión trimestral solo envía una captura con las cuentas activas de hoy.",
+        "El responsable cruza una muestra de órdenes cerradas durante el trimestre con registros de revocación. Encuentra dos retrasos, pide corrección y comprueba después los tiempos de baja. La foto final ocultaba los días de exposición."
+      ],
+      "vocab": [
+        [
+          "due diligence",
+          "comprobaciones previas razonables"
+        ],
+        [
+          "operating effectiveness",
+          "eficacia del control en funcionamiento"
+        ],
+        [
+          "during the review period",
+          "durante el periodo revisado"
+        ],
+        [
+          "evidence of remediation",
+          "prueba de corrección"
+        ]
+      ],
+      "refs": [
+        "supply"
+      ],
+      "question": {
+        "key": "D",
+        "q": "A vendor must revoke temporary access within one day of each job ending. Which evidence BEST demonstrates compliance throughout the past quarter?",
+        "options": [
+          "A signed agreement specifying the one-day limit.",
+          "An approved workflow showing automatic expiration settings.",
+          "A complete export showing that no temporary accounts are active today.",
+          "Job closure and revocation timestamps sampled across the quarter."
+        ],
+        "why": [
+          "Fija el compromiso contra el que se medirá el control. No documenta ninguna baja.",
+          "Acredita el diseño. Aún podrían existir cuentas fuera del flujo o fallos de ejecución.",
+          "La foto actual es compatible con bajas realizadas semanas tarde.",
+          "Permite calcular cada intervalo real desde el cierre hasta la revocación y contrastarlo con el día permitido."
+        ]
+      },
+      "compare": {
+        "title": "Qué acredita cada evidencia",
+        "rows": [
+          [
+            "Contract clause",
+            "La obligación que ha aceptado el proveedor."
+          ],
+          [
+            "Procedure",
+            "El método previsto para cumplir la obligación."
+          ],
+          [
+            "Execution records",
+            "Las actuaciones realmente realizadas y sus fechas."
+          ]
+        ]
+      }
+    }
+  }
+}
