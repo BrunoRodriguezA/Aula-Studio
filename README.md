@@ -12,7 +12,11 @@ El progreso se guarda en el almacenamiento local del navegador, con una clave po
 4. Haz un simulacro sin consultar apuntes. El reloj sigue corriendo fuera de la pestaña. Abre la corrección por áreas y repite fallos y dudas.
 5. Contrasta los resultados con la [evaluación de Microsoft](https://learn.microsoft.com/es-es/credentials/certifications/azure-fundamentals/practice/assessment?assessment-type=practice&assessmentId=23&practice-assessment-type=certification).
 
-Las 128 preguntas son casos de práctica propios. El reparto de los simulacros sigue la [guía del 20 de julio de 2026](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/az-900). Se usan 11 preguntas de conceptos, 16 de arquitectura y 13 de gobernanza en 45 minutos. La cantidad, las modalidades y la corrección por aciertos son decisiones didácticas. La puntuación oficial es escalada.
+Las 128 preguntas son casos de práctica propios. El reparto de los simulacros sigue la [guía del 20 de julio de 2026](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/az-900). El simulacro completo usa 11 preguntas de conceptos, 16 de arquitectura y 13 de gobernanza en 45 minutos. La cantidad, las modalidades y la corrección por aciertos son decisiones didácticas. La puntuación oficial es escalada.
+
+## Simulacros cortos
+
+En ambos cursos puedes elegir 10 preguntas de temas distintos en 12 minutos con corrección al finalizar. Azure incluye 3 de conceptos, 4 de arquitectura y 3 de gobernanza. CC incluye 2 de cada uno de sus 5 dominios. Al elegir las preguntas se da prioridad a las que aún no hayas visto y después a las que lleves más tiempo sin responder.
 
 ## Estructura y ampliaciones
 

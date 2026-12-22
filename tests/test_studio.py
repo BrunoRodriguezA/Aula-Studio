@@ -21,6 +21,17 @@ with sync_playwright() as pw:
 
     p.goto((ROOT/"index.html").as_uri())
     click(".cc")
+    p.wait_for_selector("#view .hero")
+    ev("go(3)")
+    click(".mockGrid button:has-text('10 preguntas')")
+    assert ev("s.run.mock && s.run.minutes===12 && s.run.ids.length===10")
+    assert ev("domains.map(d=>s.run.ids.filter(id=>byId[id].d===d).length)")==[2,2,2,2,2]
+    assert ev("new Set(s.run.ids.map(id=>byId[id].card)).size===10")
+    for _ in range(10):
+        ev("choose('A');confirmPick();advance()")
+    assert ev("!s.run && s.runs[0].answers.length===10")
+    ev("mock(10)")
+    assert ev("s.run.ids.every(id=>!s.runs[0].ids.includes(id))")
     click("a[title='Volver a mis cursos']")
     click(".az")
     p.wait_for_selector(".hero")
@@ -62,7 +73,7 @@ with sync_playwright() as pw:
     p.reload()
     assert ev("page==='quiz' && s.run.index===0")
     route("timer")
-    click("button:has-text('Iniciar simulacro')")
+    click("button:has-text('Iniciar simulacro completo')")
     click("button:has-text('Descartar y empezar')")
     p.wait_for_selector("#time")
     assert ev("domains.map((d,i)=>inDomain(i,items(s.run)).length)")==[11,16,13]
@@ -80,7 +91,7 @@ with sync_playwright() as pw:
     assert ev("score(s.history[0])===1")
     assert p.locator(".answer").count()==40
     route("timer")
-    click("button:has-text('Iniciar simulacro')")
+    click("button:has-text('Iniciar simulacro completo')")
     p.wait_for_selector(".quiz")
     ev("s.run.end=Date.now()-1;save()")
     p.reload()
@@ -89,6 +100,25 @@ with sync_playwright() as pw:
     print("Cursos, sesiones, repaso, simulacro y tiempo OK")
     p.set_viewport_size({"width":360,"height":760})
     click("#theme")
+    route("timer")
+    click("button:has-text('Iniciar simulacro corto')")
+    p.wait_for_selector(".quiz")
+    assert ev("s.run.mock && s.run.end-s.run.start===720000")
+    assert ev("domains.map((d,i)=>inDomain(i,items(s.run)).length)")==[3,4,3]
+    assert ev("new Set(items(s.run).map(q=>q.lesson)).size===10")
+    ev("byId[s.run.ids[0]].answers.forEach(j=>choose(j))")
+    click("button:has-text('Siguiente')")
+    end=ev("s.run.end")
+    p.reload()
+    assert ev("s.run.index===1 && score(s.run)===1 && s.run.end")==end
+    click("button:has-text('Revisar')")
+    assert p.locator(".map button").count()==10
+    click("button:has-text('Entregar ahora')")
+    p.wait_for_selector(".answer")
+    assert p.locator(".answer").count()==10
+    assert ev("s.history[0].mock && score(s.history[0])===1")
+    layout()
+    print("Simulacros cortos CC y Azure OK")
     route("cards")
     click("button:has-text('Estudiar 10')")
     click("button:has-text('Revelar')")

@@ -9098,7 +9098,7 @@ function mocks(){
  return `<div class="mockIntro panel"><h2>Practica el ritmo del examen</h2>
  <p>En inglés, sin traducción ni correcciones hasta terminar. Tras confirmar no puedes modificar tu respuesta. El reloj sigue contando al salir. Puedes continuar si agotas el tiempo.</p>
  ${btn(icon(16)+' Cómo funciona el examen','examInfo()','link')}</div>
- <div class="mockGrid">${join(sizes.map(n=>btn(box(3,palette[n===100?1:2])+`<span>${n} preguntas<small>${n===100?'Duración completa':'Sesión corta'} · ${Math.ceil(n*1.2)} min</small></span>${icon(12)}`,`mock(${n})`,'pack')))}</div>
+ <div class="mockGrid">${join(sizes.map(n=>btn(box(3,palette[n===100?1:2])+`<span>${n} preguntas<small>${n===10?'2 por dominio':n===100?'Duración completa':'Sesión corta'} · ${Math.ceil(n*1.2)} min</small></span>${icon(12)}`,`mock(${n})`,'pack')))}</div>
  <p>El banco de simulacros excluye las preguntas marcadas para revisión. Distribución aproximada por peso y sin repetición dentro de la sesión.</p>
  <br><small>Formato fijo de opción múltiple. No reproduce el CAT ni su puntuación. El historial se actualiza al cerrar la tanda.</small>
  <details><summary>Práctica extendida</summary>${btn('Banco completo · '+bank.length+' preguntas',`mock(${bank.length},true)`,'link')}</details>`
@@ -9106,6 +9106,20 @@ function mocks(){
 function mock(n,all=false){
  const pool=all?bank:clean;
  if(n>pool.length||n<1)return;
+ if(n===10){
+  const recent=lastAttempts(),topics=new Set(),picked=[];
+  for(const d of domains){
+   const candidates=shuffle(pool.filter(q=>q.d===d)).sort((a,b)=>(recent[a.id]?.at||0)-(recent[b.id]?.at||0));
+   let count=0;
+   for(const q of candidates){
+    if(topics.has(q.card))continue;
+    topics.add(q.card);
+    picked.push(q);
+    if(++count===2)break;
+   }
+  }
+  return start(shuffle(picked),'Simulacro corto · 5 dominios',12,true);
+ }
  let pools=domains.map(d=>shuffle(pool.filter(q=>q.d===d))),picked=[];
  const sum=weights.reduce((a,b)=>a+b,0);
  for(let i=1;i<=n;i++){

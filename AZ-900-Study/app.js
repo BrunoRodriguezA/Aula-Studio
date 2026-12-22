@@ -85,7 +85,7 @@ function domainRow(d,i){
 function home(){
  const next=nextLesson(),i=next?.domain??0
  const attempts=Object.values(s.last),n=attempts.length
- const quick=[['practice','Test rápido','10 preguntas mixtas'],['cards','Tarjetas',words.filter(due).length?words.filter(due).length+' para hoy':'Recuerdo activo'],['timer','Simulacro','40 preguntas · 45 min'],['lab','Laboratorios',s.labs.length+' de 3 completados']]
+ const quick=[['practice','Test rápido','10 preguntas mixtas'],['cards','Tarjetas',words.filter(due).length?words.filter(due).length+' para hoy':'Recuerdo activo'],['timer','Simulacros','10 o 40 preguntas · Todas las áreas'],['lab','Laboratorios',s.labs.length+' de 3 completados']]
  return `<div class="hero">${art('az')}<div class="heroBody"><small class="pill">${icon('play')} ${next?'Área '+pad(i+1)+' · Lección '+pad(lessons.indexOf(next)+1):'Temario completado'}</small>
  <h2>${next?next.title:'Pon a prueba lo aprendido'}</h2><p>${next?domains[i].name+' · '+next.terms.length+' conceptos':'Simulacro completo · 45 min'}</p>
  ${link(next?'lesson/'+next.id:'timer',(next?(s.reading||s.done.length?'Continuar estudio':'Empezar a estudiar'):'Ir a simulacros')+' '+icon('arrow'),'btn white')}</div></div>

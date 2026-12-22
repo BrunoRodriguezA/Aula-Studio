@@ -16,38 +16,61 @@ function practice(){
  const mode=$('mode').value
  const pool=inDomain(+$('area').value,bank).filter(q=>mode==='new'?!s.last[q.id]:mode!=='pair'||q.answers.length===2)
  if(!pool.length){$('msg').textContent='Sin preguntas para ese filtro. Cambia la selección.';return}
- start(pool,+$('count').value,false,mode==='mixed')
+ start(pool,+$('count').value,0,mode==='mixed')
+}
+const mockFormats={
+ 10:{name:'corto',minutes:12,counts:[3,4,3]},
+ 40:{name:'completo',minutes:45,counts:[11,16,13]}
 }
 function mockPage(){
- return `<section class="panel pad stack"><small class="caps">AZ-900 · Prueba independiente</small><h2>40 preguntas en 45 minutos</h2>
+ return `<div class="grid">${group(Object.entries(mockFormats),([n,f])=>`
+ <section class="panel pad stack"><small class="caps">Simulacro ${f.name}</small>
+ <h2>${n} preguntas · ${f.minutes} min</h2>
+ <p>${n==='10'?'Diez lecciones distintas de las tres áreas.':'Las tres áreas con el reparto del examen de práctica.'}</p>
+ <div class="note">${group(domains,(d,i)=>`<div class="between"><b>${d.name}</b><span>${f.counts[i]}</span></div>`)}</div>
+ ${btn('Iniciar simulacro '+f.name+' '+icon('timer'),'mock('+n+')','primary')}</section>`)}</div>
+ <section class="panel pad stack"><h2>Cómo funciona</h2>
  <p>Responde sin pistas. Puedes cambiar respuestas, marcar dudas y navegar entre preguntas. El reloj sigue contando aunque cierres la pestaña. Al agotarse el tiempo se entrega el intento.</p>
- <div class="note">${group(domains,(d,i)=>`<div class="between"><b>${d.name}</b><span>${[11,16,13][i]}</span></div>`)}</div>
- <p>El reparto sigue los rangos de la guía oficial. La cantidad y los formatos son de esta práctica. Cada pregunta vale un punto y las de respuesta doble requieren ambos aciertos. Las incompletas cuentan como fallos.</p>
- <div class="row">${btn('Iniciar simulacro '+icon('timer'),'mock()','primary')}${link('link','Evaluación oficial '+icon('next'),'btn')}</div>
- <small>El porcentaje de acierto no equivale a la puntuación escalada de Microsoft ni predice el aprobado.</small></section>
+ <p>Cada pregunta vale un punto y las de respuesta doble requieren ambos aciertos. Las incompletas cuentan como fallos. Recibirás la corrección al finalizar.</p>
+ <small>El porcentaje de acierto no equivale a la puntuación escalada de Microsoft ni predice el aprobado.</small>
+ ${link('link','Evaluación oficial '+icon('next'))}</section>
  ${historyList(true)}`
 }
-function mock(){
- const pool=domains.flatMap((d,i)=>shuffle(inDomain(i,bank)).sort((a,b)=>(s.last[a.id]?.time||0)-(s.last[b.id]?.time||0)).slice(0,[11,16,13][i]))
- start(pool,40,true,false)
+function mock(n=40){
+ const {counts,minutes}=mockFormats[n]
+ const pool=counts.flatMap((count,i)=>{
+  const sorted=shuffle(inDomain(i,bank)).sort((a,b)=>(s.last[a.id]?.time||0)-(s.last[b.id]?.time||0))
+  if(n!==10)return sorted.slice(0,count)
+  const topics=new Set()
+  const picks=[]
+  for(const q of sorted){
+   if(topics.has(q.lesson))continue
+   topics.add(q.lesson)
+   picks.push(q)
+   if(picks.length===count)break
+  }
+  return picks
+ })
+ start(pool,n,minutes,false)
 }
 let pendingStart
-function start(pool,n,mock=false,focus=true){
+function start(pool,n,minutes=0,focus=true){
  const sorted=shuffle(pool)
  const priority=q=>weak(q)?0:!s.last[q.id]?1:2
  if(focus)sorted.sort((a,b)=>priority(a)-priority(b))
  const ids=shuffle(sorted.slice(0,n)).map(q=>q.id)
  if(!ids.length)return
- pendingStart={ids,mock}
+ pendingStart={ids,minutes}
  if(s.run){
   modal('Hay una sesión abierta',`<p>Al empezar otra perderás el intento sin finalizar. El historial de sesiones terminadas se conserva.</p><div class="row space">${link('quiz','Continuar sesión','btn primary')}${btn('Descartar y empezar','begin()')}</div>`);return
  }
  begin()
 }
 function begin(){
- const {ids,mock}=pendingStart
+ const {ids,minutes}=pendingStart
  const order=Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].options.map((_,i)=>i))]))
- s.run={ids,mock,order,index:0,picks:{},flags:{},checked:{},start:today(),end:mock?today()+2700000:null}
+ const start=today()
+ s.run={ids,mock:minutes>0,order,index:0,picks:{},flags:{},checked:{},start,end:minutes?start+minutes*60000:null}
  save();go('quiz')
 }
 function tick(){
