@@ -1,0 +1,17 @@
+body.net{--blue:#6336cb;--soft:#efeafd}
+.night body.net{--blue:#c7afff;--soft:#382956}
+.net .primary,.net .courseID .box,.net .option.on .letter{background:#6133bf;color:white}
+.net .white{color:#5722b6}
+.d4{--ac:var(--red);--tint:var(--rose)}
+.d5{--ac:#096c88;--tint:#dff7ff}
+.night .d5{--ac:#74defc;--tint:#153c51}
+.notice{padding:16px;margin:12px 0;border-radius:14px;background:var(--bg);font-size:14px}
+.notice p{margin:5px 0 9px}
+.console{margin:0;padding:16px;background:#14192b;border-radius:14px;color:#c1f3ff;font:14px/1.7 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.blocks{display:flex;gap:2px;height:24px;margin-top:12px}
+.blocks i{flex:1;background:var(--line)}
+.blocks i.current{background:var(--blue)}
+#layers p{margin-bottom:10px}
+.net input[type=range]{padding:0;accent-color:var(--blue)}
+.net .hero h2,.net .flash h2{overflow-wrap:anywhere}
+@media(max-width:740px){.net .heroBody{width:64%}.net .hero h2{font-size:22px}.net .domain h3{overflow-wrap:anywhere}.net .console{font-size:12px}.net .note{overflow-wrap:anywhere}}

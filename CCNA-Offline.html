@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="es" data-portable>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CCNA 200-301 · Aula Studio</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f4f6fb;--paper:#fff;--ink:#131f39;--muted:#546580;--line:#dfe5f0;--blue:#2455df;--soft:#eaf1ff;--green:#00735d;--mint:#e1f7f0;--red:#b22e42;--rose:#fff0f2;--purple:#743bc4;--lilac:#f3ecff;--shadow:0 3px 7px #152b5410,0 1px 2px #152b5404}
+.night{color-scheme:dark;--bg:#0e1422;--paper:#171f32;--ink:#f2f6ff;--muted:#afbdd4;--line:#2c3953;--blue:#94baff;--soft:#20365a;--green:#70e1c0;--mint:#123e3c;--red:#ff99a7;--rose:#461f32;--purple:#cca6ff;--lilac:#372b54;--shadow:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2;letter-spacing:-.032em}h1{font-size:clamp(27px,3vw,34px)}h2{font-size:21px}h3{font-size:17px}
+p,small,footer{color:var(--muted)}small{font-size:13px}a{color:var(--blue);text-decoration:none;font-weight:600}
+button,select,input,.btn{font:inherit;font-weight:600;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:11px;min-height:43px;padding:10px 15px;max-width:100%}
+button,select,.btn,summary{cursor:pointer}button,.btn,.row,.between,.logo,.tags,.issuer,footer{display:flex;align-items:center;gap:10px}
+button,.btn{justify-content:center;line-height:1.35;font-size:14px;transition:background .15s,border-color .15s}
+button:hover:not(:disabled),.btn:hover{border-color:var(--blue);color:var(--blue);background:var(--soft)}
+button:disabled{opacity:.52;cursor:default}
+.primary,.btn.primary{border-color:transparent;background:#2455df;color:white}
+button.primary:hover:not(:disabled),.btn.primary:hover{background:#123bb5;color:white}
+:focus-visible{outline:3px solid #ed9228;outline-offset:3px}
+.row,.tags{flex-wrap:wrap}.between{justify-content:space-between}
+.icon{width:20px;height:20px;flex:none;vertical-align:middle}
+.logo{font-size:21px;letter-spacing:-1px;font-weight:750;gap:0;white-space:nowrap;color:var(--ink)}
+.logo svg{margin-right:9px}.logo span{color:var(--blue)}
+.panel{display:block;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);min-width:0}
+.meter{height:7px;overflow:hidden;border-radius:20px;background:var(--line)}
+.meter i{display:block;height:100%;border-radius:20px;background:var(--ac,var(--blue))}
+.caps{color:var(--ac,var(--blue));font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:750}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+#theme{padding:9px;min-width:43px}
+.wrap{width:min(1060px,91%);margin:auto}
+.catalog-head{background:var(--paper);border-bottom:1px solid var(--line)}
+.catalog-head .wrap{height:78px}
+#date{margin-right:10px;font-size:14px;color:var(--muted)}#date:first-letter{text-transform:uppercase}
+.intro{margin:clamp(30px,5vw,62px) 0 29px}.intro h1{font-size:clamp(34px,4vw,46px);margin:7px 0 9px;letter-spacing:-.05em}
+.intro p{font-size:17px}
+.course{overflow:hidden;--ac:var(--blue);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.course.cc{--ac:var(--green)}
+.course.net{--ac:var(--purple)}
+.net .cover,.net .hero{background:radial-gradient(ellipse at 80% 115%,#9971ff,transparent 58%),linear-gradient(115deg,#231559,#6133bf)}
+.catalog .wrap{width:min(1210px,93%)}
+@media(min-width:970px){
+ #courses{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ #courses .courseBody{padding:22px}
+ #courses h2{font-size:clamp(20px,1.8vw,25px)}
+ #courses .tags{gap:5px}
+ #courses .tags span{font-size:11px;padding:5px 6px}
+ #courses .code{top:12px;left:12px;font-size:11px}
+ #courses .cover .art{left:1%;top:4%;height:96%}
+}
+.course:hover{transform:translateY(-3px);box-shadow:0 12px 30px #152b5418}
+.cover,.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 115%,#507bff,transparent 58%),linear-gradient(115deg,#102563,#204ad6)}
+.cc .cover{background:radial-gradient(ellipse at 80% 115%,#15bca9,transparent 58%),linear-gradient(115deg,#04303c,#027973)}
+.cover{height:208px;display:grid;place-items:center}
+.cover .art{position:absolute;height:106%;width:100%;left:5%;top:-2%}
+.code{position:absolute;z-index:1;top:19px;left:22px;border-radius:8px;color:white;background:#ffffff1a;border:1px solid #ffffff50;font-size:13px;padding:5px 11px;letter-spacing:.5px}
+.courseBody{padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;flex:1}
+.issuer,.entry{color:var(--ac);font-weight:700}
+.course h2{font-size:clamp(23px,2.4vw,28px);margin:9px 0}.course p{font-weight:400;margin-bottom:22px}
+.tags{margin-top:auto;gap:7px}.tags span{font-size:12px;padding:5px 10px;background:var(--bg);border-radius:7px;color:var(--muted)}
+.entry{border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+footer{padding:26px 0 32px;font-size:13px}
+@media(max-width:740px){.grid{grid-template-columns:1fr;gap:16px}.catalog-head .wrap{height:64px}#date{display:none}.intro p{font-size:15px}.intro{margin:26px 0 22px}.cover{height:165px}.cover .art{left:9%}.code{left:14px;top:14px;font-size:11px}.courseBody{padding:20px}.tags span{padding:5px 7px}.tags{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+<style>
+[hidden]{display:none!important}
+:root{--side:245px}
+.d0{--ac:var(--blue);--tint:var(--soft)}.d1{--ac:var(--purple);--tint:var(--lilac)}.d2{--ac:var(--green);--tint:var(--mint)}.d3{--ac:#ad560a;--tint:#fff2df}
+.night .d3{--ac:#ffc780;--tint:#43301d}
+body{padding-left:var(--side)}
+main{margin:auto;max-width:1220px;padding:32px clamp(24px,3.8vw,60px)}
+header{margin-bottom:26px}
+header h1{margin-top:5px}
+#search{color:var(--muted);padding:9px 12px}
+kbd{font:12px "Segoe UI",sans-serif;border:1px solid var(--line);border-radius:5px;background:var(--bg);padding:2px 6px}
+#rail{background:var(--paper);border-right:1px solid var(--line);position:fixed;inset:0 auto 0 0;width:var(--side);display:flex;flex-direction:column;gap:21px;padding:26px 17px 18px;overflow:auto;scrollbar-width:thin}
+#rail .logo{margin-left:10px;font-size:23px}
+.courseID{display:flex;align-items:center;gap:9px;color:var(--ink);border-radius:13px;border:1px solid var(--line);padding:11px 9px;background:var(--bg);font-size:13px}
+.courseID small,nav small,.metrics small,.quick small,.line small{display:block;font-weight:450}
+.courseID .box{height:34px;width:34px;background:#2455df;color:#fff}
+nav{display:grid;gap:4px}nav small{padding:17px 13px 6px;font-size:10px;text-transform:uppercase;letter-spacing:1.55px;font-weight:750}
+nav a,.courses{display:flex;align-items:center;gap:12px;border-radius:10px;font-size:14px;padding:11px 13px;color:var(--muted);font-weight:550}
+nav a.selected,nav a:hover,.courses:hover,.on,.btn.on{color:var(--blue);background:var(--soft);border-color:transparent}
+nav a.selected{font-weight:700}
+.badge{margin-left:auto;background:#2455df;color:white;border-radius:24px;font-size:11px;padding:2px 7px}
+.courses{margin-top:auto;border-top:1px solid var(--line);border-radius:0;padding:16px 13px}
+#dock{display:none}
+#view{display:grid;gap:21px;outline:none;min-width:0;grid-template-columns:minmax(0,1fr)}
+.hero{border-radius:22px;color:white;display:flex;align-items:center;min-height:260px;box-shadow:0 6px 12px #2247ac1a}
+.art{position:absolute;height:106%;width:47%;right:1%;top:-3%}
+.heroBody{padding:30px clamp(24px,3vw,44px);z-index:1;width:60%}
+.pill{display:inline-flex;align-items:center;gap:7px;background:#ffffff1a;border:1px solid #ffffff36;color:white;border-radius:20px;padding:5px 12px;font-weight:600;font-size:12px}
+.pill .icon{width:13px;height:13px;fill:white}
+.hero h2{margin:17px 0 7px;font-size:clamp(28px,2.7vw,39px);line-height:1.13}
+.hero p{color:#dfebff;font-size:15px}
+.white{margin-top:24px;background:white;color:#1a3eaf;padding:12px 19px;width:fit-content}
+.white .icon{margin-left:6px;width:18px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0}
+.metrics a{display:flex;align-items:center;gap:13px;padding:0 clamp(12px,1.8vw,28px);color:var(--ink)}
+.metrics a+a{border-left:1px solid var(--line)}
+.metrics b{font-size:23px;line-height:1.2;letter-spacing:-.7px}
+.metrics a:hover,.domain:hover,.line:hover,.between a:hover,.definition a:hover{color:var(--blue)}
+.box,.num,.letter{width:44px;height:44px;display:inline-grid;place-items:center;flex:none;color:var(--ac,var(--blue));background:var(--tint,var(--soft));border-radius:13px}
+.box .icon{width:23px;height:23px}
+.split{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:21px}
+.pad{padding:clamp(22px,2vw,32px)}
+.split h2{font-size:20px}
+.split .between a{font-size:13px}.split .between a .icon{width:14px}
+.split .panel{padding-bottom:10px}
+.grow{flex:1;min-width:0}
+.domain,.quick,.line{display:flex;gap:15px;align-items:center;color:inherit;width:100%;text-align:left}
+.domain,.line{padding:18px 0}
+.domain+.domain,.line+.line,.quick+.quick{border-top:1px solid var(--line)}
+.domain:first-of-type,.quick:first-of-type{margin-top:9px}
+.domain h3{margin:4px 0 10px;font-size:16px}
+.domain b{font-size:13px;font-weight:600}
+.domain small{font-size:12px;font-weight:500}
+.domain>.icon,.quick>.icon,.line>.icon{color:var(--muted);width:16px}
+.quick{border:0;border-radius:0;padding:13px 0;background:none;font-size:15px;letter-spacing:-.012em}
+.quick small{margin-top:4px;line-height:1.4;letter-spacing:normal}
+button.quick:hover:not(:disabled){background:transparent;border-color:var(--line)}
+.line{font-size:15px;font-weight:550}
+.num,.letter{width:36px;height:36px;font-size:14px;border-radius:10px}
+.stack{display:flex;flex-direction:column;gap:18px}.stack>h2+p{margin:0}
+h2+p,h3+p,b+p,.definition p,.line small{margin-top:6px}
+.space{margin-top:19px}
+.resume{border-radius:14px;padding:13px 18px;background:var(--soft);margin-bottom:18px;color:var(--blue);font-size:14px}
+.resume b{flex:1}
+#alert:not(:empty){padding:10px;background:var(--rose);color:var(--red)}
+.prose,.quiz{font-size:16px;line-height:1.7}
+.prose .caps{display:block;margin:24px 0 8px}
+.prose h2{font-size:29px;margin-bottom:16px}
+.prose p,.definition p,.stack>p{color:var(--ink);line-height:1.68}
+.prose h3{font-size:20px;margin-top:24px}
+.prose .note{margin:20px 0}
+.diagram{border:1px solid var(--line);border-radius:16px;padding:17px}
+.prose .diagram h3{margin-top:0}
+#layers .between{padding:9px 12px;border-radius:8px;margin-bottom:5px;font-size:14px;background:var(--bg)}
+#layers .lit{background:var(--tint);color:var(--ac)}
+#layers b{text-align:right}
+#layers p{margin:13px 0 0;font-size:15px}
+.prose>a,.definition a,.prose .row a,details a{font-size:14px}
+.definition{border-bottom:1px solid var(--line);padding:16px 0}
+.definition:last-child{border-bottom:none;padding-bottom:0}
+.note{padding:18px;border-radius:13px;background:var(--tint,var(--soft));display:grid;gap:6px}
+.note>b{color:var(--ac,var(--blue))}.note p{margin:0;color:inherit}
+.note .between{padding:4px 0}
+label{font-weight:600;display:block;font-size:14px;min-width:0}
+select,input:not([type=checkbox]){width:100%;margin-top:9px;min-height:46px;color:var(--ink);font-weight:450;font-size:16px}
+input[type=checkbox]{width:19px;min-height:19px;accent-color:var(--blue);cursor:pointer}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:600;line-height:1.55}
+details[open] summary{margin-bottom:10px}
+details a{display:inline-block;margin-top:10px}
+.flash{text-align:center;align-items:center;padding:clamp(35px,8vw,100px) 25px}
+.flash h2{font-size:30px}.flash .row{justify-content:center}.flash p{max-width:590px}
+.clock{font-variant-numeric:tabular-nums;color:var(--blue)}
+.choices{display:grid;gap:11px}
+.option{width:100%;font-size:16px;text-align:left;gap:14px;line-height:1.45;font-weight:500}
+.option:disabled{opacity:1}
+.option.on,.option:hover:not(:disabled){border:1px solid var(--blue)}.option.on .letter{background:#2455df;color:white}
+.good{color:var(--green)}.bad{color:var(--red)}
+.right,.right .letter,.right>b{color:var(--green);background:var(--mint)}
+.wrong,.wrong .letter,.wrong>b{color:var(--red);background:var(--rose)}
+.controls{justify-content:flex-end}
+.quiz h2{line-height:1.45;letter-spacing:-.015em}
+.quiz{max-width:920px;width:100%;margin:0 auto}
+.quiz .between a{font-size:14px}
+dialog{background:var(--paper);color:var(--ink);border-radius:20px;border:1px solid var(--line);width:min(600px,93%);max-height:85dvh;padding:24px}
+dialog::backdrop{background:#060f2999}
+#body{margin-top:14px}
+#close{font-size:22px;line-height:1;padding:8px 13px}
+.map{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:18px 0}
+.map button{position:relative;padding:0}
+.map .icon{position:absolute;top:3px;right:2px;width:12px;height:12px;fill:currentColor}
+#report .line{padding:12px 0}
+@media(min-width:981px) and (max-height:850px){
+ #rail{gap:14px;padding-top:18px}nav a{padding:9px 12px}nav small{padding-top:10px}
+ main{padding-top:23px}header{margin-bottom:20px}.hero{min-height:225px}.heroBody{padding-top:24px;padding-bottom:24px}
+}
+@media(max-width:1180px){
+ :root{--side:218px}#rail{padding-left:10px;padding-right:10px}
+ main{padding:24px}.metrics a{gap:9px;padding:0 13px}.metrics .box{width:37px;height:37px}
+ .split{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:15px}.domain,.quick{gap:10px}.split .pad{padding:19px 17px 10px}
+ .domain>.icon{display:none}.metrics small{font-size:12px}
+}
+@media(max-width:980px){
+ body{padding-left:0}#rail{display:none}
+ main{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ #dock{position:fixed;z-index:4;bottom:0;inset-inline:0;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:5px 5px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #13204408}
+ #dock a,#dock button{flex-direction:column;padding:7px 0;gap:3px;font-size:11px;line-height:1.3;border:0;font-weight:600;position:relative}
+ #dock button{color:var(--muted)}#dock .badge{position:absolute;right:12%;top:1px;font-size:9px}
+ html{scroll-padding-bottom:85px}
+}
+@media(max-width:740px){
+ main{padding:20px 15px calc(70px + env(safe-area-inset-bottom))}
+ .split{grid-template-columns:minmax(0,1fr);gap:14px}
+ .metrics{grid-template-columns:1fr 1fr;gap:18px 0;padding:16px 0}
+ .metrics a:nth-child(3){border:0}.metrics b{font-size:20px}
+ #view{gap:14px}header{margin-bottom:18px}header h1{margin-top:3px;font-size:25px}header .row{flex-wrap:nowrap;gap:6px}header .caps{font-size:10px}
+ #search{padding:10px}#search span,kbd{display:none}
+ .pad{padding:18px}.hero{border-radius:18px;min-height:223px}
+ .heroBody{width:72%;padding:22px 0 22px 21px}
+ .hero h2{font-size:25px;margin-top:15px}.hero p{font-size:13px}
+ .art{width:49%;right:-10%;height:auto;top:50%;transform:translateY(-50%)}
+ .pill{font-size:11px;padding:4px 9px}.white{margin-top:18px;padding:11px 14px}
+ .tabs{gap:5px}.tabs .btn{font-size:13px;padding:8px 10px}
+ .stack{gap:14px}.line{gap:10px}.quiz h2{font-size:18px}
+ .option{padding:10px;gap:9px;font-size:15px}.letter{height:30px;width:30px}
+ .quiz .between{font-size:14px}.quiz .caps{letter-spacing:.7px;font-size:10px}
+ .controls{gap:6px}.controls button,#flag{padding:8px 10px;font-size:13px}
+ .controls .icon{display:none}.prose h2{font-size:25px}
+ .map{grid-template-columns:repeat(5,1fr)}dialog{padding:17px}.note{font-size:14px;padding:14px}
+ .domain h3{font-size:15px}.resume{font-size:12px;padding:10px;gap:6px}.resume>.icon{display:none}
+ footer{font-size:12px}
+}
+@media(max-width:370px){
+ main{padding-inline:10px}.pad{padding:14px}.heroBody{padding-left:16px}.hero h2{font-size:22px}
+ .art{right:-12%}.caps{font-size:10px}.metrics a{padding:0 9px;gap:7px}.metrics small{font-size:11px}
+ header h1{font-size:22px}.controls button{padding-inline:7px}.tabs .btn{padding-inline:8px}
+}
+
+</style>
+<style>
+body.net{--blue:#6336cb;--soft:#efeafd}
+.night body.net{--blue:#c7afff;--soft:#382956}
+.net .primary,.net .courseID .box,.net .option.on .letter{background:#6133bf;color:white}
+.net .white{color:#5722b6}
+.d4{--ac:var(--red);--tint:var(--rose)}
+.d5{--ac:#096c88;--tint:#dff7ff}
+.night .d5{--ac:#74defc;--tint:#153c51}
+.notice{padding:16px;margin:12px 0;border-radius:14px;background:var(--bg);font-size:14px}
+.notice p{margin:5px 0 9px}
+.console{margin:0;padding:16px;background:#14192b;border-radius:14px;color:#c1f3ff;font:14px/1.7 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.blocks{display:flex;gap:2px;height:24px;margin-top:12px}
+.blocks i{flex:1;background:var(--line)}
+.blocks i.current{background:var(--blue)}
+#layers p{margin-bottom:10px}
+.net input[type=range]{padding:0;accent-color:var(--blue)}
+.net .hero h2,.net .flash h2{overflow-wrap:anywhere}
+@media(max-width:740px){.net .heroBody{width:64%}.net .hero h2{font-size:22px}.net .domain h3{overflow-wrap:anywhere}.net .console{font-size:12px}.net .note{overflow-wrap:anywhere}}
+
+</style>
+</head>
+<body class="net">
+<aside id="rail"></aside>
+<main>
+<header class="between"><div><small class="caps">Cisco · CCNA 200-301</small><h1 id="title"></h1></div>
+<div class="row"><button id="search" aria-label="Buscar conceptos" onclick="searchOpen()"></button><button id="theme" onclick="theme(true)"></button></div></header>
+<p id="alert" role="alert"></p>
+<div id="active"></div>
+<div id="view" tabindex="-1"></div>
+<footer>Práctica independiente · Progreso guardado en este navegador</footer>
+</main>
+<nav id="dock" aria-label="Accesos rápidos"></nav>
+<dialog id="modal" aria-labelledby="modalName"><div class="between"><h2 id="modalName"></h2><button id="close" aria-label="Cerrar" onclick="$('modal').close()">×</button></div><div id="body"></div></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const paths={
+ network:'M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4M5 16v-4h14v4',
+ home:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ practice:'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l8-8m-3 3V3l3-2v3h3l-2 3z',
+ timer:'M12 6a8 8 0 1 0 .01 0M9 2h6m-3 4V2m6 6 2-2m-8 8 3-4',
+ review:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 8v5l3 2',
+ lab:'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 15h8',
+ stats:'M4 20v-7m8 7V4m8 16V9',link:'M14 4h6v6m0-6L9 15M9 5H4v15h15v-5',
+ moon:'M20 15a9 9 0 1 1-11-12 9 9 0 0 0 11 12',
+ sun:'M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+ arrow:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',next:'M9 5l7 7-7 7',
+ cloud:'M6 19a4.5 4.5 0 1 1 .3-9A6.5 6.5 0 0 1 19 9a5 5 0 0 1-1 10z',
+ layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ tune:'M4 3v4m0 6v8M12 3v10m0 6v2M20 3v2m0 6v10M2 7h4v5H2zm8 6h4v5h-4zm8-8h4v5h-4z',
+ shield:'M12 2q4 3 9 3v6q-1 7-9 11Q4 18 3 11V5q5 0 9-3M8 12l3 3 5-6',
+ check:'M4 12l5 5L20 6',clock:'M12 2a10 10 0 1 0 .01 0M12 7v5l4 2',
+ search:'M10 3a7 7 0 1 0 .01 0M15 15l6 6',menu:'M3 5h18M3 12h18M3 19h18',
+ cross:'M5 5l14 14M5 19 19 5',flag:'M5 22V4q4-3 8-1t7 0v11q-3 2-7 0t-8 1',
+ cards:'M3 7h14v14H3zM7 3h14v14M7 12h6m-6 4h3',spark:'M10 3q0 9 8 10-8 1-8 9-1-8-8-9 7-1 8-10M19 2v6m-3-3h6',
+ save:'M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6',play:'M6 3l14 9-14 9Z'
+}
+const icon=n=>`<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[n]}"/></svg>`
+const brand=`<span class="logo"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#275af0"/><path d="M5 22l13 7 13-7-13-7" fill="#85ddff"/><path d="M5 17l13 7 13-7-13-7" fill="#b9c9ff"/><path d="M5 12l13 7 13-7-13-7" fill="white"/></svg>Aula<span>Studio</span></span>`
+function read(key,def=null){try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}}
+function theme(toggle=false){
+ const dark=toggle?!document.documentElement.classList.contains('night'):read('aula-theme',false)
+ document.documentElement.classList.toggle('night',dark)
+ if(toggle)try{localStorage.setItem('aula-theme',JSON.stringify(dark))}catch{}
+ $('theme').innerHTML=icon(dark?'sun':'moon')
+ $('theme').title=dark?'Usar modo claro':'Usar modo oscuro'
+ $('theme').setAttribute('aria-label',$('theme').title)
+}
+const meter=(n,d)=>`<div class="meter" aria-hidden="true"><i style="width:${100*n/(d||1)}%"></i></div>`
+const pad=n=>String(n).padStart(2,'0')
+const dayText=(date=new Date())=>date.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})
+const group=(items,render)=>items.map(render).join('')
+const external=(url,title)=>`<a target="_blank" rel="noopener noreferrer" href="${url}">${title} ${icon('link')}</a>`
+
+</script>
+<script>
+// Ilustraciones vectoriales autocontenidas, con identificadores por curso.
+function art(kind){
+ const azure=kind==='az'
+ const network=kind==='net'
+ const [ice,mid,deep,base]=network?['#c2faff','#af89ff','#7337df','#291976']:azure?['#84f6ff','#448bff','#3543dd','#161b86']:['#a0ffdd','#14cfac','#008d88','#004454']
+ const grad=(id,a,b)=>`<linearGradient id="${id}" x2=".32" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`
+ const figure=network?'M211 23 278 60V133L211 170 144 133V60Z':azure?'M164 151a29 29 0 0 1-3-58 49 49 0 0 1 97-3 31 31 0 0 1 0 61Z':'M214 32q34 23 66 25v40q-4 44-66 72-61-28-65-72V57q32-2 65-25Z'
+ const node=(x,y,n)=>`<g transform="translate(${x} ${y}) scale(${n})" stroke="${ice}" stroke-width="1"><path d="M-18 0v21L0 31V10Z" fill="${mid}"/><path d="M18 0v21L0 31V10Z" fill="${deep}"/><path d="M-18 0 0-10 18 0 0 10Z" fill="url(#light)"/></g>`
+ return `<svg class="art" viewBox="0 0 420 268" aria-hidden="true">
+ <defs>${grad('light','#fff',ice)}${grad('face','#fff',azure?'#addcff':'#8cffe8')}${grad('edge',ice,mid)}${grad('glass',mid,deep)}${grad('dark',deep,base)}
+ <pattern id="grid" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 9 18 0 36 9 18 18Z" stroke="${ice}" stroke-opacity=".14" fill="none" stroke-width=".7"/></pattern>
+ <radialGradient id="halo"><stop stop-color="${ice}" stop-opacity=".85"/><stop offset="1" stop-color="${mid}" stop-opacity="0"/></radialGradient>
+ <radialGradient id="fade"><stop offset=".42" stop-color="#fff"/><stop offset="1"/></radialGradient><mask id="mask"><rect width="420" height="268" fill="url(#fade)"/></mask>
+ </defs>
+ <ellipse cx="215" cy="148" rx="202" ry="144" fill="url(#halo)"/>
+ <rect width="420" height="268" fill="url(#grid)" mask="url(#mask)"/>
+ <g fill="none" stroke="${ice}" stroke-width="1.2"><path opacity=".7" d="M92 106v46l96 48m156-96v47l-89 45M51 201l43-22 60 30M366 205l-38-19-64 32"/>
+ <path stroke-dasharray="3 5" d="M65 70v40l56 29M304 133l65-32V65M139 67V37l30-15M292 76V39"/></g>
+ ${[2,1,0].map(i=>`<g transform="translate(0 ${i*17})">
+ <path d="M100 155v11q0 5 7 9l96 48q8 4 16 0l97-48q7-4 7-9v-11" fill="url(#dark)" stroke="${mid}"/>
+ <path d="M100 155q0-4 8-8l95-47q8-4 16 0l96 47q16 8 0 16l-96 48q-8 4-16 0l-95-48q-8-4-8-8Z" fill="url(#glass)" stroke="${ice}" stroke-width="1.4"/>
+ <path d="M121 155l90-45 91 45-91 46Z" stroke="${ice}" opacity=".72" fill="none"/>
+ <path d="m122 176 21 10m7 4 3 1m5 3 3 1" stroke="${ice}" stroke-width="3" stroke-linecap="round"/></g>`).join('')}
+ <ellipse cx="214" cy="153" rx="105" ry="48" fill="url(#halo)"/>
+ <path d="${figure}" transform="translate(6 10)" fill="url(#edge)" stroke="${ice}"/>
+ <path d="${figure}" fill="url(#face)" stroke="white" stroke-width="2.5"/>
+ ${network?'<g fill="url(#glass)"><path d="M211 70v24m-31 28V94h62v28" fill="none" stroke="#7051d6" stroke-width="8" stroke-linejoin="round"/><rect x="195" y="49" width="32" height="29" rx="6"/><rect x="164" y="108" width="32" height="29" rx="6"/><rect x="226" y="108" width="32" height="29" rx="6"/></g>':azure?'<path d="m191 133 20-55h17l19 55h-19l-16-16h15l-9-24-13 40Z" fill="url(#glass)"/>':'<path d="m184 97 21 20 38-42" fill="none" stroke="url(#glass)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'}
+ ${node(92,88,1)}${node(344,73,1.15)}${node(51,185,.65)}${node(366,191,.58)}
+ ${[[121,40],[310,112],[282,25],[81,224],[331,227],[42,134],[168,16],[385,130]].map(([x,y],i)=>`<path transform="translate(${x} ${y}) scale(${i%2?.6:1})" d="M0-7Q.5-.5 6 0 .5.5 0 7-.5.5-6 0-1-.5 0-7" fill="white"/>`).join('')}
+ </svg>`.replace(/id="|url\(#/g,m=>m+kind)
+}
+
+</script>
+<script>
+const blueprint='https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf'
+const domains=[
+ ['Fundamentos de redes',20,'network',1],
+ ['Acceso a la red',20,'layers',2],
+ ['Conectividad IP',25,'arrow',3],
+ ['Servicios IP',10,'tune',3],
+ ['Fundamentos de seguridad',15,'shield',4],
+ ['Automatización y programación',10,'cards',4]
+].map(([name,weight,icon,page])=>({name,weight:weight+' %',icon,url:blueprint+'#page='+page}))
+const lessons=[],bank=[]
+// Bloques por objetivo. Cada fila combina término, explicación y caso de aplicación.
+function unit(text){
+ for(const block of text.trim().split(/\n\s*\n/)){
+  const [header,intro,example,...rows]=block.split('\n')
+  const [id,code,title]=header.split('|')
+  const domain=Number(code[0])-1
+  const terms=rows.map(row=>row.split('|'))
+  lessons.push({id,code,domain,title,intro,example,terms,url:domains[domain].url})
+  terms.forEach(([term,why,prompt],i)=>bank.push({id:id+i,domain,lesson:id,prompt,answers:[i],options:terms.map(t=>t[0]),why:terms.map(t=>t[1])}))
+ }
+}
+unit(`nodes|1.1|El viaje de una trama
+Un equipo final origina datos. Un servidor ofrece servicios. El switch aprende direcciones MAC en su VLAN y el router entrega paquetes entre redes. Un switch multicapa puede hacer ambas cosas. Un IPS en línea puede frenar tráfico y un cortafuegos de nueva generación reconoce aplicaciones.
+Al imprimir desde otra planta, tu equipo busca la MAC de la puerta de enlace si la impresora está fuera de su prefijo. La IP de destino sigue siendo la de la impresora. Cada salto de capa 3 sustituye la cabecera de enlace.
+Switch de capa 2|Conmuta tramas dentro de la VLAN según las MAC de destino.|Dos equipos de la misma VLAN y subred comparten un archivo. ¿Qué equipo puede reenviar las tramas usando únicamente su tabla MAC?
+Router|Elige el siguiente salto entre redes usando el prefijo IP de destino.|Una sucursal envía paquetes de su LAN a una WAN según una tabla de rutas. ¿Qué dispositivo realiza esta función?
+Punto de acceso|Conecta clientes 802.11 a la infraestructura de red. Puede recibir alimentación PoE.|¿Qué elemento emite las balizas que permiten al portátil descubrir una WLAN?
+Controlador WLAN|Centraliza las políticas y la gestión de varios puntos de acceso.|Una universidad necesita coordinar canales y políticas de 80 AP ligeros. ¿Qué componente los administra?
+
+design|1.2 · 1.12|Diseño y virtualización
+Una red SOHO suele integrar acceso, Wi-Fi y salida WAN en un equipo. Un campus separa funciones para limitar fallos. El centro de datos puede estar en la sede o en la nube. El hipervisor ejecuta máquinas virtuales con sistemas propios. Los contenedores comparten el núcleo del anfitrión.
+Dos clientes de una misma plataforma usan 10.1.0.0/16. Para separarlos en un router asigna interfaces a distintas VRF. Cada una tiene su propia tabla de rutas. Eso resuelve un problema diferente al de conectar racks.
+Dos capas|Une distribución y núcleo en una capa de núcleo contraído, además del acceso.|Un campus pequeño conecta switches de acceso a una pareja que combina distribución y núcleo. ¿Qué diseño usa?
+Tres capas|Separa acceso, distribución y núcleo en funciones diferenciadas.|Cada edificio agrega el acceso local antes de conectarse a una capa troncal independiente. ¿Qué diseño se describe?
+Spine-leaf|Cada leaf conecta con todos los spine. Favorece rutas predecibles entre racks.|Los servidores intercambian mucho tráfico este-oeste. Los switches de cada rack enlazan con todos los de una capa superior. ¿Qué topología es?
+VRF|Mantiene tablas de enrutamiento aisladas dentro del mismo equipo.|Un proveedor necesita rutas independientes para clientes con prefijos solapados en un único router. ¿Qué mecanismo utiliza?
+
+wire|1.3–1.4|Medios y fallos de interfaz
+Un enlace punto a punto moderno en full-duplex transmite en ambos sentidos sin colisiones. En un medio compartido half-duplex los equipos compiten por transmitir. Verifica estado, velocidad, dúplex y contadores con show interfaces. Un contador acumulado solo cobra sentido al observar si sigue aumentando.
+Si un extremo está forzado a full y el otro queda en half, busca colisiones tardías en el lado half y errores FCS en el lado full. Revisa ambos extremos y configura negociación compatible antes de culpar al tráfico.
+Fibra monomodo|Con ópticas adecuadas cubre grandes distancias y evita interferencias electromagnéticas.|Hay que unir dos sedes a 12 km mediante ópticas de largo alcance. ¿Qué medio elegirías?
+Fibra multimodo|Se usa en recorridos cortos con ópticas compatibles, como SR y cable OM4.|Un rack dispone de transceptores 10GBASE-SR y latiguillos OM4. ¿Qué medio se ha instalado?
+Par trenzado de cobre|Ethernet de cobre puede transportar datos y alimentación PoE al dispositivo final.|Un teléfono debe recibir datos y alimentación directamente por el mismo cable RJ45. ¿Qué medio necesitas?
+Desajuste de dúplex|Un extremo transmite simultáneamente y el otro espera un medio libre, con errores bajo carga.|La velocidad coincide, pero un extremo indica half y el otro full. Hay colisiones tardías. ¿Qué diagnóstico encaja?
+
+transport|1.5 · 1.10|Transporte y diagnóstico del cliente
+TCP mantiene estado, ordena y retransmite. UDP entrega datagramas sin garantizar orden ni recuperación. Una aplicación sobre UDP puede implementar sus propios mecanismos. Para diagnosticar, distingue conectividad local, ruta de salida, resolución de nombres y servicio de destino.
+En Windows consulta ipconfig /all y route print. En Linux usa ip addr e ip route. En macOS comprueba ifconfig y route -n get default. Si llegas por IP pero falla el nombre, prueba el resolvedor con nslookup.
+TCP|Usa números de secuencia, acuses y una conexión para entregar un flujo ordenado.|Una captura muestra SYN, SYN-ACK y ACK antes de los datos. ¿Qué protocolo de transporte identificas?
+UDP|Envía datagramas sin un establecimiento de conexión propio ni retransmisión garantizada.|Una aplicación de voz prefiere descartar una muestra tardía y usa un transporte sin acuses ni conexión. ¿Cuál?
+DNS|Traduce nombres mediante consultas a un resolvedor. Puede usar tanto TCP como UDP.|El servidor responde por IP y la consulta de su nombre devuelve un error de resolución. ¿Qué servicio revisarías primero?
+Puerta de enlace predeterminada|Proporciona el siguiente salto para redes sin ruta más concreta en el cliente.|Un PC tiene IP y máscara correctas, llega a toda su LAN, pero le falta la ruta 0.0.0.0/0. ¿Qué parámetro revisarías para destinos remotos?
+
+subnet|1.6–1.7|Subredes IPv4 y VLSM
+Una máscara /n reserva n bits de red. Quedan 32 menos n bits de host. En una LAN convencional resta red y broadcast al total. Las redes privadas son 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16. Para VLSM asigna primero la subred mayor respetando la alineación.
+Para 192.168.8.141/27, el último octeto de máscara es 224. El salto es 256 menos 224, es decir, 32. El bloque empieza en 128 y termina en 159. Los hosts van de 129 a 158. La regla de restar dos no describe un enlace punto a punto /31.
+/25|Máscara 255.255.255.128. Dos bloques por /24, con 126 hosts convencionales por bloque.|¿Qué prefijo más largo permite alojar 95 interfaces en una LAN IPv4 convencional?
+/26|Máscara 255.255.255.192. Saltos de 64 con 62 hosts por subred.|Una planta necesita 55 direcciones utilizables. ¿Qué prefijo consume el menor bloque posible?
+/27|Máscara 255.255.255.224. Saltos de 32 con 30 hosts por subred.|La red empieza en 192.168.1.96 y su broadcast es 192.168.1.127. ¿Cuál es el prefijo?
+/28|Máscara 255.255.255.240. Saltos de 16 con 14 hosts por subred.|Un administrador divide un /24 en 16 subredes de igual tamaño. ¿Qué longitud de prefijo resulta?
+
+ipv6|1.8–1.9|IPv6 y alcance
+IPv6 usa 128 bits. Puedes omitir ceros iniciales y comprimir una sola secuencia de grupos nulos con dos puntos dobles. Una LAN con SLAAC normalmente usa /64. El EUI-64 modificado inserta ff:fe en la MAC de 48 bits e invierte el bit universal/local del primer octeto.
+En un laboratorio configura ipv6 address 2001:db8:20::1/64 en la interfaz y revisa show ipv6 interface brief. Para reenviar entre interfaces del router habilita ipv6 unicast-routing. Anycast comparte una dirección unicast entre nodos y el enrutamiento elige uno.
+Link-local|Usa fe80::/10 y su alcance se limita al enlace. Puede servir de siguiente salto.|¿Qué clase de dirección es fe80::a en la interfaz que anuncia un router a sus vecinos?
+Unicast local única|Pertenece a fc00::/7. Los prefijos locales generados suelen comenzar por fd.|Una organización usa fd42:7::/48 para comunicaciones internas entre sedes. ¿Qué tipo de dirección es?
+Multicast|Usa ff00::/8 para entregar tráfico a los miembros de un grupo. IPv6 carece de broadcast.|Un nodo envía a ff02::1 en su enlace. ¿Qué tipo de destino es?
+Unicast global|Permite direccionamiento global. El espacio 2000::/3 incluye los prefijos globales habitualmente asignados.|Un ISP asigna un prefijo público enrutable de 2000::/3 a un cliente para identificar interfaces individuales. ¿Qué clase utiliza?
+
+radio|1.11|Radiofrecuencia y cobertura
+Un SSID identifica una red lógica. El canal determina el espectro que ocupa la transmisión. En 2,4 GHz con 20 MHz es habitual planificar 1, 6 y 11 según normativa local. Un canal más ancho consume más espectro. El cifrado protege los datos, pero no evita la interferencia.
+Si un portátil ve señal fuerte pero el rendimiento cae en horas punta, revisa primero ocupación, ruido y retransmisiones. En dBm, −55 representa una señal más intensa que −75. A igual potencia y condiciones, 5 GHz suele atravesar peor las paredes.
+SSID|Es el nombre lógico que puede anunciarse desde distintos puntos de acceso.|¿Qué identificador puede mantenerse igual en varias plantas para presentar una sola red Wi-Fi a los empleados?
+Canal|Define la porción del espectro utilizada por la radio.|Dos AP vecinos operan en 1 y 2 a 20 MHz. ¿Qué parámetro cambiarías para reducir el solapamiento?
+RSSI|Es un indicador de la intensidad recibida, distinto de la relación señal-ruido.|La herramienta muestra −68 dBm para la señal del AP en la ubicación de un usuario. ¿Qué medida está mostrando?
+SNR|Es la diferencia entre señal y ruido expresada en dB.|Una señal de −60 dBm y ruido de −90 dBm dan un margen de 30 dB. ¿Qué magnitud has calculado?
+
+mac|1.13|Aprendizaje y reenvío Ethernet
+El switch asocia la MAC de origen al puerto de entrada y a la VLAN. Después busca la MAC de destino en esa VLAN. Si desconoce el destino, inunda los puertos que pueden reenviar en la misma VLAN salvo el de entrada. Las entradas dinámicas caducan por inactividad.
+Un equipo cambia de puerto. Al llegar una trama con su origen por el puerto nuevo, observa show mac address-table dynamic. La tabla MAC no equivale a la caché ARP, que relaciona IPv4 con direcciones de enlace.
+Aprendizaje|Registra o actualiza la MAC de origen al recibir una trama válida.|Una trama de A hacia B entra por Gi0/4 y aparece A asociada a Gi0/4. ¿Qué operación se ha realizado?
+Reenvío unicast conocido|El destino está en un puerto diferente y solo se utiliza esa salida dentro de su VLAN.|El switch recibe una trama por Gi0/2 y sabe que el destino está en Gi0/7 de la misma VLAN. ¿Cómo la trata?
+Inundación|Replica una trama de destino desconocido en las demás salidas elegibles de la VLAN.|Se recibe un unicast cuya MAC de destino aún no figura en la tabla. ¿Qué operación es la habitual?
+Filtrado|Si el destino conocido está en el propio puerto de entrada, el switch no devuelve la trama por él.|La tabla muestra origen y destino en el mismo puerto hacia un segmento compartido. ¿Qué hace el switch con esa trama?`)
+
+unit(`vlan|2.1|VLAN de datos y voz
+Cada VLAN delimita un dominio de broadcast. Los puertos de acceso suelen llevar datos sin etiqueta. Un teléfono puede enviar voz etiquetada y dejar pasar los datos del PC sin etiqueta. VLAN 1 es la predeterminada en muchos Catalyst. El rango normal llega a 1005, con identificadores reservados.
+En un switch de prácticas crea vlan 20. Dentro de la interfaz usa switchport mode access y switchport access vlan 20. Verifica show vlan brief. Si la VLAN está ausente o inactiva, asignar un puerto por sí solo puede no dar conectividad.
+VLAN de acceso|Asocia las tramas de datos sin etiqueta del equipo final a una VLAN.|Un PC conectado a un puerto de acceso envía tramas sin etiqueta que deben pertenecer a la red 20. ¿Qué atributo del puerto se configura?
+VLAN de voz|Permite separar el tráfico del teléfono IP del generado por el PC del mismo puerto.|Un teléfono debe enviar audio por la VLAN 30 mientras el ordenador usa la 20 por el mismo cable. ¿Qué asignación adicional necesita el puerto?
+VLAN predeterminada|En la configuración inicial típica de Catalyst, los puertos de acceso pertenecen a la VLAN 1.|¿Qué función desempeña inicialmente la VLAN 1 para los puertos de acceso sin asignación explícita?
+Enrutamiento entre VLAN|Comunica dos dominios de capa 2 mediante una función de capa 3.|Hay comunicación dentro de cada VLAN. Se requiere que clientes de la 20 lleguen a servidores en la 30, cada una con una subred distinta. ¿Qué función falta?
+
+trunk|2.2|Troncales 802.1Q
+Un troncal lleva varias VLAN por el mismo enlace. 802.1Q inserta una etiqueta que identifica la VLAN. Por defecto la nativa suele viajar sin etiqueta y debe coincidir en ambos extremos. Comprueba las VLAN permitidas, existentes y en estado de reenvío con show interfaces trunk.
+Para añadir la VLAN 40 sin sustituir el conjunto existente usa switchport trunk allowed vlan add 40. Para router-on-a-stick crea subinterfaces en el router y una encapsulación dot1Q por VLAN. Un switch multicapa puede utilizar interfaces SVI como puertas de enlace.
+Modo trunk|Hace que la interfaz opere como troncal en lugar de servir a un solo segmento de acceso.|Dos switches necesitan transportar las VLAN 10 y 20 por un solo enlace. ¿Qué modo fijo se requiere?
+VLAN nativa|Identifica normalmente las tramas recibidas sin etiqueta en un troncal 802.1Q.|Un extremo interpreta tráfico sin etiqueta como VLAN 10 y el otro como VLAN 99. ¿Qué configuración no coincide?
+Lista de VLAN permitidas|Restringe los identificadores que pueden atravesar un troncal.|La VLAN 40 existe y está activa en ambos switches. El troncal solo permite 10 y 20. ¿Qué parámetro debes ampliar?
+SVI|Es una interfaz lógica de capa 3 asociada a una VLAN en un switch.|Un switch multicapa enruta localmente y necesita la dirección de puerta de enlace de la VLAN 20 en interface vlan 20. ¿Qué tipo de interfaz crea?
+
+bundle|2.3–2.4|Vecinos y agregación de enlaces
+CDP y LLDP describen vecinos directos. Para contrastar un plano de cableado compara puerto local y remoto. EtherChannel combina enlaces físicos compatibles en una interfaz lógica. LACP necesita al menos un extremo active. Dos passive esperan indefinidamente.
+Usa show etherchannel summary y busca miembros agrupados con P. Verifica velocidad, modo de puerto y VLAN coherentes. Configura channel-group 1 mode active en los miembros. En un canal de capa 3 la IP reside en la interfaz lógica enrutada.
+CDP|Protocolo de descubrimiento de Cisco que anuncia datos del vecino directamente conectado.|Un técnico usa show cdp neighbors detail. ¿Qué protocolo alimenta esta información?
+LLDP|Estándar de descubrimiento de vecinos de distintos fabricantes.|El inventario necesita identificar el puerto remoto de un teléfono de otro fabricante con un protocolo IEEE. ¿Cuál?
+LACP active|Inicia el intercambio de mensajes de negociación para formar el agregado.|El vecino solo responde a propuestas LACP. ¿Qué modo de negociación debes usar localmente para iniciar el acuerdo?
+LACP passive|Responde a LACP, pero no inicia por sí mismo el intercambio.|Ambos extremos se han configurado para esperar propuestas y el canal no se forma. ¿Qué modo comparten?
+
+tree|2.5|Rapid PVST+ y elección de raíz
+Rapid PVST+ calcula un árbol por VLAN. Gana como raíz el bridge ID más bajo, primero por prioridad y después por MAC cuando la VLAN es la misma. En cada switch no raíz busca el camino de menor coste acumulado hacia la raíz. Los estados rápidos son discarding, learning y forwarding.
+Con show spanning-tree vlan 10 distingue Root ID de Bridge ID. Si ambos coinciden, estás en la raíz. Para elegir una raíz previsible, establece prioridades distintas para los switches principal y secundario.
+Puente raíz|Es la referencia del árbol y carece de puerto raíz para esa VLAN.|Los identificadores Root ID y Bridge ID coinciden en SW1. ¿Qué papel tiene SW1?
+Puerto raíz|Es la mejor salida hacia la raíz desde un switch no raíz.|SW2 recibe caminos a la raíz con costes totales 4 y 19. ¿Qué rol obtiene el puerto de coste 4?
+Puerto designado|Es el que anuncia el mejor camino a la raíz en un segmento determinado.|En el enlace entre SW2 y SW3, SW2 anuncia información superior y reenvía hacia ese segmento. ¿Qué papel tiene ese puerto de SW2?
+Puerto alternativo|Conserva una ruta alternativa hacia la raíz en estado de descarte mientras está disponible el camino principal.|Un enlace redundante recibe información superior de otro switch y queda listo para relevar al puerto raíz si falla. ¿Qué rol tiene?
+
+guard|2.5|Protecciones de spanning tree
+En puertos de usuario, PortFast reduce la espera inicial. BPDU Guard protege esos bordes frente a puentes inesperados. Root Guard mantiene la raíz en la parte prevista de la topología. Loop Guard responde a la pérdida de BPDUs esperadas. Filtrar BPDUs de manera indiscriminada puede ocultar bucles.
+En un puerto de un PC puedes combinar spanning-tree portfast y spanning-tree bpduguard enable. Antes de reactivar un puerto en error, identifica el origen de la BPDU y corrige el cableado.
+PortFast|Permite pasar rápidamente a reenvío desde un puerto de borde.|Un equipo necesita obtener DHCP inmediatamente al levantar el enlace de usuario. ¿Qué función reduce la espera inicial de STP?
+BPDU Guard|En un puerto protegido, recibir una BPDU puede llevarlo a err-disabled.|Una toma para un PC debe desactivarse si se conecta un switch que envía BPDUs. ¿Qué habilitas?
+Root Guard|Impide que un puerto acepte BPDUs superiores que lo conviertan en el camino hacia una nueva raíz.|Un switch de acceso puede enviar BPDUs normales pero nunca debe imponerse como raíz del campus. ¿Qué habilitas hacia él?
+Loop Guard|Mantiene un puerto en estado inconsistente si deja de recibir BPDUs esperadas y podría abrir un bucle.|Un enlace unidireccional deja de entregar BPDUs al puerto alternativo. ¿Qué protección evita que pase indebidamente a reenviar?
+
+wlan|2.6–2.7 · 2.9|Arquitecturas inalámbricas
+Los AP ligeros se coordinan con un controlador mediante CAPWAP. Con conmutación central, los datos viajan al controlador. Con FlexConnect local salen en la sucursal. El puerto del AP puede requerir un troncal si entrega varias VLAN localmente. Un LAG puede agrupar enlaces del controlador.
+Para revisar una WLAN en la consola gráfica sigue el perfil, el SSID, el estado, la política, la VLAN y el método de seguridad. Si el cliente se asocia pero no obtiene IP, comprueba el camino hacia su VLAN y el servicio DHCP.
+Modo local centralizado|El AP atiende clientes y tuneliza tráfico al controlador con conmutación central.|La sede principal concentra la salida de datos de los AP ligeros en el WLC. ¿Qué modo habitual sirve clientes con ese diseño?
+FlexConnect local|Permite conmutar el tráfico de determinados SSID en la propia sucursal.|Los clientes deben salir a su VLAN de oficina sin enviar todos los datos por la WAN al controlador. ¿Qué opción eliges?
+Modo monitor|Dedica el AP a observar el entorno radioeléctrico sin atender clientes normales.|Un AP se reserva para medir interferencias y observar canales sin aceptar asociaciones de usuarios. ¿En qué modo se coloca?
+AP autónomo|Se configura de manera individual y puede operar sin depender de un WLC.|Una pequeña oficina administra toda la WLAN en un punto de acceso independiente, sin adoptar un controlador. ¿Qué arquitectura utiliza?
+
+access|2.8 · 4.8|Acceso administrativo
+Distingue acceso fuera de banda, gestión IP y protocolos seguros. La consola permite el arranque inicial. SSH protege la sesión de terminal y HTTPS la web. Telnet y HTTP sin protección exponen el contenido. Un sistema gestionado en la nube puede centralizar la administración.
+En un equipo de prácticas revisa hostname, dominio, claves de host y cuenta local. En las líneas VTY, login local selecciona la base local y transport input ssh restringe el protocolo. Comprueba show ip ssh y conserva el acceso de consola al validar cambios.
+Consola|Permite gestión local mediante cable incluso antes de configurar la conectividad IP.|Un switch nuevo no tiene IP de administración. ¿Qué vía directa permite configurarlo en el rack?
+SSH|Proporciona una sesión de terminal remota protegida sobre IP.|El equipo necesita operar IOS mediante una terminal cifrada y ha deshabilitado Telnet. ¿Qué protocolo utilizará?
+HTTPS|Protege el tráfico de una interfaz web mediante TLS.|El administrador solo usa la GUI de un controlador en el navegador y debe cifrar la conexión. ¿Qué protocolo se requiere?
+Telnet|Ofrece una terminal remota tradicional sin cifrado propio.|La auditoría encuentra un protocolo de terminal en TCP 23 que debe sustituirse porque envía texto claro. ¿Cuál es?`)
+
+unit(`table|3.1|Lectura de la tabla de rutas
+Lee O 10.2.0.0/16 [110/30] via 192.0.2.2, GigabitEthernet0/0. O identifica OSPF, el prefijo indica los destinos, el primer número entre corchetes es la distancia administrativa y el segundo el coste. La dirección que sigue a via es el siguiente salto.
+Comprueba show ip route. C representa una red conectada, L la dirección local del equipo y S una ruta estática. Un asterisco puede señalar una candidata a ruta predeterminada. No confundas el siguiente salto con el destino final.
+Código de origen|Indica el mecanismo que aportó la ruta, como O para OSPF.|En la entrada O 10.2.0.0/16 [110/30], ¿qué representa la letra O?
+Distancia administrativa|Indica la preferencia local por la fuente de una ruta para el mismo prefijo.|La salida contiene [110/30]. ¿Qué campo representa el 110?
+Métrica|Cuantifica el coste en el protocolo que anuncia el camino.|En una ruta OSPF con [110/30], ¿qué campo representa el 30?
+Siguiente salto|Es el vecino al que se entrega el paquete para seguir hacia su destino.|En una ruta remota aparece via 192.0.2.2. ¿Qué representa esa dirección?
+
+match|3.2|Coincidencia de prefijo más largo
+Primero distingue cómo se instalan rutas y cómo se usan. Al reenviar entre rutas ya instaladas gana el prefijo coincidente más largo. La distancia administrativa y la métrica no permiten que un /8 gane a un /24 válido para el mismo destino.
+Escribe todos los prefijos que contienen la IP. Tacha los que no coinciden y ordena los restantes por longitud. Para 10.1.2.33 coinciden 10.0.0.0/8, 10.1.0.0/16 y 10.1.2.0/24. Usa /24, aunque se aprendiese con mayor distancia.
+0.0.0.0/0|Es la última opción si no hay ninguna coincidencia más específica.|Solo existen las cuatro rutas mostradas en las opciones. ¿Qué entrada selecciona el router para 172.20.4.9?
+10.0.0.0/8|Cubre todas las direcciones cuyo primer octeto es 10.|Con estas cuatro rutas instaladas, ¿cuál se utiliza para 10.99.4.7?
+10.1.0.0/16|Requiere que los dos primeros octetos sean 10.1 y admite cualquier tercero.|Con las rutas de las opciones, ¿qué prefijo gana para 10.1.20.90?
+10.1.2.0/24|Exige 10.1.2 en los primeros 24 bits y supera a los resúmenes menos específicos.|Las cuatro rutas están instaladas. Para 10.1.2.200, ¿cuál se utiliza incluso si la ruta /8 tiene menor distancia?
+
+static|3.3|Rutas estáticas IPv4
+Una ruta estática especifica destino, máscara y una vía de salida. En una red Ethernet suele convenir indicar el siguiente salto. Comprueba además la resolución de ese salto y la ruta de retorno. Una ruta válida en un sentido no asegura la respuesta.
+Con ip route 10.40.0.0 255.255.0.0 192.0.2.2 150 se propone una ruta con distancia 150. Si OSPF ofrece el mismo prefijo a distancia 110, esta queda en reserva. Un prefijo distinto cambiaría el razonamiento.
+Ruta predeterminada|Usa 0.0.0.0 con máscara 0.0.0.0 y sirve para destinos sin otra coincidencia.|La sucursal solo necesita una salida para todos los destinos desconocidos a través del ISP. ¿Qué clase de ruta configura?
+Ruta de host|En IPv4 usa /32 y coincide con una única dirección.|Hay que desviar exclusivamente el tráfico a 10.0.0.9 por un enlace de diagnóstico. ¿Qué tipo de ruta es el más preciso?
+Ruta estática flotante|Tiene una distancia mayor que la ruta preferida al mismo prefijo para quedar de respaldo.|Existe un camino OSPF de distancia 110. Se instala una alternativa manual de distancia 180 para el mismo destino. ¿Cómo se llama?
+Ruta estática de red|Define manualmente una subred remota con su máscara y siguiente salto.|Una orden ip route 172.18.6.0 255.255.255.0 192.0.2.5 proporciona el único camino a esa subred. ¿Qué clase de ruta crea?
+
+route6|3.3|Enrutamiento IPv6
+La tabla IPv6 es independiente de la IPv4. Usa show ipv6 route y show ipv6 interface brief. Una ruta con siguiente salto link-local debe indicar interfaz de salida, porque el mismo identificador local podría existir en otro enlace.
+En un router de laboratorio, ipv6 route 2001:db8:20::/64 GigabitEthernet0/0 fe80::2 define la red de destino y también el enlace donde reside el vecino. Verifica conectividad al vecino antes de probar la red lejana.
+::/0|Es el prefijo que coincide con cualquier dirección IPv6.|¿Qué prefijo se introduce en una ruta IPv6 para cubrir destinos desconocidos?
+2001:db8:10::/64|Cubre todas las interfaces del segmento de ejemplo 2001:db8:10:0.|Se quiere cubrir exactamente la LAN de 64 bits de prefijo que contiene 2001:db8:10::a. ¿Qué destino configuras?
+2001:db8:10::a/128|Fija todos los bits y solo identifica a un host.|El tráfico al servidor 2001:db8:10::a debe tomar otra ruta sin afectar al resto de su LAN. ¿Qué prefijo eliges?
+2001:db8:10::/48|Agrupa los /64 que comparten los tres primeros grupos 2001:db8:10.|¿Qué resumen cubre desde 2001:db8:10:0::/64 hasta 2001:db8:10:ffff::/64 sin incluir otros terceros grupos?
+
+ospf|3.4|Adyacencias OSPFv2
+OSPF intercambia información de estado de enlace y calcula caminos de menor coste acumulado. En una única área usa identificadores de router únicos. Un identificador manual tiene prioridad. El número local de proceso puede ser diferente entre vecinos.
+En la interfaz de laboratorio aplica ip ospf 1 area 0. Si falta un vecino revisa enlace, direccionamiento, área, temporizadores Hello y Dead, autenticación compatible y estado pasivo. Comprueba show ip ospf neighbor y show ip ospf interface.
+Down|No se han recibido mensajes Hello válidos dentro del tiempo aplicable.|Un vecino conocido deja de enviar Hellos y vence el intervalo Dead. ¿A qué estado pasa la relación perdida?
+Init|Se ha recibido un Hello, pero el router local aún no aparece en la lista del vecino.|R1 recibe el Hello de R2 sin ver su propio router ID en él. ¿Qué estado corresponde?
+2-Way|Hay comunicación bidireccional. Dos DROTHER en una red broadcast pueden quedarse aquí normalmente.|Dos routers que no son DR ni BDR se reconocen mutuamente en una LAN con DR operativo. ¿En qué estado pueden mantenerse entre sí?
+Full|Las bases de datos de estado de enlace están sincronizadas para la adyacencia.|Dos routers unidos por un enlace punto a punto completan correctamente la sincronización OSPF. ¿Qué estado final esperas?
+
+election|3.4|Elección de DR y BDR
+En un segmento broadcast OSPF elige un router designado y un suplente. En una elección inicial gana la prioridad de interfaz más alta entre los elegibles. En empate se usa el router ID más alto. Prioridad 0 excluye de la elección. Un enlace punto a punto no necesita DR.
+Si el DR y el BDR ya están activos, un nuevo vecino con prioridad 255 no los desplaza automáticamente. En show ip ospf neighbor el texto tras la barra indica el papel del vecino, no el del router local.
+DR|Concentra las adyacencias del segmento y coordina la difusión en la LAN.|En una elección inicial simultánea las prioridades son 1, 50 y 100. ¿Qué rol gana el de prioridad 100?
+BDR|Es el suplente que asume el papel de designado cuando falla el DR.|Durante la operación normal, ¿qué rol está preparado para reemplazar al DR sin empezar desde cero?
+DROTHER|Es un participante del segmento broadcast que no es designado ni suplente.|Una interfaz con prioridad 0 participa en una LAN que ya tiene DR y BDR. ¿Qué rol tendrá?
+Punto a punto|Es un tipo de red con dos extremos que no necesita elegir DR ni BDR.|Se quiere una adyacencia directa entre dos routers sin elección de designados. ¿Qué tipo de red OSPF encaja?
+
+fhrp|3.5|Redundancia del primer salto
+Una puerta de enlace física única puede ser un punto de fallo. Un protocolo FHRP presenta una dirección IP virtual y gestiona qué router reenvía. Los equipos mantienen la misma puerta de enlace. El protocolo no reemplaza las rutas hacia destinos remotos.
+En una LAN con R1 y R2 configura en el cliente la IP virtual. Si cae R1 y R2 asume la función, comprueba también que R2 tenga salida. La prioridad, la preempción y el seguimiento de enlaces pueden influir en el cambio.
+IP virtual|Es la dirección estable configurada como puerta de enlace en los clientes del grupo.|Los routers físicos usan .2 y .3 y comparten .1. ¿Qué representa .1 para los equipos?
+HSRP|Protocolo de redundancia de Cisco con roles Active y Standby.|En una salida show standby brief observas un equipo Active y otro Standby. ¿Qué protocolo identificas?
+VRRP|Estándar de redundancia de router virtual para entornos interoperables.|Dos fabricantes necesitan un protocolo estándar de primer salto con un router virtual compartido. ¿Qué opción corresponde?
+Preempción|Permite que un equipo preferente recupere el rol principal al volver, si se cumplen las condiciones.|Tras recuperarse el equipo de mayor prioridad, se desea que reclame de nuevo la función activa. ¿Qué mecanismo interviene?`)
+
+unit(`nat|4.1|Traducción de direcciones
+NAT de origen sustituye una dirección interna local por una interna global. Define las interfaces inside y outside y determina qué direcciones se traducen. Una regla estática fija un par. Un pool proporciona direcciones bajo demanda y overload permite compartirlas mediante puertos.
+Si 10.1.1.8:5100 sale como 203.0.113.7:30500, la primera IP es inside local y la segunda inside global. Comprueba show ip nat translations y show ip nat statistics mientras hay tráfico. El ejemplo usa rangos de documentación.
+NAT estática|Fija un mapeo uno a uno que no depende de la llegada de un flujo.|Un servidor necesita conservar siempre la misma asociación individual entre dirección interna y externa. ¿Qué mecanismo eliges?
+NAT dinámica con pool|Asigna temporalmente direcciones de un conjunto disponible sin multiplexar puertos en la modalidad básica.|Hay diez direcciones globales para préstamos temporales exclusivos. El undécimo usuario debe esperar. ¿Qué modalidad lo explica?
+PAT|Distingue sesiones con puertos o identificadores para compartir una dirección. En IOS se conoce como overload.|Una oficina permite que 80 estaciones salgan simultáneamente mediante una sola dirección pública. ¿Qué técnica utiliza?
+Inside local|Es la dirección del host interior tal como se conoce en la red interna antes de traducirse.|El cliente 10.4.0.6 se representa como 198.51.100.8 al salir. ¿Cómo clasifica NAT la dirección 10.4.0.6?
+
+address|4.3 · 4.6|DHCP, relay y DNS
+DHCPv4 suele comenzar con Discover, Offer, Request y ACK. Los routers normalmente no reenvían los broadcasts de descubrimiento. Un relay recoge la solicitud y la reenvía al servidor incluyendo información para identificar la subred del cliente.
+En la interfaz de la VLAN de clientes se puede configurar ip helper-address 192.0.2.10. Verifica que el servidor tenga un ámbito para esa red y retorno al relay. Si un router debe recibir su dirección por DHCP, usa ip address dhcp en su interfaz.
+DHCP Discover|Es la búsqueda inicial de servidores desde un cliente sin concesión.|Un portátil nuevo emite el primer broadcast del proceso DORA. ¿Qué mensaje envía?
+DHCP Offer|Propone una dirección disponible y parámetros antes de la solicitud formal.|Tras recibir Discover, el servidor propone una dirección sin haber enviado aún la confirmación final. ¿Qué mensaje es?
+DHCP relay|Transporta solicitudes entre subredes de clientes y un servidor central.|Las peticiones locales no atraviesan la puerta de enlace hasta el DHCP central. ¿Qué función de la interfaz de clientes necesitas?
+DNS|Resuelve nombres. Un registro A contiene una IPv4, AAAA una IPv6 y CNAME referencia otro nombre.|Todos los clientes tienen IP y pueden llegar al servidor por dirección, pero el registro AAAA es incorrecto. ¿Qué servicio debe revisarse?
+
+ops|4.2 · 4.4–4.5|Relojes, registros y supervisión
+NTP permite comparar la hora entre equipos. Un cliente puede apuntar a una referencia con ntp server y comprobar show ntp associations. SNMP consulta objetos de gestión y permite notificaciones. Syslog clasifica eventos mediante facility y severidad.
+En %LINK-3-UPDOWN, LINK identifica el subsistema y 3 señala error. La escala va de 0, emergencia, a 7, depuración. Un umbral 4 normalmente incluye desde 0 hasta 4. Antes de correlacionar incidentes verifica la sincronización de los relojes.
+NTP|Proporciona referencias de tiempo jerárquicas y permite sincronizar dispositivos.|Un evento aparece varios minutos antes en el switch que en el router. ¿Qué protocolo sirve para alinear los relojes?
+SNMP polling|El gestor consulta periódicamente objetos del agente mediante identificadores OID.|Una plataforma lee contadores de octetos de una interfaz cada cinco minutos a través de su MIB. ¿Qué mecanismo usa?
+SNMP trap|Es una notificación iniciada por el agente sin esperar la próxima consulta periódica.|Un agente notifica de forma asíncrona la pérdida de un enlace al gestor SNMP sin requerir confirmación. ¿Qué mensaje envía?
+Syslog|Centraliza mensajes de eventos con categorías y niveles de gravedad.|Un colector recibe mensajes de IOS y los filtra por facility y severidad numérica. ¿Qué tecnología utiliza?
+
+qos|4.7 · 4.9|Calidad de servicio y archivos
+Clasificar es identificar tráfico. Marcar es escribir una señal como DSCP. Las colas deciden qué se atiende durante la congestión. Policing descarta o remarca excesos y shaping usa una cola para suavizar la salida. El comportamiento se aplica salto a salto.
+Una copia de configuración por TFTP usa UDP y un intercambio sencillo. FTP usa TCP y separa control y datos. Ninguno proporciona cifrado nativo de la sesión en su forma básica. Para una transferencia protegida valora SCP o SFTP en equipos compatibles.
+Marcado|Asigna un valor que otros saltos pueden usar para tratar una clase.|Un equipo escribe el valor DSCP EF en paquetes de voz ya identificados. ¿Qué acción realiza?
+Planificación de colas|Decide qué paquete se transmite primero cuando hay varias clases esperando.|En un enlace congestionado se atiende antes la cola de voz que la de copias dentro de los límites definidos. ¿Qué función decide el orden?
+Policing|Aplica un perfil y puede descartar o remarcar inmediatamente el exceso.|Un contrato exige descartar de inmediato tráfico que excede la tasa acordada, sin almacenarlo para enviarlo después. ¿Qué mecanismo corresponde?
+Shaping|Retiene temporalmente paquetes para ajustarse a una tasa de salida.|Se permite introducir algo de retardo para suavizar ráfagas mediante un búfer antes de la WAN. ¿Qué mecanismo se necesita?`)
+
+unit(`risk|5.1–5.2|Riesgo y controles
+Separa el activo que proteges, la debilidad existente, el evento potencial y sus consecuencias. Una amenaza puede aprovechar una vulnerabilidad. Un exploit es un modo de aprovecharla. Los controles pueden disminuir probabilidad o impacto, pero puede quedar riesgo residual.
+En una sala de comunicaciones, una puerta sin control es una debilidad. Una entrada no autorizada puede provocar una interrupción. Combina control físico, formación para personal nuevo y recordatorios de buenas prácticas. Comprueba su eficacia con revisiones.
+Activo|Es aquello que tiene valor para la organización y se quiere proteger.|En un análisis de continuidad, ¿qué papel tiene la base de datos de clientes que sostiene el servicio?
+Vulnerabilidad|Es una debilidad susceptible de ser aprovechada.|Se detecta que cualquier visitante puede abrir el armario de comunicaciones sin identificación. ¿Cómo se clasifica la debilidad?
+Amenaza|Es una causa potencial de un incidente con consecuencias negativas.|Se contempla que una persona no autorizada desconecte cableado crítico. ¿Qué representa ese posible evento?
+Mitigación|Es una acción que reduce la probabilidad o el impacto del riesgo.|La empresa instala control de entrada y capacita a recepción para evitar accesos indebidos. ¿Qué tratamiento está aplicando?
+
+aaa|5.3–5.4 · 5.8|Identidades y AAA
+AAA separa comprobar identidad, decidir permisos y registrar actividad. Un dispositivo puede consultar un servidor central mediante RADIUS o TACACS+. Establece permisos mínimos, protege las cuentas locales y valida una vía autorizada de recuperación antes de modificar el acceso.
+Un operador puede autenticarse y aun así tener prohibida una orden de configuración. Busca primero qué decisión ha fallado. Dos contraseñas pertenecen al mismo tipo de factor. Un secreto y un dispositivo independiente combinan factores distintos.
+Autenticación|Valida la identidad declarada mediante credenciales u otras pruebas.|El servidor valida el certificado presentado por una persona antes de abrir la sesión. ¿Qué función AAA interviene?
+Autorización|Determina qué acciones puede ejecutar una identidad validada.|El operador inicia sesión y puede consultar interfaces pero no cambiar su configuración. ¿Qué componente decide esta diferencia?
+Accounting|Registra sesiones y operaciones para trazabilidad y auditoría.|Se necesita conservar qué órdenes autorizadas ejecutó un administrador y en qué momento. ¿Qué función AAA lo registra?
+MFA|Requiere pruebas de categorías diferentes como posesión y conocimiento.|La política combina una contraseña con una llave física registrada. ¿Qué técnica de refuerzo se aplica?
+
+vpn|5.5|VPN y protección del tráfico
+Una VPN sitio a sitio enlaza redes a través de equipos de borde. Una VPN de acceso remoto incorpora un cliente individual. IPsec permite aplicar protección al tráfico IP. Distingue la topología de los extremos del modo de encapsulación.
+Al unir dos sedes por Internet, cada pasarela protege el tráfico destinado a la otra red. En modo túnel el paquete IP original se encapsula bajo una nueva cabecera. Los prefijos de ambos extremos deben estar coordinados.
+VPN sitio a sitio|Conecta redes mediante pasarelas. Los hosts internos normalmente no ejecutan clientes individuales.|Toda una sucursal debe acceder a la central mediante dos routers de borde sin software por empleado. ¿Qué topología se emplea?
+VPN de acceso remoto|Integra un equipo individual desde una red externa.|Una técnica conecta su portátil desde un hotel a la red corporativa con un cliente VPN. ¿Qué modelo describe los extremos?
+Modo túnel|Encapsula el paquete IP original y añade una cabecera IP exterior.|Al inspeccionar el diseño IPsec se encuentra una nueva cabecera entre pasarelas que envuelve el paquete IP completo. ¿Qué modo describe?
+Modo transporte|Conserva la cabecera IP original como cabecera exterior en el modelo básico entre hosts.|Un diseño IPsec entre dos hosts mantiene como cabecera externa la IP original y protege la carga. ¿Qué modo se ha elegido?
+
+acl|5.6|Listas de control de acceso
+IOS evalúa las entradas en orden y termina con la primera coincidencia. Una ACL IPv4 tiene denegación implícita al final. Las estándar filtran por IP origen. Las extendidas admiten más campos, incluidos destino, protocolo y puertos. En wildcard, 0 exige coincidencia y 1 permite variación.
+Para seleccionar 192.168.10.0/24 usa 0.0.0.255. Coloca excepciones antes de reglas generales. El sentido in u out se interpreta desde la interfaz del router. Verifica contadores con show access-lists y asociación con show ip interface.
+ACL estándar|Compara la dirección IPv4 origen y suele situarse cerca del destino para limitar efectos laterales.|Solo hay que filtrar por red IPv4 de origen usando el tipo de lista más simple. ¿Qué lista basta?
+ACL extendida|Puede diferenciar protocolo, destino y puertos además del origen.|Se permite HTTPS hacia un único servidor y se rechaza el resto del tráfico hacia él. ¿Qué tipo de lista permite esa distinción?
+Denegación implícita|Todo paquete sin coincidencia en una ACL IPv4 aplicada queda rechazado al final.|Una lista activa contiene únicamente un permiso para la VLAN 20. ¿Por qué se rechaza el tráfico de las otras VLAN aunque no haya una línea deny escrita?
+Primera coincidencia|Al encontrar una regla aplicable se ejecuta su acción sin evaluar las posteriores.|Una regla general de permiso aparece antes de una excepción de denegación y la excepción nunca recibe paquetes. ¿Qué principio explica el resultado?
+
+edge|5.7|Seguridad en capa 2
+DHCP snooping establece qué interfaces pueden recibir respuestas de servidor y aprende asociaciones. Dynamic ARP Inspection puede comprobar mensajes ARP frente a esas asociaciones. Port security limita las MAC de acceso. Revisa las excepciones para equipos con IP fija antes de aplicar validaciones.
+En un switch de pruebas identifica el enlace real hacia el servidor DHCP y revisa show ip dhcp snooping binding. Una tabla vacía puede explicar fallos al activar inspección ARP. No marques todos los puertos de usuario como confiables para solventarlo.
+DHCP snooping|Bloquea respuestas de servidor DHCP en puertos no confiables y mantiene asociaciones de clientes.|Se quiere impedir que un servidor DHCP conectado accidentalmente a una toma de usuario ofrezca direcciones. ¿Qué protección corresponde?
+Dynamic ARP Inspection|Valida mensajes ARP frente a asociaciones admitidas en puertos no confiables.|¿Qué función comprueba si la IP y la MAC anunciadas por ARP son coherentes con la tabla de DHCP snooping?
+Port security|Restringe qué MAC o cuántas se admiten en un puerto. Puede aprenderlas con sticky.|Una toma Ethernet debe admitir como máximo dos direcciones MAC de origen. ¿Qué función se configura?
+Storm control|Limita determinadas clases de tráfico de inundación al superar un umbral.|El equipo necesita limitar la tasa de broadcasts en el puerto de una impresora sin filtrar por identidad. ¿Qué función es adecuada?
+
+wifi|5.9–5.10|Protección de una WLAN
+Comprueba el estado de la WLAN, la política de capa 2, el método de autenticación y la asignación a VLAN. WPA original utilizó TKIP. Para WPA2 con clave compartida selecciona PSK y AES/CCMP en un entorno compatible. WPA3 Personal adopta SAE.
+Si el cliente ve el nombre pero no completa la autenticación, contrasta la modalidad Personal o Enterprise y la credencial. Si ya tiene conexión inalámbrica y no recibe dirección, revisa VLAN y DHCP. Ocultar el SSID no aporta cifrado.
+WPA original|Se asocia históricamente con TKIP como transición desde WEP.|¿Qué generación se introdujo como transición y se asocia a TKIP antes de WPA2?
+WPA2 Personal|Permite configurar una clave previamente compartida y AES/CCMP sin un servidor central de identidades.|En el laboratorio el perfil exige WPA2 con AES y una misma PSK para los equipos, sin servidor RADIUS. ¿Qué modalidad eliges?
+WPA2 Enterprise|Utiliza 802.1X y suele apoyarse en un servidor RADIUS para identidades individuales.|El controlador debe mantener WPA2, pero cada empleado ha de autenticarse con su propia identidad mediante 802.1X. ¿Qué opción corresponde?
+WPA3 Personal|Utiliza SAE en lugar del intercambio PSK tradicional de WPA2 Personal.|Un nuevo perfil doméstico compatible debe autenticarse con SAE. ¿Qué estándar y modalidad seleccionas?`)
+
+unit(`sdn|6.1–6.3|Redes controladas por software
+El plano de control determina caminos y políticas. El plano de datos aplica decisiones al reenviar paquetes. La gestión coordina configuración y observación. En una arquitectura con controlador las aplicaciones expresan intención y el controlador programa o consulta dispositivos.
+El tejido físico proporciona conectividad IP a los extremos de túneles. Las redes lógicas construidas sobre él pueden aislar grupos de usuarios. Si falla el transporte físico, comprueba el underlay antes de cambiar la segmentación virtual.
+Underlay|Es la infraestructura de transporte que mantiene la conectividad entre nodos del tejido.|Dos extremos de túnel no tienen alcance IP ni siquiera por sus interfaces físicas. ¿Qué capa de la arquitectura revisarías primero?
+Overlay|Construye redes lógicas mediante encapsulación sobre la red de transporte.|Se crean segmentos virtuales aislados sobre un conjunto compartido de enlaces IP ya operativos. ¿Qué capa se está definiendo?
+API northbound|Expone funcionalidades del controlador a aplicaciones y sistemas de negocio.|Un portal solicita una política al controlador mediante su interfaz para aplicaciones. ¿Qué orientación tiene la API?
+API southbound|Conecta el controlador con los elementos de infraestructura que administra.|El controlador transmite cambios a los equipos que ejecutan el reenvío. ¿Qué interfaz lógica utiliza en esa dirección?
+
+ai|6.4|IA y aprendizaje automático
+La IA predictiva estima resultados a partir de patrones y la generativa produce contenido nuevo. Un modelo puede resumir eventos sin demostrar causalidad. Contrasta sus hipótesis con contadores, cambios recientes y documentación. Evita introducir credenciales o información privada en consultas externas.
+Para investigar una degradación proporciona datos anónimos, intervalo temporal y línea base. Pide hipótesis separadas de hechos y una comprobación de solo lectura para cada una. Revisa las acciones que pueda proponer un agente antes de autorizar cambios.
+Predicción|Estima un valor o un evento futuro a partir de patrones históricos.|Un modelo estima cuándo un enlace alcanzará el 80 % de utilización durante la próxima semana. ¿Qué tarea realiza?
+Generación|Produce contenido nuevo, como una explicación o un borrador de informe.|Se pide redactar una explicación en lenguaje natural a partir de eventos de red ya verificados. ¿Qué capacidad se usa?
+Detección de anomalías|Identifica desviaciones respecto al comportamiento esperado sin atribuirles necesariamente una causa.|El sistema avisa de que la latencia actual se aleja del patrón habitual de los martes. ¿Qué tarea está realizando?
+Clasificación supervisada|Usa ejemplos etiquetados para asignar categorías a nuevas observaciones.|Un conjunto de incidencias etiquetadas por tipo se usa para asignar una categoría a cada ticket nuevo. ¿Qué método es?
+
+rest|6.5|API REST y ciclo CRUD
+Una API REST organiza recursos en URI. El método HTTP describe la operación y el código de respuesta indica el resultado. Una petición puede incluir un token de autorización y un cuerpo JSON. Usa TLS y protege las credenciales. Comprueba el contrato de la API antes de asociar operaciones CRUD.
+Una consulta de inventario puede devolver 200 y un objeto JSON. La creación suele devolver 201. Para modificar solo un atributo, PATCH es frecuente si la API lo admite. Los errores 4xx invitan a revisar petición y permisos, mientras que 5xx apunta al servidor.
+GET|Recupera una representación de un recurso sin solicitar una modificación.|Un panel necesita leer el inventario de interfaces sin cambiar su estado. ¿Qué método HTTP corresponde?
+POST|Envía datos para que el servidor los procese. Es frecuente para crear un elemento en una colección.|El contrato permite crear un elemento enviando datos a la colección y dejando que el servidor asigne el identificador. ¿Qué verbo suele utilizarse?
+PUT|Crea o reemplaza la representación completa en una URI conocida con semántica idempotente.|Se desea reemplazar todo el estado de un recurso conocido de forma idempotente. ¿Qué verbo se ajusta?
+DELETE|Solicita eliminar el recurso identificado por la URI.|En un entorno de prueba, ¿qué verbo HTTP corresponde a la D de CRUD?
+
+iac|6.6–6.7|Ansible, Terraform y JSON
+La automatización reduce diferencias manuales, aunque también puede propagar un error. Revisa el inventario, el cambio previsto y el resultado en un grupo pequeño. Ansible organiza tareas en playbooks. Terraform compara el estado observado y la definición declarativa mediante proveedores.
+En {"ports":[{"name":"Gi0/1","up":true}]} la raíz es un objeto. ports contiene un array y su primer elemento es otro objeto. up contiene un booleano sin comillas. Confundir true con la cadena "true" cambia el tipo que recibe la aplicación.
+Ansible|Orquesta tareas descritas normalmente en playbooks YAML sobre grupos de un inventario.|Un administrador necesita ejecutar tareas de verificación repetibles en los equipos de un inventario usando playbooks. ¿Qué herramienta eliges?
+Terraform|Describe infraestructura deseada y permite revisar un plan de cambios antes de aplicarlo mediante proveedores.|El equipo utiliza configuraciones HCL, un estado y una fase plan antes de modificar recursos. ¿Qué herramienta reconoce?
+Objeto JSON|Agrupa pares de clave y valor entre llaves y las claves se escriben entre comillas dobles.|¿Qué estructura representa {"vlan":20,"enabled":true} en una respuesta API?
+Array JSON|Es una secuencia ordenada de valores entre corchetes. El primer índice es cero.|En la respuesta {"vlans":[10,20,30]}, ¿qué tipo de dato es el valor de vlans?`)
+
+const pairs=`subnet|Un host es 172.16.8.78/26. Selecciona la dirección de red y la de broadcast.|172.16.8.64|El salto es 64 y el bloque que contiene 78 comienza aquí.|172.16.8.127|Es el último valor antes del bloque 128.|172.16.8.63|Cierra el bloque anterior.|172.16.8.126|Aún se puede asignar a un host.
+ipv6|¿Qué dos hechos describen IPv6 en una LAN Ethernet convencional?|NDP emplea ICMPv6|Los mensajes de descubrimiento de vecinos forman parte de ICMPv6.|Puede usarse un router link-local como siguiente salto|La interfaz concreta identifica su enlace.|ARP resuelve las MAC para IPv6|Esa función corresponde a NDP.|Se necesita un broadcast dirigido por subred|IPv6 usa multicast para múltiples funciones de descubrimiento.
+trunk|La VLAN 30 debe cruzar un troncal ya operativo. ¿Qué dos condiciones verificarías en ambos switches?|La VLAN está creada y activa|Debe estar disponible localmente para el reenvío.|El troncal permite el identificador 30|Una lista restrictiva puede excluirla.|La VLAN 30 es forzosamente la nativa|Se puede transportar etiquetada.|Cada switch necesita su propia SVI en VLAN 30|El tránsito de capa 2 no exige una IP en cada VLAN.
+bundle|¿Qué combinaciones de modos pueden negociar un EtherChannel con LACP si los puertos son compatibles?|Active y active|Ambos pueden iniciar el intercambio.|Active y passive|Un extremo inicia y el otro responde.|Passive y passive|Nadie inicia el intercambio.|On y on|Puede ser una agrupación estática sin negociación LACP.
+ospf|Dos routers OSPFv2 conectados en la misma LAN no forman vecindad. ¿Qué diferencias impedirían la relación en un diseño básico?|Área 0 frente a área 1|Los Hellos deben coincidir en el área de este enlace.|Hello de 10 s frente a 30 s|Los temporizadores deben ser compatibles.|Procesos locales 1 y 5|El identificador de proceso tiene significado local.|Prioridades de interfaz 1 y 20|Sirven para la elección y pueden diferir.
+route6|Una ruta IPv6 estática usa un vecino link-local. ¿Qué dos datos, además del prefijo de destino, permiten resolver el siguiente salto sin ambigüedad?|La interfaz de salida|Identifica el enlace apropiado.|La dirección fe80:: del vecino|Identifica al router del enlace.|El área OSPF del proveedor|Una ruta estática no exige un área.|La dirección MAC escrita en la orden de ruta|NDP se ocupa de la resolución de enlace.
+static|Una ruta estática debe quedar como respaldo de una ruta OSPFv2 de distancia 110. ¿Qué dos características elegirías?|El mismo prefijo y máscara|Así ambas opciones compiten por el mismo destino.|Distancia 160|La fuente OSPF se prefiere mientras esté disponible.|Distancia 1|La estática desplazaría a OSPF.|Una ruta de host dentro de la red|Ganaría para ese host por ser más específica.
+ops|El filtro de syslog permite severidad 4 y más grave. ¿Qué dos mensajes pasarán?|Nivel 2 crítico|El número menor indica mayor gravedad.|Nivel 4 advertencia|Coincide con el umbral incluido.|Nivel 5 notificación|Supera el número configurado.|Nivel 7 depuración|Es la clase menos grave.
+qos|Compara TFTP y FTP en sus formas tradicionales. ¿Qué dos afirmaciones son correctas?|TFTP inicia transferencias mediante UDP|La solicitud inicial se dirige habitualmente al puerto 69.|FTP separa control y datos|Emplea conexiones TCP distintas.|TFTP requiere una sesión SSH|TFTP carece de ese requisito.|FTP básico cifra automáticamente las credenciales|Para protegerlas hace falta otra modalidad o protocolo.
+acl|¿Qué dos expresiones de dirección y wildcard representan exactamente un host IPv4 en una ACL de IOS?|host 192.0.2.8|La palabra host fija todos los bits.|192.0.2.8 0.0.0.0|Cada bit se compara de forma exacta.|192.0.2.0 0.0.0.255|Selecciona un grupo de 256 direcciones.|any|Equivale a permitir cualquier valor en el campo.
+edge|¿Qué dos acciones preparan la validación ARP de clientes DHCP en una VLAN de acceso de laboratorio?|Comprobar las asociaciones de DHCP snooping|Proporcionan referencias para validar IP y MAC.|Identificar las interfaces legítimas de infraestructura|Permite definir la confianza conforme al diseño.|Marcar todos los puertos de usuarios como confiables|Omitiría la validación en el borde.|Deshabilitar la VLAN que usan los clientes|Interrumpiría el servicio.
+rest|En un cliente REST, ¿qué dos respuestas pertenecen a la familia de éxito?|200 OK|Indica éxito de una petición.|201 Created|Indica creación correcta de un recurso.|401 Unauthorized|Falta autenticación válida.|503 Service Unavailable|El servicio no está disponible.`
+for(const line of pairs.split('\n')){
+ const [lesson,prompt,...fields]=line.split('|')
+ const domain=lessons.find(l=>l.id===lesson).domain
+ bank.push({id:lesson+'-pair',domain,lesson,prompt,answers:[0,1],options:fields.filter((_,i)=>!(i%2)),why:fields.filter((_,i)=>i%2)})
+}
+
+</script>
+<script>
+function subnetInfo(host,bits){
+ const size=2**(32-bits),network=Math.floor(host/size)*size
+ return {size,network,end:network+size-1,mask:256-size}
+}
+function subnetChart(bits){
+ const {size,network,end,mask}=subnetInfo(141,bits)
+ return `<div class="between"><b>192.168.8.141/${bits}</b><span>255.255.255.${mask}</span></div>
+ <div class="blocks">${group(Array.from({length:256/size}),(_,i)=>`<i class="${i*size===network?'current':''}"></i>`)}</div>
+ <p>El /24 se divide en ${256/size} bloques de ${size} direcciones. El bloque destacado contiene al host .141.</p>
+ <div class="between lit"><span>Red</span><b>192.168.8.${network}</b></div>
+ <div class="between"><span>Hosts · ${size-2}</span><b>.${network+1} a .${end-1}</b></div>
+ <div class="between lit"><span>Broadcast</span><b>192.168.8.${end}</b></div>`
+}
+const labsByLesson={subnet:0,trunk:1,vlan:1,match:2,table:2,address:3,acl:4,iac:5,rest:5}
+function visual(id){
+ let view=''
+ if(id==='subnet')view=`<section class="diagram"><h3>Divide una red /24</h3><label>Longitud de prefijo<input type="range" min="25" max="30" value="27" oninput="$('layers').innerHTML=subnetChart(+this.value)"></label><div id="layers" aria-live="polite">${subnetChart(27)}</div></section>`
+ if(id==='election')view=`<div class="diagram"><h3>Elección inicial en una LAN</h3><p>R1 tiene ID 1.1.1.1 y R2 tiene ID 2.2.2.2. R2 tiene prioridad 10. Ambos arrancan a la vez.</p>
+ <label>Prioridad de R1<select onchange="elect(+this.value)"><option>1</option><option>0</option><option>10</option><option>20</option></select></label>
+ <div class="note space" id="vote" aria-live="polite">R2 es DR por prioridad. R1 es BDR.</div></div>`
+ if(id in labsByLesson)view+=link('lab/'+labsByLesson[id],icon('lab')+' Practicar en el laboratorio','btn space')
+ return view
+}
+function elect(v){
+ $('vote').textContent=v===0?'R2 es DR. R1 no puede ser candidato y no hay BDR.':v===10?'R2 es DR por su ID más alto. R1 es BDR.':v>10?'R1 es DR por prioridad. R2 es BDR.':'R2 es DR por prioridad. R1 es BDR.'
+}
+
+</script>
+<script>
+const source=i=>domains[i].url
+const course={
+ key:'aula-ccna-301-v11',code:'CCNA 200-301',name:'Cisco CCNA',icon:'network',
+ art:'net',full:100,ref:'Temario de Cisco',
+ extra:()=>`<div class="notice"><b>200-301 · v1.1</b>
+ <p>Esta versión se examina hasta el 2 de febrero de 2027. Para citas posteriores consulta los cambios de la v2.0.</p>
+ ${link('link','Fechas y recursos '+icon('next'))}</div>
+ <div class="notice"><b>Práctica de subnetting</b><p>Calcula la red, el broadcast y el rango de hosts de una IPv4 al azar.</p>
+ ${link('lab/0','Resolver una subred '+icon('arrow'))}</div>`
+}
+function resources(){
+ const list=[
+ ['Objetivos oficiales v1.1','PDF con las seis áreas y el peso de cada una.',blueprint],
+ ['Preguntas de práctica de Cisco','Cisco Learning Network · Ejercicios de repaso publicados por Cisco. Pueden requerir inicio de sesión.','https://learningnetwork.cisco.com/s/article/200-301-ccna-practice'],
+ ['Cisco Exam Review · CCNA','Simulacro oficial en Cisco U. Puede requerir cuenta y acceso de pago.','https://u.cisco.com/exams/cisco-exam-review-ccna-4525'],
+ ['Cisco Networking Academy','Cursos de redes y rutas de certificación.','https://www.netacad.com/'],
+ ['Primeros pasos con Packet Tracer','Aprende a montar topologías y practicar configuración en el simulador de Cisco.','https://www.netacad.com/courses/getting-started-cisco-packet-tracer/1000'],
+ ['Descargar Packet Tracer','Accede con tu cuenta de Networking Academy y selecciona tu sistema operativo.','https://www.netacad.com/resources/lab-downloads'],
+ ['Fechas de transición de CCNA','Cisco explica el calendario y cómo preparar el cambio de examen.','https://blogs.cisco.com/learning/stay-on-track-get-certified-before-the-ccna-refresh'],
+ ['Objetivos oficiales v2.0','PDF para citas a partir del 3 de febrero de 2027. Revisa los cinco dominios nuevos, OSPFv3, diagnóstico e IA.','https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf']]
+ return `<section class="panel pad"><h2>Cisco · CCNA 200-301</h2>
+ <p>Curso independiente en español basado en la versión 1.1. Las preguntas son originales y los laboratorios simulan decisiones concretas. Practica también la configuración en Packet Tracer.</p>
+ <div class="note space"><b>Elige la guía según tu cita</b><p>La v1.1 finaliza el 2 de febrero de 2027. La v2.0 entra en vigor el día siguiente. Este curso no cubre todo el temario nuevo.</p></div>
+ ${group(list,([t,d,url])=>`<div class="definition">${external(url,t)}<p>${d}</p></div>`)}</section>`
+}
+
+</script>
+<script>
+const mockFormats={
+ 10:{name:'corto',minutes:12,counts:[2,2,2,1,2,1]},
+ 100:{name:'completo',minutes:120,counts:[20,20,25,10,15,10]}
+}
+
+</script>
+<script>
+// Los escenarios no ejecutan comandos ni se conectan a equipos externos.
+const exercises=[
+ {title:'Calcula una subred IPv4',lesson:'subnet',icon:'network',
+  goal:'Calcula las cuatro direcciones sin cambiar el prefijo. Escribe solo el último octeto.',
+  hint:'Resta la longitud del prefijo de 32 y eleva 2 a ese resultado. Busca el múltiplo del tamaño de bloque que contiene al host.'},
+ {title:'Recupera el enlace entre switches',lesson:'trunk',icon:'layers',
+  goal:'PC-A y PC-B usan la VLAN 20 y están en la misma subred. SW2 ya está configurado. Corrige el puerto del PC y el enlace de SW1 sin perder las VLAN 10 y 99.',
+  trace:'PC-A ── Gi0/2   SW1   Gi0/1 ══ SW2 ── PC-B\nSW2 trunk · native 99 · allowed 10,20,99\nVLAN 10, 20 y 99 activas en ambos switches',
+  fields:[['Gi0/2 · acceso','VLAN 10','VLAN 20','VLAN 99'],['Gi0/1 · modo','Access','Trunk'],['Gi0/1 · VLAN nativa','1','20','99'],['Gi0/1 · permitidas','10,99','10,20,99','20']],
+  solution:[1,1,2,1],why:['El puerto del PC debe pertenecer a la VLAN 20.','El enlace debe transportar varias VLAN etiquetadas.','Ambos extremos deben interpretar igual las tramas sin etiqueta.','Añade la 20 a las ya permitidas con switchport trunk allowed vlan add 20.'],
+  hint:'Compara el puerto del usuario con el del enlace. Después revisa show interfaces trunk en los dos extremos.'},
+ {title:'Selecciona el siguiente salto',lesson:'match',icon:'arrow',
+  goal:'R1 tiene cuatro rutas instaladas. Indica el vecino que recibe cada paquete. La columna entre corchetes muestra distancia y métrica.',
+  trace:'S* 0.0.0.0/0     [1/0]     via 192.0.2.1\nS  10.0.0.0/8    [1/0]     via 192.0.2.2\nO  10.6.0.0/16   [110/20]  via 192.0.2.3\nO  10.6.7.0/24   [110/50]  via 192.0.2.4',
+  fields:['10.6.7.9','10.6.17.9','10.20.7.9','172.16.0.8'].map(ip=>[ip,...[1,2,3,4].map(n=>'192.0.2.'+n)]),
+  solution:[3,2,1,0],why:['El /24 incluye 10.6.7.9 y gana aunque su coste OSPF sea mayor.','El tercer octeto excluye el /24. Sí se cumple el /16.','Solo coincide el primer octeto del resumen /8, además de la ruta por defecto.','No coincide 10/8 ni ninguna subred suya. Se usa la salida predeterminada.'],
+  hint:'Para cada destino descarta los prefijos que no coinciden. Elige el más largo de los que quedan.'},
+ {title:'Restaura la asignación DHCP',lesson:'address',icon:'tune',
+  goal:'El servidor central ya tiene ruta de retorno. Completa el relay y el ámbito de los clientes del aula. El router usa la primera IP de host.',
+  trace:'PC ── VLAN 40 ── R1 ── servidor DHCP\nClientes     192.168.40.0/26\nR1 Gi0/0     192.168.40.1/26\nR1 Gi0/1     10.0.0.1/24\nServidor     10.0.0.10/24',
+  fields:[['Interfaz de relay','Gi0/1','Gi0/0'],['ip helper-address','192.168.40.1','10.0.0.1','10.0.0.10'],['Máscara del ámbito','255.255.255.0','255.255.255.192','255.255.255.224'],['Puerta de enlace de los clientes','192.168.40.1','10.0.0.1','192.168.40.63']],
+  solution:[1,2,1,0],why:['El relay escucha en el segmento de los clientes.','El destino de la retransmisión es el servidor DHCP.','Un /26 deja seis bits para hosts y termina en 192 en la máscara.','La puerta debe estar en la subred del aula. .63 es broadcast.'],
+  hint:'Sigue el Discover desde el PC y localiza dónde se detiene el broadcast.'},
+ {title:'Interpreta una ACL de laboratorio',lesson:'acl',icon:'shield',
+  goal:'La lista está aplicada en entrada. Para cada flujo identifica la primera regla que se ejecuta. Los puertos indicados son de destino.',
+  trace:'10 permit tcp 10.5.0.0 0.0.0.255 host 192.0.2.8 eq 443\n20 deny ip 10.5.0.0 0.0.0.255 any\n30 permit udp any host 192.0.2.9 eq 53',
+  fields:['10.5.0.7 → 192.0.2.8 TCP 443','10.5.0.7 → 192.0.2.9 UDP 53','10.5.1.7 → 192.0.2.9 UDP 53','10.5.1.7 → 192.0.2.8 TCP 443'].map(flow=>[flow,'10 · Permitir','20 · Denegar','30 · Permitir','Denegación implícita']),
+  solution:[0,1,2,3],why:['Coinciden origen, destino, TCP y puerto 443.','La regla 20 ya bloquea la subred antes de llegar al permiso DNS.','La fuente no pertenece al /24 inicial y sí se cumple la línea 30.','El origen queda fuera del /24 y la línea 30 solo admite DNS por UDP.'],
+  hint:'Detente en la primera coincidencia completa. La palabra ip de la línea 20 incluye TCP y UDP.'},
+ {title:'Lee el inventario de una API',lesson:'iac',icon:'cards',
+  goal:'Consulta sin modificar el inventario y extrae el estado de la segunda interfaz a partir de la respuesta simulada.',
+  trace:'HTTP 200 OK\n{ "ports": [\n  {"id":"Gi0/1","up":true},\n  {"id":"Gi0/2","up":false}\n]}',
+  fields:[['Método de lectura','POST','GET','DELETE'],['Estructura de ports','Cadena','Objeto','Array'],['Índice de Gi0/2','0','1','2'],['Valor de ports[1].up','false (booleano)','"false" (texto)','true (booleano)']],
+  solution:[1,2,1,0],why:['GET recupera una representación.','Los corchetes delimitan la lista.','Las posiciones comienzan en cero.','false está escrito sin comillas, por lo que es un booleano.'],
+  hint:'Primero identifica la operación HTTP. Después distingue entre llaves y corchetes y observa las comillas.'}
+]
+function newSubnet(){
+ const bits=25+Math.floor(Math.random()*6),size=2**(32-bits)
+ const host=Math.floor(Math.random()*256/size)*size+1+Math.floor(Math.random()*(size-2))
+ const {network,end}=subnetInfo(host,bits)
+ return {trace:'Host del aula · 192.168.42.'+host+'/'+bits+'\nCompleta cada dirección 192.168.42.__',
+  fields:['Dirección de red','Primer host','Último host','Broadcast'].map(name=>[name]),
+  solution:[network,network+1,end-1,end],
+  why:['El salto es '+size+'. El bloque empieza en .'+network+'.','Suma uno a la red para obtener .'+(network+1)+'.','Resta uno al broadcast para obtener .'+(end-1)+'.','Suma '+(size-1)+' al último octeto de la red. El broadcast es .'+end+'.']}
+}
+let challenge
+function packetTracer(i){
+ if(i!==1&&i!==2)return ''
+ const switching=i===1
+ const task=switching?
+ 'En Packet Tracer conecta dos switches 2960 por Gi0/1 y un PC al Fa0/2 de cada switch. Asigna a los PC 192.168.20.10 y 192.168.20.11 con máscara /24. En cada switch nuevo, desde modo privilegiado, aplica lo siguiente.':
+ 'En Packet Tracer conecta dos routers 2911 por Gi0/0. Crea una loopback en cada uno. Empieza en modo privilegiado y utiliza este ejemplo en R1. En R2 cambia 192.0.2.1 por 192.0.2.2 y 10.1.1.1 por 10.2.2.2.'
+ const config=switching?`configure terminal
+vlan 20
+ exit
+vlan 99
+ exit
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 20
+ exit
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+end
+show interfaces trunk
+show vlan brief`:`configure terminal
+interface GigabitEthernet0/0
+ ip address 192.0.2.1 255.255.255.252
+ no shutdown
+ exit
+interface Loopback0
+ ip address 10.1.1.1 255.255.255.255
+ exit
+router ospf 1
+ network 192.0.2.0 0.0.0.3 area 0
+ network 10.1.1.1 0.0.0.0 area 0
+end
+show ip ospf neighbor
+show ip route`
+ const check=switching?
+ 'Cuando el enlace esté en forwarding, comprueba que la VLAN 20 está activa y permitida por el troncal. Desde el primer PC ejecuta ping 192.168.20.11. Si falla, revisa los puertos de acceso en ambos extremos.':
+ 'Espera a que la adyacencia llegue a FULL. En R1 busca la ruta O hacia 10.2.2.2/32 vía 192.0.2.2. Verifica con ping 10.2.2.2 y repite en sentido inverso.'
+ return `<details><summary>Práctica adicional en Packet Tracer · ${switching?'VLAN y troncal':'OSPF en área 0'}</summary>
+ <p>${task}</p><pre class="console space">${config}</pre><p class="space">${check}</p>${link('link','Descargar Packet Tracer y consultar recursos')}</details>`
+}
+function labs(){
+ const i=exercises.findIndex((x,j)=>String(j)===sub)
+ if(i<0)return `<section class="panel pad"><h2>Seis retos de red</h2><p>Un laboratorio por dominio. Trabaja con datos simulados sin conectar equipos ni instalar software.</p>
+ ${group(exercises,(x,j)=>link('lab/'+j,box(x.icon,j)+'<div class="grow"><small>Área '+(j+1)+' · '+(s.labs.includes(j)?'Completado':'Pendiente')+'</small><h3>'+x.title+'</h3></div>'+icon('next'),'line'))}</section>`
+ const x=exercises[i]
+ challenge=i===0?newSubnet():x
+ return `<section class="panel pad stack">${link('lab',icon('back')+' Laboratorios')}
+ <h2>${x.title}</h2><p>${x.goal}</p><pre class="console">${challenge.trace}</pre>
+ <div class="grid">${group(challenge.fields,([name,...opts],j)=>`<label>${name}
+ ${i===0?`<input id="f${j}" inputmode="numeric" maxlength="3" placeholder="0–255">`:`<select id="f${j}"><option value="">Selecciona…</option>${group(opts,(op,k)=>'<option value="'+k+'">'+op+'</option>')}</select>`}</label>`)}</div>
+ <details><summary>Ver pista</summary><p>${x.hint}</p></details>
+ <div class="row">${btn('Comprobar','verifyLab()','primary')}${i===0?btn('Otra subred','render()'):''}${link('lesson/'+x.lesson,'Consultar teoría')}</div>
+ <div id="report" aria-live="polite"></div>${packetTracer(i)}</section>`
+}
+function verifyLab(){
+ const i=+sub,answers=challenge.solution.map((_,j)=>$('f'+j).value.trim())
+ if(answers.some(value=>!/^\d+$/.test(value)||Number(value)>255)){
+  $('report').textContent='Completa los cuatro campos con valores válidos antes de comprobar.'
+  return
+ }
+ const checks=answers.map((value,j)=>Number(value)===challenge.solution[j])
+ const ok=checks.every(Boolean)
+ if(ok&&!s.labs.includes(i)){s.labs.push(i);save()}
+ $('report').innerHTML='<h3>'+(ok?'Laboratorio completado':checks.filter(Boolean).length+' de 4 · Revisa los pasos')+'</h3>'+group(checks,(pass,j)=>`<div class="line ${pass?'good':'bad'}">${icon(pass?'check':'cross')} ${challenge.why[j]}</div>`)+(ok?link('lab','Volver a laboratorios '+icon('arrow'),'btn'):'')
+ $('report').scrollIntoView({block:'nearest'})
+}
+
+</script>
+<script>
+'use strict'
+const key=course.key
+const s={done:[],memory:{},last:{},history:[],labs:[],run:null,deck:null,...read(key,{})}
+const byId=Object.fromEntries(bank.map(q=>[q.id,q]))
+const lesson=id=>lessons.find(l=>l.id===id)
+const inDomain=(d,items=lessons)=>items.filter(l=>d===-1||l.domain===d)
+const done=l=>s.done.includes(l.id)
+const words=lessons.flatMap(l=>l.terms.map(([name,def],i)=>({id:l.id+i,name,def,lesson:l.id,domain:l.domain})))
+const wordMap=Object.fromEntries(words.map(w=>[w.id,w]))
+const today=()=>Date.now()
+const due=w=>s.memory[w.id]?.at<=today()
+const weak=q=>s.last[q.id]&&(!s.last[q.id].ok||s.last[q.id].flag)
+const percent=(n,d)=>d?Math.round(n*100/d)+' %':'—'
+const btn=(label,action,cls='',attrs='')=>`<button class="${cls}" onclick="${action}" ${attrs}>${label}</button>`
+const link=(route,label,cls='')=>`<a href="#${route}" class="${cls}">${label}</a>`
+const box=(i,d=0)=>`<span class="box d${d}">${icon(i)}</span>`
+const nextLesson=()=>lessons.find(l=>l.id===s.reading&&!done(l))||lessons.find(l=>!done(l))
+
+const sections={home:'Panel de estudio',book:'Temario',cards:'Tarjetas',lab:'Laboratorios',practice:'Practicar',timer:'Simulacros',review:'Repaso',stats:'Mi progreso',link:'Recursos oficiales'}
+const portable=document.documentElement.hasAttribute('data-portable')
+const allCourses=portable?'':'<a class="courses" href="../index.html">'+icon('back')+' Mis cursos</a>'
+let page,sub
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(s))}
+ catch{$('alert').textContent='El navegador no permite guardar el progreso. Esta sesión solo durará hasta recargar.'}
+}
+function shuffle(arr){
+ const a=arr.slice()
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a
+}
+function modal(title,html){
+ $('modalName').textContent=title
+ $('body').innerHTML=html
+ $('modal').showModal()
+}
+function nav(){
+ const current=({lesson:'book',deck:'cards',quiz:s.run?.mock?'timer':'practice',result:'stats'})[page]||page
+ const n=bank.filter(weak).length
+ const entries=Object.keys(sections)
+ const item=(id,label=sections[id])=>link(id,icon(id)+label+(n&&id==='review'?`<b class="badge">${n}</b>`:''),current===id?'selected':'')
+ $('rail').innerHTML=`<a href="${portable?'#home':'../index.html'}">${brand}</a><a href="#home" class="courseID">${box(course.icon)}<div>${course.name}<small>${course.code}</small></div></a>
+ <nav>${group(entries,i=>({book:'<small>Aprender</small>',practice:'<small>Entrenar</small>',stats:'<small>Seguimiento</small>'}[i]||'')+item(i))}</nav>${allCourses}`
+ $('dock').innerHTML=item('home','Inicio')+item('book')+item('practice')+item('review')+btn(icon('menu')+'Más','more()')
+ $('search').innerHTML=icon('search')+'<span>Buscar</span><kbd>Ctrl K</kbd>'
+ $('search').hidden=page==='quiz'&&!!s.run?.mock
+}
+function more(){modal('Secciones','<nav>'+group(Object.keys(sections),id=>link(id,icon(id)+sections[id]))+allCourses+'</nav>')}
+function go(path){if(location.hash==='#'+path)render();else location.hash=path}
+function render(top=true){
+ if($('modal').open)$('modal').close()
+ if(s.run?.mock&&s.run.end<=today()){finish(true);return}
+ ;[page,sub]=location.hash.slice(1).split('/')
+ if(!Object.hasOwn(sections,page)&&!['lesson','quiz','result','deck'].includes(page))page='home'
+ if(page==='lesson'&&!lesson(sub))page='book'
+ if(page==='quiz'&&!s.run){
+  if(s.history.length){page='result';sub=String(s.history[0].id)}
+  else page='practice'
+ }
+ if(page==='deck'&&!s.deck)page='cards'
+ if(page==='result'&&!s.history.some(h=>String(h.id)===sub))page='stats'
+ const title=sections[page]||({lesson:'Temario',quiz:s.run?.mock?'Simulacro':'Práctica',result:'Resultados',deck:'Tarjetas'})[page]
+ $('title').textContent=title
+ document.title=title+' · '+course.code
+ nav()
+ $('active').innerHTML=s.run&&page!=='quiz'?`<div class="between resume">${icon(s.run.mock?'timer':'practice')}<b>${s.run.mock?'Simulacro · <span id="time"></span>':'Práctica en curso'}</b>${link('quiz','Continuar '+icon('arrow'))}</div>`:''
+ $('view').innerHTML=({home,book,lesson:lessonPage,practice:setup,timer:mockPage,quiz:questionPage,result:results,cards,deck,review,stats,link:resources,lab:labs})[page]()
+ tick()
+ if(top){scrollTo(0,0);$('view').focus({preventScroll:true})}
+}
+window.addEventListener('hashchange',()=>render())
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){Object.assign(s,read(key,{}));render(false)}})
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]')
+ if(a&&a.hash===location.hash){e.preventDefault();render()}
+})
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!$('search').hidden){e.preventDefault();searchOpen()}
+})
+function domainRow(d,i){
+ const ls=inDomain(i),count=ls.filter(done).length
+ return link('book/'+i,`${box(d.icon,i)}<div class="grow"><small>Área ${pad(i+1)} · ${d.weight} del examen</small><h3>${d.name}</h3>${meter(count,ls.length)}</div><b>${count}/${ls.length}</b>${icon('next')}`,'domain d'+i)
+}
+function home(){
+ const next=nextLesson(),i=next?.domain??0
+ const attempts=Object.values(s.last),n=attempts.length
+ const quick=[['practice','Test rápido','10 preguntas mixtas'],['cards','Tarjetas',words.filter(due).length?words.filter(due).length+' para hoy':'Recuerdo activo'],['timer','Simulacros','10 o '+course.full+' preguntas · Todas las áreas'],['lab','Laboratorios',s.labs.length+' de '+exercises.length+' completados']]
+ return `<div class="hero">${art(course.art)}<div class="heroBody"><small class="pill">${icon('play')} ${next?'Área '+pad(i+1)+' · Lección '+pad(lessons.indexOf(next)+1):'Temario completado'}</small>
+ <h2>${next?next.title:'Pon a prueba lo aprendido'}</h2><p>${next?domains[i].name+' · '+next.terms.length+' conceptos':'Simulacro completo · '+mockFormats[course.full].minutes+' min'}</p>
+ ${link(next?'lesson/'+next.id:'timer',(next?(s.reading||s.done.length?'Continuar estudio':'Empezar a estudiar'):'Ir a simulacros')+' '+icon('arrow'),'btn white')}</div></div>
+ <div class="panel metrics">${group([['book','Lecciones',s.done.length+'/'+lessons.length],['practice','Preguntas vistas',n+'/'+bank.length],['stats','Aciertos',percent(attempts.filter(a=>a.ok).length,n)],['review','Por repasar',bank.filter(weak).length]],([id,t,v],i)=>link(id,box(id,i)+'<div><b>'+v+'</b><small>'+t+'</small></div>'))}</div>
+ <div class="split"><section class="panel pad"><div class="between"><h2>Ruta de estudio</h2>${link('book','Ver todo '+icon('next'))}</div>
+ ${group(domains,domainRow)}</section>
+ <section class="panel pad"><h2>Entrenamiento</h2>${group(quick,([id,t,desc],i)=>`<button class="quick" onclick="${i===0?'start(bank,10)':"go('"+id+"')"}">${box(id,i)}<div class="grow">${t}<small>${desc}</small></div>${icon('next')}</button>`)}${course.extra?.()||''}</section></div>
+ ${n?recommendation():''}`
+}
+function book(){
+ return `<div class="row tabs">${link('book','Todas','btn '+(sub===undefined?'on':''))}${group(domains,(d,i)=>link('book/'+i,'Área '+(i+1),'btn '+(sub===String(i)?'on':'')))}</div>
+ ${group(domains,(d,i)=>sub!==undefined&&sub!==String(i)?'':`<section class="panel pad d${i}"><div class="row">${box(d.icon,i)}<div class="grow"><small class="caps">Área ${i+1} · ${d.weight}</small><h2>${d.name}</h2></div></div>
+ ${group(inDomain(i),l=>link('lesson/'+l.id,`<b class="num ${done(l)?'good':''}">${done(l)?icon('check'):pad(lessons.indexOf(l)+1)}</b><span class="grow">${l.title}</span>${icon('next')}`,'line'))}
+ <div class="row space">${link('practice/'+i,'Practicar área '+(i+1),'btn on')}${external(source(i),course.ref)}</div></section>`)}`
+}
+function complete(id){
+ s.done=s.done.includes(id)?s.done.filter(k=>k!==id):[...s.done,id]
+ save();render(false)
+}
+function lessonPage(){
+ const l=lesson(sub),index=lessons.indexOf(l),next=lessons[index+1]
+ s.reading=l.id;save()
+ return `<article class="panel pad prose d${l.domain}">${link('book/'+l.domain,icon('back')+' '+domains[l.domain].name)}
+ <small class="caps">Lección ${pad(index+1)} de ${lessons.length}${l.code?' · '+l.code:''}</small><h2>${l.title}</h2>
+ <p>${l.intro}</p><div class="note"><b>${icon('spark')} En la práctica</b><p>${l.example}</p></div>
+ ${visual(l.id)}
+ <h3>Conceptos clave</h3>${group(l.terms,([t,def])=>`<div class="definition"><b>${t}</b><p>${def}</p></div>`)}
+ <div class="row space">${external(l.url,course.ref)}${link('cards/'+l.domain,'Tarjetas del área')}</div>
+ </article>
+ <section class="panel pad"><h2>Comprueba lo aprendido</h2><p>Intenta explicar cada concepto con tus palabras antes de responder.</p>
+ <div class="row space">${btn('Test de la lección '+icon('arrow'),"start(bank.filter(q=>q.lesson==='"+l.id+"'),5)",'primary')}${btn(icon('check')+(done(l)?'Completada · Desmarcar':'Marcar como completada'),"complete('"+l.id+"')",done(l)?'on':'')}
+ ${link(next?'lesson/'+next.id:'timer',(next?'Siguiente':'Simulacros')+' '+icon('next'),'btn')}</div></section>`
+}
+function searchOpen(){
+ modal('Buscar en el curso','<input type="search" id="query" aria-label="Buscar temas" placeholder="Buscar un tema o una sigla…" oninput="find(this.value)"><div id="hits"></div>')
+ find('');$('query').focus()
+}
+function find(value){
+ const clean=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ const q=clean(value.trim())
+ const hits=lessons.filter(l=>clean([l.code,l.title,l.intro,l.example,...l.terms.flat()].join(' ')).includes(q))
+ $('hits').innerHTML=group(hits,l=>link('lesson/'+l.id,'<span>'+l.title+'<small>'+l.terms.map(t=>t[0]).join(' · ')+'</small></span>'+icon('next'),'line'))||'<p>Sin resultados. Prueba otro término.</p>'
+}
+function areaSelect(d=-1){
+ return `<label>Área<select id="area"><option value="-1">Todas las áreas</option>${group(domains,(x,i)=>`<option value="${i}" ${i===d?'selected':''}>${x.name}</option>`)}</select></label>`
+}
+function cards(){
+ const n=words.filter(due).length
+ return `<section class="panel pad stack"><h2>Recuerdo activo</h2><p>${words.length} tarjetas. Lee el término, intenta explicarlo y revela la respuesta. Si lo recuerdas, volverá en 1, 3, 7, 14 y después 30 días. Si dudas, vuelve al final de la tanda.</p>
+ ${s.deck?link('deck','Continuar tarjetas · '+s.deck.length+' pendientes','btn on'):''}
+ ${areaSelect(Number(sub))}<div class="row">${btn('Estudiar 10 tarjetas','deal(false)','primary')}${btn('Solo vencidas ('+n+')','deal(true)','',n?'':'disabled')}</div>
+ <small id="msg" role="status">Se priorizan las tarjetas pendientes y después las nuevas.</small></section>
+ <section class="panel pad"><h2>Glosario</h2><input placeholder="Filtrar conceptos…" aria-label="Filtrar conceptos" oninput="filterWords(this.value)">
+ ${group(words.slice().sort((a,b)=>a.name.localeCompare(b.name,'es')),w=>`<details class="word"><summary>${w.name}</summary><p>${w.def}</p>${link('lesson/'+w.lesson,'Ver lección '+icon('next'))}</details>`)}</section>`
+}
+function filterWords(value){for(const el of document.querySelectorAll('.word'))el.hidden=!el.textContent.toLowerCase().includes(value.trim().toLowerCase())}
+function deal(only){
+ const pool=shuffle(inDomain(+$('area').value,words))
+ const ids=[...pool.filter(due),...(only?[]:pool.filter(w=>!s.memory[w.id]))]
+ if(!only&&!ids.length)ids.push(...pool)
+ if(!ids.length){$('msg').textContent='No hay tarjetas pendientes en esta área. Elige otra o consulta el glosario.';return}
+ s.deck=ids.slice(0,10).map(w=>w.id);save();go('deck')
+}
+function deck(){
+ const w=wordMap[s.deck[0]]
+ const reverse=w.lesson==='resp'||s.memory[w.id]?.step%2===1
+ return `<div class="panel pad stack flash"><small class="caps">Quedan ${s.deck.length} · ${domains[w.domain].name}</small>
+ <h2>${reverse?lesson(w.lesson).title:w.name}</h2><p>${w.lesson==='resp'?byId[w.id].prompt:reverse?w.def:'¿Cómo lo explicarías con un ejemplo?'}</p>
+ ${btn('Revelar respuesta',"this.hidden=true;$('answer').hidden=false",'primary')}
+ <div id="answer" hidden>${reverse?'<h3>'+w.name+'</h3>':''}${!reverse||w.lesson==='resp'?'<p>'+w.def+'</p>':''}<div class="row space">${btn('Otra vez','rate(false)')}${btn('Lo recuerdo '+icon('check'),'rate(true)','primary')}</div></div></div>${link('cards',icon('back')+' Tarjetas')}`
+}
+function rate(ok){
+ const id=s.deck.shift(),step=ok?Math.min(5,(s.memory[id]?.step||0)+1):0
+ s.memory[id]={step,at:today()+[0,1,3,7,14,30][step]*86400000}
+ if(!ok)s.deck.push(id)
+ if(!s.deck.length)s.deck=null
+ save()
+ if(s.deck)render();else{go('cards');setTimeout(()=>{if($('msg'))$('msg').textContent='Tanda completada. Próximo repaso a partir de mañana.'},60)}
+}
+
+</script>
+<script>
+'use strict'
+const items=r=>r.ids.map(id=>byId[id])
+const picks=(r,q)=>r.picks[q.id]||[]
+const ready=(r,q)=>picks(r,q).length===q.answers.length
+const correct=(r,q)=>ready(r,q)&&q.answers.every(a=>picks(r,q).includes(a))
+const score=r=>items(r).filter(q=>correct(r,q)).length
+function setup(){
+ return `<section class="panel pad stack"><h2>Configura tu test</h2><p>${bank.length} preguntas originales. Recibirás una explicación al responder. Marca las dudas aunque hayas acertado.</p>
+ <div class="grid">${areaSelect(Number(sub))}<label>Preguntas<select id="count">${group([5,10,15,20,30,40],n=>`<option ${n===10?'selected':''}>${n}</option>`)}</select></label></div>
+ <label>Selección<select id="mode"><option value="mixed">Primero fallos y dudas, después nuevas</option><option value="new">Solo nuevas</option><option value="all">Aleatoria</option><option value="pair">Respuesta doble</option></select></label>
+ <div class="row">${btn('Empezar test '+icon('arrow'),'practice()','primary')}${link('review','Revisar pendientes','btn')}</div>
+ <small id="msg" role="status">Si hay menos preguntas disponibles, se incluirán todas las que encajen.</small></section>
+ <div class="panel pad stack"><h2>Práctica por área</h2>${group(domains,(d,i)=>btn(box(d.icon,i)+'<span class="grow">'+d.name+'<small>10 preguntas · '+inDomain(i,bank).length+' disponibles</small></span>'+icon('arrow'),'start(inDomain('+i+',bank),10)','quick'))}</div>`
+}
+function practice(){
+ const mode=$('mode').value
+ const pool=inDomain(+$('area').value,bank).filter(q=>mode==='new'?!s.last[q.id]:mode!=='pair'||q.answers.length===2)
+ if(!pool.length){$('msg').textContent='Sin preguntas para ese filtro. Cambia la selección.';return}
+ start(pool,+$('count').value,0,mode==='mixed')
+}
+function mockPage(){
+ return `<div class="grid">${group(Object.entries(mockFormats),([n,f])=>`
+ <section class="panel pad stack"><small class="caps">Simulacro ${f.name}</small>
+ <h2>${n} preguntas · ${f.minutes} min</h2>
+ <p>${n==='10'?'Diez lecciones distintas de todas las áreas.':'Reparto según los pesos del temario.'}</p>
+ <div class="note">${group(domains,(d,i)=>`<div class="between"><b>${d.name}</b><span>${f.counts[i]}</span></div>`)}</div>
+ ${btn('Iniciar simulacro '+f.name+' '+icon('timer'),'mock('+n+')','primary')}</section>`)}</div>
+ <section class="panel pad stack"><h2>Cómo funciona</h2>
+ <p>Responde sin pistas. Puedes cambiar respuestas, marcar dudas y navegar entre preguntas. El reloj sigue contando aunque cierres la pestaña. Al agotarse el tiempo se entrega el intento.</p>
+ <p>Cada pregunta vale un punto y las de respuesta doble requieren ambos aciertos. Las incompletas cuentan como fallos. Recibirás la corrección al finalizar.</p>
+ <small>El número de preguntas y los formatos son decisiones de práctica. El porcentaje de aciertos no predice el resultado del examen oficial.</small>
+ ${link('link','Recursos oficiales '+icon('next'))}</section>
+ ${historyList(true)}`
+}
+function mock(n=course.full){
+ const {counts,minutes}=mockFormats[n]
+ const pool=counts.flatMap((count,i)=>{
+  const sorted=shuffle(inDomain(i,bank)).sort((a,b)=>(s.last[a.id]?.time||0)-(s.last[b.id]?.time||0))
+  if(n!==10)return sorted.slice(0,count)
+  const topics=new Set()
+  const picks=[]
+  for(const q of sorted){
+   if(topics.has(q.lesson))continue
+   topics.add(q.lesson)
+   picks.push(q)
+   if(picks.length===count)break
+  }
+  return picks
+ })
+ start(pool,n,minutes,false)
+}
+let pendingStart
+function start(pool,n,minutes=0,focus=true){
+ const sorted=shuffle(pool)
+ const priority=q=>weak(q)?0:!s.last[q.id]?1:2
+ if(focus)sorted.sort((a,b)=>priority(a)-priority(b))
+ const ids=shuffle(sorted.slice(0,n)).map(q=>q.id)
+ if(!ids.length)return
+ pendingStart={ids,minutes}
+ if(s.run){
+  modal('Hay una sesión abierta',`<p>Al empezar otra perderás el intento sin finalizar. El historial de sesiones terminadas se conserva.</p><div class="row space">${link('quiz','Continuar sesión','btn primary')}${btn('Descartar y empezar','begin()')}</div>`);return
+ }
+ begin()
+}
+function begin(){
+ const {ids,minutes}=pendingStart
+ const order=Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].options.map((_,i)=>i))]))
+ const start=today()
+ s.run={ids,mock:minutes>0,order,index:0,picks:{},flags:{},checked:{},start,end:minutes?start+minutes*60000:null}
+ save();go('quiz')
+}
+function tick(){
+ if(!s.run?.mock)return
+ const sec=Math.ceil((s.run.end-today())/1000)
+ if(sec<=0){finish(true);return}
+ if($('time'))$('time').textContent=pad(Math.floor(sec/60))+':'+pad(sec%60)
+}
+setInterval(tick,500)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})
+function jump(i){
+ if(!s.run)return
+ s.run.index=i;save();render()
+}
+function questionPage(){
+ const r=s.run,i=r.index,q=byId[r.ids[i]],checked=r.checked[q.id],last=i===r.ids.length-1
+ const flag=!!r.flags[q.id]
+ return `<section class="panel pad stack quiz"><div class="between"><b>Pregunta ${i+1} de ${r.ids.length}</b>
+ ${r.mock?'<b class="clock">'+icon('timer')+' <span id="time"></span></b>':link('home','Guardar y salir')}</div>
+ ${meter(i+1,r.ids.length)}
+ <div class="between"><span class="caps">${q.answers.length===1?'Elige una opción':'Elige dos opciones'}</span>${btn(icon('flag')+(flag?'Con dudas':'Marcar duda'),'flagQuestion()',flag?'on':'','aria-pressed="'+flag+'" id="flag"')}</div>
+ <h2>${q.prompt}</h2><div class="choices" id="choices">${choices(r,q)}</div>
+ ${checked?feedback(r,q):''}
+ <div class="row controls">
+ ${r.mock?btn(icon('back')+' Anterior','jump('+(i-1)+')','',!i?'disabled':'')+btn(icon('home')+' Revisar','overview()')+btn(last?'Entregar':'Siguiente '+icon('arrow'),last?'overview()':'jump('+(i+1)+')','primary'):
+ checked?btn(last?'Ver resultados':'Siguiente '+icon('arrow'),last?'finish(false)':'jump('+(i+1)+')','primary'):btn('Comprobar','check()','primary','id="check" '+(ready(r,q)?'':'disabled'))}
+ </div></section>`
+}
+function choices(r,q){
+ return group(r.order[q.id],(j,k)=>{
+  const checked=r.checked[q.id],picked=picks(r,q).includes(j),ok=q.answers.includes(j)
+  const cls=checked?(ok?'right':picked?'wrong':''):picked?'on':''
+  return btn('<b class="letter">'+String.fromCharCode(65+k)+'</b><span class="grow">'+q.options[j]+'</span>'+(checked&&ok?icon('check'):checked&&picked?icon('cross'):picked?icon('check'):''),'choose('+j+')','option '+cls,'id="pick'+j+'" aria-pressed="'+picked+'" '+(checked?'disabled':''))
+ })
+}
+function choose(j){
+ const r=s.run,q=byId[r.ids[r.index]]
+ if(r.checked[q.id])return
+ const a=picks(r,q)
+ if(a.includes(j))r.picks[q.id]=a.filter(x=>x!==j)
+ else if(q.answers.length===1)r.picks[q.id]=[j]
+ else if(a.length<q.answers.length)r.picks[q.id]=[...a,j]
+ else{modal('Ya has marcado dos opciones','<p>Desmarca una de ellas antes de seleccionar otra.</p>');return}
+ save();$('choices').innerHTML=choices(r,q)
+ if($('check'))$('check').disabled=!ready(r,q)
+ $('pick'+j).focus({preventScroll:true})
+}
+function flagQuestion(){
+ const r=s.run,id=r.ids[r.index]
+ r.flags[id]=!r.flags[id];save();render(false);$('flag').focus({preventScroll:true})
+}
+function check(){
+ const r=s.run,id=r.ids[r.index]
+ if(!ready(r,byId[id])||r.mock)return
+ r.checked[id]=true;save();render(false)
+ $('feedback').scrollIntoView({block:'nearest'})
+}
+function feedback(r,q){
+ const ok=correct(r,q)
+ return `<div class="stack" id="feedback" role="status"><div class="note ${ok?'right':'wrong'}"><b>${ok?'Respuesta correcta':'Conviene repasarlo'}</b>
+ ${group(q.answers,j=>`<p><strong>${q.options[j]}.</strong> ${q.why[j]}</p>`)}</div>
+ ${group(picks(r,q).filter(j=>!q.answers.includes(j)),j=>`<p><b>${q.options[j]}.</b> ${q.why[j]}</p>`)}
+ <details><summary>Comparar todas las opciones</summary>${explanation(r,q)}</details></div>`
+}
+function explanation(r,q){
+ return group(r.order[q.id],j=>`<div class="definition"><b class="${q.answers.includes(j)?'good':picks(r,q).includes(j)?'bad':''}">${q.answers.includes(j)?'✓ ':''}${q.options[j]}${picks(r,q).includes(j)?' · Tu elección':''}</b><p>${q.why[j]}</p></div>`)+link('lesson/'+q.lesson,'Estudiar '+lesson(q.lesson).title+' '+icon('next'))
+}
+function overview(){
+ const r=s.run,missing=items(r).filter(q=>!ready(r,q)).length
+ modal('Revisar y entregar',`<p>${missing} sin completar · ${r.ids.filter(id=>r.flags[id]).length} con dudas</p>
+ <div class="map">${group(items(r),(q,i)=>btn((i+1)+(r.flags[q.id]?icon('flag'):''),'jump('+i+')',ready(r,q)?'on':'','aria-label="Pregunta '+(i+1)+(ready(r,q)?' respondida':' incompleta')+(r.flags[q.id]?' marcada':'')+'"'))}</div>
+ <p>Las respuestas completas tienen fondo de color. Al entregar se cierra el intento.</p>
+ <div class="row space">${btn('Entregar ahora','finish(false)','primary')}${btn('Volver',"$('modal').close()")}</div>`)
+}
+function finish(expired){
+ const r=s.run
+ if(!r)return
+ r.id=today();r.elapsed=(r.mock?Math.min(r.id,r.end):r.id)-r.start
+ r.expired=expired
+ for(const q of items(r))s.last[q.id]={ok:correct(r,q),flag:!!r.flags[q.id],time:r.id}
+ s.history.unshift(r);s.history=s.history.slice(0,40);s.run=null
+ save();go('result/'+r.id)
+}
+function detail(r,q,i){
+ const ok=correct(r,q)
+ return `<details class="answer" data-weak="${!ok||!!r.flags[q.id]}"><summary><span class="${ok?'good':'bad'}">${i+1} · ${ok?'Acierto':ready(r,q)?'Fallo':'Incompleta'}${r.flags[q.id]?' · Con dudas':''}</span><br>${q.prompt}</summary>${explanation(r,q)}</details>`
+}
+function results(){
+ const r=s.history.find(h=>String(h.id)===sub)
+ const list=items(r),missed=list.filter(q=>!correct(r,q)||r.flags[q.id])
+ return `<section class="panel pad stack"><small class="caps">${r.mock?'Simulacro':'Test'} · ${r.expired?'Tiempo agotado':'Finalizado'}</small>
+ <h2>${percent(score(r),list.length)} de aciertos · ${score(r)}/${list.length}</h2>
+ <p>${list.filter(q=>!ready(r,q)).length} incompletas · ${list.filter(q=>r.flags[q.id]).length} con dudas · ${Math.floor(r.elapsed/60000)} min ${Math.floor(r.elapsed/1000)%60} s</p>
+ ${breakdown(list,q=>correct(r,q))}
+ <div class="row">${missed.length?btn('Repetir fallos y dudas ('+missed.length+')','retry()','primary'):link('timer','Ir a simulacros','btn primary')}${link('stats','Ver progreso','btn')}</div>
+ <small>Porcentaje de práctica. La puntuación oficial sigue otra escala.</small></section>
+ <section class="panel pad"><h2>Corrección explicada</h2>${missed.length?'<label class="row space"><input type="checkbox" onchange="onlyWeak(this.checked)"> Solo fallos y dudas</label>':''}
+ ${group(list,(q,i)=>detail(r,q,i))}</section>`
+}
+function onlyWeak(on){for(const el of document.querySelectorAll('.answer'))el.hidden=on&&el.dataset.weak==='false'}
+function retry(){
+ const r=s.history.find(h=>String(h.id)===sub)
+ start(items(r).filter(q=>!correct(r,q)||r.flags[q.id]),r.ids.length)
+}
+function breakdown(list,ok){
+ return group(domains,(d,i)=>{
+  const qs=inDomain(i,list),n=qs.filter(ok).length
+  return qs.length?`<div class="d${i}"><div class="between"><b>${d.name}</b><small>${n}/${qs.length} · ${percent(n,qs.length)}</small></div>${meter(n,qs.length)}</div>`:''
+ })
+}
+function recommendation(){
+ const pending=bank.filter(weak)
+ const ranked=lessons.map(l=>[l,pending.filter(q=>q.lesson===l.id).length]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]).slice(0,3)
+ if(!ranked.length)return ''
+ return `<section class="panel pad"><h2>Refuerza estos temas</h2><p>Según los fallos y dudas de tu último intento en cada pregunta.</p>${group(ranked,([l,n])=>link('lesson/'+l.id,l.title+' · '+n+' pendientes '+icon('next'),'line'))}</section>`
+}
+function review(){
+ const pending=bank.filter(weak),missed=pending.filter(q=>!s.last[q.id].ok),flags=pending.filter(q=>s.last[q.id].flag)
+ return `<div class="panel pad stack"><h2>${pending.length?'Repaso dirigido':'Sin preguntas pendientes'}</h2><p>Se guardan aquí los fallos, las preguntas incompletas y las marcadas con dudas al terminar cada sesión. Salen de la lista cuando aciertas sin marcar dudas.</p>
+ <div class="row">${pending.length?btn('Repasar todo ('+pending.length+')','start(bank.filter(weak),bank.length)','primary')+(missed.length?btn('Solo fallos ('+missed.length+')','start(bank.filter(q=>weak(q)&&!s.last[q.id].ok),bank.length)'):'')+(flags.length?btn('Con dudas ('+flags.length+')','start(bank.filter(q=>s.last[q.id]?.flag),bank.length)'):''):link('practice','Practicar','btn primary')}${link('cards','Tarjetas para hoy · '+words.filter(due).length,'btn')}</div></div>
+ ${recommendation()}
+ ${pending.length?'<section class="panel pad"><h2>Preguntas pendientes</h2>'+group(pending,q=>btn('<span class="grow"><small>'+lesson(q.lesson).title+' · '+(s.last[q.id].ok?'Acierto con dudas':'Fallo o incompleta')+'</small>'+q.prompt+'</span>'+icon('next'),"start([byId['"+q.id+"']],1)",'quick'))+'</section>':''}`
+}
+function historyList(mockOnly=false){
+ const history=s.history.filter(r=>!mockOnly||r.mock)
+ return `<section class="panel pad"><h2>Historial${mockOnly?' de simulacros':''}</h2><p>${history.length?'Abre un intento para revisar sus respuestas. Se conservan las últimas 40 sesiones.':'Aquí aparecerán los intentos terminados.'}</p>
+ ${group(history,r=>link('result/'+r.id,`<div class="grow">${r.mock?'Simulacro':'Práctica'}<small>${new Date(r.id).toLocaleString('es-ES')}</small></div><b>${score(r)}/${r.ids.length} · ${percent(score(r),r.ids.length)}</b>${icon('next')}`,'line'))}</section>`
+}
+function stats(){
+ const list=bank.filter(q=>s.last[q.id])
+ return `<div class="panel pad stack"><h2>Aciertos por área</h2><p>Última respuesta en cada pregunta · ${list.length} de ${bank.length} vistas</p>${breakdown(list,q=>s.last[q.id].ok)}
+ <div class="tags"><span>${s.done.length}/${lessons.length} lecciones</span><span>${s.labs.length}/${exercises.length} laboratorios</span><span>${Object.keys(s.memory).length}/${words.length} tarjetas vistas</span></div>
+ ${link('review','Ir al repaso '+icon('arrow'))}</div>${recommendation()}${historyList()}`
+}
+
+</script>
+<script>theme(); render()</script>
+</body></html>

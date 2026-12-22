@@ -37,6 +37,18 @@ button.primary:hover:not(:disabled),.btn.primary:hover{background:#123bb5;color:
 .intro p{font-size:17px}
 .course{overflow:hidden;--ac:var(--blue);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
 .course.cc{--ac:var(--green)}
+.course.net{--ac:var(--purple)}
+.net .cover,.net .hero{background:radial-gradient(ellipse at 80% 115%,#9971ff,transparent 58%),linear-gradient(115deg,#231559,#6133bf)}
+.catalog .wrap{width:min(1210px,93%)}
+@media(min-width:970px){
+ #courses{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ #courses .courseBody{padding:22px}
+ #courses h2{font-size:clamp(20px,1.8vw,25px)}
+ #courses .tags{gap:5px}
+ #courses .tags span{font-size:11px;padding:5px 6px}
+ #courses .code{top:12px;left:12px;font-size:11px}
+ #courses .cover .art{left:1%;top:4%;height:96%}
+}
 .course:hover{transform:translateY(-3px);box-shadow:0 12px 30px #152b5418}
 .cover,.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 115%,#507bff,transparent 58%),linear-gradient(115deg,#102563,#204ad6)}
 .cc .cover{background:radial-gradient(ellipse at 80% 115%,#15bca9,transparent 58%),linear-gradient(115deg,#04303c,#027973)}
@@ -126,8 +138,6 @@ h2+p,h3+p,b+p,.definition p,.line small{margin-top:6px}
 .prose .note{margin:20px 0}
 .diagram{border:1px solid var(--line);border-radius:16px;padding:17px}
 .prose .diagram h3{margin-top:0}
-.diagram .row{gap:7px;margin:16px 0}
-.diagram button{padding:9px 12px}
 #layers .between{padding:9px 12px;border-radius:8px;margin-bottom:5px;font-size:14px;background:var(--bg)}
 #layers .lit{background:var(--tint);color:var(--ac)}
 #layers b{text-align:right}
@@ -214,6 +224,11 @@ dialog::backdrop{background:#060f2999}
 }
 
 </style>
+<style>
+.diagram .row{gap:7px;margin:16px 0}
+.diagram button{padding:9px 12px}
+
+</style>
 </head>
 <body>
 <aside id="rail"></aside>
@@ -230,6 +245,7 @@ dialog::backdrop{background:#060f2999}
 <script>
 const $=id=>document.getElementById(id)
 const paths={
+ network:'M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4M5 16v-4h14v4',
  home:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
  practice:'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12l8-8m-3 3V3l3-2v3h3l-2 3z',
@@ -272,9 +288,10 @@ const external=(url,title)=>`<a target="_blank" rel="noopener noreferrer" href="
 // Ilustraciones vectoriales autocontenidas, con identificadores por curso.
 function art(kind){
  const azure=kind==='az'
- const [ice,mid,deep,base]=azure?['#84f6ff','#448bff','#3543dd','#161b86']:['#a0ffdd','#14cfac','#008d88','#004454']
+ const network=kind==='net'
+ const [ice,mid,deep,base]=network?['#c2faff','#af89ff','#7337df','#291976']:azure?['#84f6ff','#448bff','#3543dd','#161b86']:['#a0ffdd','#14cfac','#008d88','#004454']
  const grad=(id,a,b)=>`<linearGradient id="${id}" x2=".32" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`
- const figure=azure?'M164 151a29 29 0 0 1-3-58 49 49 0 0 1 97-3 31 31 0 0 1 0 61Z':'M214 32q34 23 66 25v40q-4 44-66 72-61-28-65-72V57q32-2 65-25Z'
+ const figure=network?'M211 23 278 60V133L211 170 144 133V60Z':azure?'M164 151a29 29 0 0 1-3-58 49 49 0 0 1 97-3 31 31 0 0 1 0 61Z':'M214 32q34 23 66 25v40q-4 44-66 72-61-28-65-72V57q32-2 65-25Z'
  const node=(x,y,n)=>`<g transform="translate(${x} ${y}) scale(${n})" stroke="${ice}" stroke-width="1"><path d="M-18 0v21L0 31V10Z" fill="${mid}"/><path d="M18 0v21L0 31V10Z" fill="${deep}"/><path d="M-18 0 0-10 18 0 0 10Z" fill="url(#light)"/></g>`
  return `<svg class="art" viewBox="0 0 420 268" aria-hidden="true">
  <defs>${grad('light','#fff',ice)}${grad('face','#fff',azure?'#addcff':'#8cffe8')}${grad('edge',ice,mid)}${grad('glass',mid,deep)}${grad('dark',deep,base)}
@@ -294,7 +311,7 @@ function art(kind){
  <ellipse cx="214" cy="153" rx="105" ry="48" fill="url(#halo)"/>
  <path d="${figure}" transform="translate(6 10)" fill="url(#edge)" stroke="${ice}"/>
  <path d="${figure}" fill="url(#face)" stroke="white" stroke-width="2.5"/>
- ${azure?'<path d="m191 133 20-55h17l19 55h-19l-16-16h15l-9-24-13 40Z" fill="url(#glass)"/>':'<path d="m184 97 21 20 38-42" fill="none" stroke="url(#glass)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'}
+ ${network?'<g fill="url(#glass)"><path d="M211 70v24m-31 28V94h62v28" fill="none" stroke="#7051d6" stroke-width="8" stroke-linejoin="round"/><rect x="195" y="49" width="32" height="29" rx="6"/><rect x="164" y="108" width="32" height="29" rx="6"/><rect x="226" y="108" width="32" height="29" rx="6"/></g>':azure?'<path d="m191 133 20-55h17l19 55h-19l-16-16h15l-9-24-13 40Z" fill="url(#glass)"/>':'<path d="m184 97 21 20 38-42" fill="none" stroke="url(#glass)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'}
  ${node(92,88,1)}${node(344,73,1.15)}${node(51,185,.65)}${node(366,191,.58)}
  ${[[121,40],[310,112],[282,25],[81,224],[331,227],[42,134],[168,16],[385,130]].map(([x,y],i)=>`<path transform="translate(${x} ${y}) scale(${i%2?.6:1})" d="M0-7Q.5-.5 6 0 .5.5 0 7-.5.5-6 0-1-.5 0-7" fill="white"/>`).join('')}
  </svg>`.replace(/id="|url\(#/g,m=>m+kind)
@@ -656,8 +673,108 @@ function switchMap(i){
 
 </script>
 <script>
+const course={key:'aula-az900-v1',code:'AZ-900',name:'Azure Fundamentals',icon:'cloud',art:'az',full:40,ref:'Microsoft Learn'}
+const source=d=>'https://learn.microsoft.com/es-es/training/paths/'+domains[d].slug+'/'
+function resources(){
+ const base='https://learn.microsoft.com/es-es/credentials/'
+ const list=[
+ ['Guía oficial de AZ-900','Objetivos y pesos · versión del 20 de julio de 2026',base+'certifications/resources/study-guides/az-900'],
+ ['Evaluación de práctica gratuita','Banco de práctica de Microsoft Learn. Puede pedir inicio de sesión.',base+'certifications/azure-fundamentals/practice/assessment?assessment-type=practice&assessmentId=23&practice-assessment-type=certification'],
+ ['Entorno de demostración del examen','Practica la interfaz y los formatos. No mide tu nivel de Azure.','https://go.microsoft.com/fwlink/?linkid=2226877'],
+ ['Azure Fundamentals','Idiomas, duración, inscripción y preparación oficial.',base+'certifications/azure-fundamentals/'],
+ ...domains.map((d,i)=>[d.name,'Ruta de aprendizaje '+(i+1)+' · Microsoft Learn',source(i)]),
+ ['Proyectos guiados','Ejercicios prácticos con Azure. Comprueba los requisitos y costes.','https://learn.microsoft.com/es-es/training/paths/introduction-cloud-infrastructure-apply-azure-skills-guided-projects/'],
+ ['Laboratorios de Microsoft Learning','Guías en inglés. Si usas tu suscripción, elimina los recursos creados al acabar.','https://github.com/MicrosoftLearning/AZ-900-Microsoft-Azure-Fundamentals'],
+ ['Calculadora de precios','Explora las tarifas actuales de Azure antes de desplegar.','https://azure.microsoft.com/es-es/pricing/calculator/']]
+ return `<section class="panel pad"><h2>Microsoft Learn y Azure</h2><p>Los enlaces se abren en otra pestaña. Las preguntas y laboratorios de Aula Studio son originales e independientes.</p>
+ ${group(list,([t,d,url])=>`<div class="definition">${external(url,t)}<p>${d}</p></div>`)}</section>`
+}
+
+</script>
+<script>
+const mockFormats={
+ 10:{name:'corto',minutes:12,counts:[3,4,3]},
+ 40:{name:'completo',minutes:45,counts:[11,16,13]}
+}
+
+</script>
+<script>
 'use strict'
-const key='aula-az900-v1'
+// Laboratorios sin llamadas a Azure. Las tarifas del primero son ficticias.
+const exercises=[
+ {
+  title:'Ajusta el gasto de una aplicación',lesson:'meters',icon:'stats',domain:0,
+  task:'El portal de una academia requiere 2 instancias durante 160 horas de clase al mes. Fuera de ese horario puedes desasignarlas. Conserva los discos todo el mes, respeta un límite de 55 € y configura un aviso al 80 %.',
+  model:'Tarifas ficticias de este ejercicio. Cada VM cuesta 0,10 €/h asignada y su disco persistente 8 €/mes. Mes simulado de 720 h. El presupuesto no apaga las máquinas.',
+  inputs:[['Instancias','1','2','3'],['Horario de VM','Siempre asignada','Apagada en el SO fuera de clase','Desasignada fuera de clase'],['Discos','Eliminar tras cada clase','Conservar el mes completo'],['Aviso de presupuesto','Sin aviso','44 €','55 €']],
+  eval([n,h,d,b]){
+   const hours=h===2?160:720,compute=(n+1)*hours*.1,disks=(n+1)*(d?8:0),cost=compute+disks
+   return [`Cómputo ${compute.toFixed(2)} € + discos ${disks} € = ${cost.toFixed(2)} € / mes`,[
+    [n>=1,'Cubres la demanda simultánea.','Con una sola instancia no cubres las dos que exige el portal.'],
+    [d,'Los datos persisten entre clases.','No elimines el almacenamiento que debe conservar los datos.'],
+    [cost<=55,'Gasto dentro del objetivo.','Reduce las horas asignadas o la capacidad sobrante. Apagar el sistema no desasigna la VM.'],
+    [b===1,'El aviso se activa en el 80 % de 55 €.','El aviso debe adelantarse al límite. Multiplica el presupuesto por 0,8.']]]
+  },
+  end:'Las VM desasignadas dejan de generar cómputo de pago por uso. Los discos persisten y se facturan. El aviso llegará antes de superar el presupuesto.'
+ },
+ {
+  title:'Protege el archivo de auditoría',lesson:'redund',icon:'layers',domain:1,
+  task:'Diseña el almacenamiento de informes que deben poder leerse en segundos durante 150 días. Hay pocas lecturas. Elige el nivel en línea de menor coste de capacidad habitual. Los datos no pueden salir de la región y deben tolerar la caída de una zona. La aplicación solo debe entrar desde su VNet por IP privada.',
+  model:'Cuenta estándar GPv2 y región compatibles. El DNS privado ya está configurado. Considera que cada informe se consulta una vez y que prima el coste de capacidad.',
+  inputs:[['Nivel del blob','Hot','Cool','Cold','Archive'],['Redundancia','LRS','ZRS','GRS','GZRS'],['Ruta de acceso','Punto público','Punto privado en la VNet'],['Red pública','Habilitada para todos','Deshabilitada']],
+  eval([t,r,p,a]){
+   return [`${['Hot','Cool','Cold','Archive'][t]} · ${['1 ubicación','3 zonas','2 regiones','Zonas + región secundaria'][r]} · ${p?'IP privada':'IP pública'}`,[
+    [t===2,'El nivel frío sigue en línea y los 150 días superan la referencia de 90 días.',t===3?'Archive requiere rehidratar los datos antes de leer.':'Hay un nivel en línea con menor coste habitual de capacidad para este patrón.'],
+    [r===1,'Las copias síncronas se reparten entre zonas de la región.',r===0?'Una ubicación no basta ante un fallo de zona.':'La copia geográfica saca los datos de la región.'],
+    [p,'El punto privado proporciona la IP en la VNet.','Necesitas una interfaz privada dentro de la red.'],
+    [a,'La ruta pública está deshabilitada.','Crear un punto privado por sí solo no desactiva el acceso público.']]]
+  },
+  end:'La redundancia mejora la disponibilidad. Para recuperarte de borrados accidentales, evalúa además versionado o eliminación temporal.'
+ },
+ {
+  title:'Delega sin perder el control',lesson:'govern',icon:'shield',domain:2,
+  task:'La consultora solo necesita leer la configuración del grupo rg-app. Los desarrolladores actuales podrán editar los recursos, pero deben evitar el borrado accidental del grupo. En toda la suscripción hay que impedir despliegues nuevos fuera de regiones aprobadas.',
+  model:'El grupo y la suscripción ya existen. El requisito se limita al plano de administración. No hay otras asignaciones de acceso para la consultora.',
+  inputs:[['Rol de la consultora','Propietario','Colaborador','Lector'],['Ámbito del rol','Suscripción','Grupo rg-app','Solo una VM'],['Protección de rg-app','Sin bloqueo','ReadOnly','CanNotDelete'],['Directiva de ubicación en la suscripción','Sin regla','Audit','Deny']],
+  eval([role,scope,lock,policy]){
+   return [`Prueba de edición del equipo · ${lock===1?'Bloqueada':'Permitida'} / Despliegue en región no aprobada · ${policy===2?'Denegado':'Permitido'}`,[
+    [role===2,'Solo puede leer configuración.','El rol permite escribir. Elimina privilegios que no necesita.'],
+    [scope===1,'La asignación cubre el grupo exacto.',scope===0?'Una asignación en la suscripción se hereda en otros grupos.':'El permiso en una VM no alcanza a los demás recursos del grupo.'],
+    [lock===2,'Se permiten cambios, pero el grupo está protegido contra eliminación.',lock===1?'ReadOnly impide también la edición que necesita el equipo.':'Sin bloqueo hay riesgo de eliminación accidental.'],
+    [policy===2,'Policy rechaza las nuevas implementaciones no conformes.','Auditar aporta visibilidad. Para impedir una operación necesitas un efecto de denegación.']]]
+  },
+  end:'Se han usado tres controles complementarios. RBAC regula quién puede actuar, el bloqueo previene accidentes y Policy limita las configuraciones aceptadas.'
+ }
+]
+function labs(){
+ const lab=exercises.find((_,i)=>String(i)===sub)
+ if(!lab)return `<div class="panel pad"><h2>Laboratorio local</h2><p>Resuelve tres encargos cambiando la configuración y observa el resultado. Todo ocurre en el navegador, sin suscripción ni gastos de Azure.</p>
+ ${group(exercises,(x,i)=>link('lab/'+i,`${box(x.icon,i)}<div class="grow"><small>Laboratorio ${pad(i+1)} · ${s.labs.includes(i)?'Completado':'Pendiente'}</small><h3>${x.title}</h3></div>${icon('next')}`,'line'))}</div>`
+ return `<section class="panel pad stack">${link('lab',icon('back')+' Laboratorios')}
+ <h2>${lab.title}</h2><p>${lab.task}</p><small>${lab.model}</small>
+ <div class="grid">${group(lab.inputs,([name,...options],i)=>`<label>${name}<select id="lab${i}" onchange="previewLab()">${group(options,o=>'<option>'+o+'</option>')}</select></label>`)}</div>
+ <div class="note" id="simulation" aria-live="polite">${lab.eval([0,0,0,0])[0]}</div>
+ <div class="row">${btn('Comprobar diseño','previewLab(true)','primary')}${link('lesson/'+lab.lesson,'Consultar teoría')}</div>
+ <div id="report" aria-live="polite"></div></section>`
+}
+function previewLab(check=false){
+ const lab=exercises[+sub]
+ const [result,checks]=lab.eval(lab.inputs.map((x,i)=>$('lab'+i).selectedIndex))
+ $('simulation').textContent=result
+ $('report').innerHTML=''
+ if(!check)return
+ const ok=checks.every(c=>c[0])
+ if(ok&&!s.labs.includes(+sub)){s.labs.push(+sub);save()}
+ $('report').innerHTML=`<h3>${ok?'Laboratorio completado':'Ajusta el diseño y vuelve a probar'}</h3>
+ ${group(checks,([valid,pass,fail])=>`<div class="line ${valid?'good':'bad'}">${icon(valid?'check':'cross')}${valid?pass:fail}</div>`)}
+ ${ok?'<p>'+lab.end+'</p>'+link('lab','Volver a laboratorios '+icon('arrow'),'btn space'):''}`
+ $('report').scrollIntoView({block:'nearest'})
+}
+
+</script>
+<script>
+'use strict'
+const key=course.key
 const s={done:[],memory:{},last:{},history:[],labs:[],run:null,deck:null,...read(key,{})}
 const byId=Object.fromEntries(bank.map(q=>[q.id,q]))
 const lesson=id=>lessons.find(l=>l.id===id)
@@ -673,7 +790,7 @@ const btn=(label,action,cls='',attrs='')=>`<button class="${cls}" onclick="${act
 const link=(route,label,cls='')=>`<a href="#${route}" class="${cls}">${label}</a>`
 const box=(i,d=0)=>`<span class="box d${d}">${icon(i)}</span>`
 const nextLesson=()=>lessons.find(l=>l.id===s.reading&&!done(l))||lessons.find(l=>!done(l))
-const source=d=>'https://learn.microsoft.com/es-es/training/paths/'+domains[d].slug+'/'
+
 const sections={home:'Panel de estudio',book:'Temario',cards:'Tarjetas',lab:'Laboratorios',practice:'Practicar',timer:'Simulacros',review:'Repaso',stats:'Mi progreso',link:'Recursos oficiales'}
 const portable=document.documentElement.hasAttribute('data-portable')
 const allCourses=portable?'':'<a class="courses" href="../index.html">'+icon('back')+' Mis cursos</a>'
@@ -697,7 +814,7 @@ function nav(){
  const n=bank.filter(weak).length
  const entries=Object.keys(sections)
  const item=(id,label=sections[id])=>link(id,icon(id)+label+(n&&id==='review'?`<b class="badge">${n}</b>`:''),current===id?'selected':'')
- $('rail').innerHTML=`<a href="${portable?'#home':'../index.html'}">${brand}</a><a href="#home" class="courseID">${box('cloud')}<div>Azure Fundamentals<small>AZ-900</small></div></a>
+ $('rail').innerHTML=`<a href="${portable?'#home':'../index.html'}">${brand}</a><a href="#home" class="courseID">${box(course.icon)}<div>${course.name}<small>${course.code}</small></div></a>
  <nav>${group(entries,i=>({book:'<small>Aprender</small>',practice:'<small>Entrenar</small>',stats:'<small>Seguimiento</small>'}[i]||'')+item(i))}</nav>${allCourses}`
  $('dock').innerHTML=item('home','Inicio')+item('book')+item('practice')+item('review')+btn(icon('menu')+'Más','more()')
  $('search').innerHTML=icon('search')+'<span>Buscar</span><kbd>Ctrl K</kbd>'
@@ -719,7 +836,7 @@ function render(top=true){
  if(page==='result'&&!s.history.some(h=>String(h.id)===sub))page='stats'
  const title=sections[page]||({lesson:'Temario',quiz:s.run?.mock?'Simulacro':'Práctica',result:'Resultados',deck:'Tarjetas'})[page]
  $('title').textContent=title
- document.title=title+' · AZ-900'
+ document.title=title+' · '+course.code
  nav()
  $('active').innerHTML=s.run&&page!=='quiz'?`<div class="between resume">${icon(s.run.mock?'timer':'practice')}<b>${s.run.mock?'Simulacro · <span id="time"></span>':'Práctica en curso'}</b>${link('quiz','Continuar '+icon('arrow'))}</div>`:''
  $('view').innerHTML=({home,book,lesson:lessonPage,practice:setup,timer:mockPage,quiz:questionPage,result:results,cards,deck,review,stats,link:resources,lab:labs})[page]()
@@ -743,21 +860,21 @@ function domainRow(d,i){
 function home(){
  const next=nextLesson(),i=next?.domain??0
  const attempts=Object.values(s.last),n=attempts.length
- const quick=[['practice','Test rápido','10 preguntas mixtas'],['cards','Tarjetas',words.filter(due).length?words.filter(due).length+' para hoy':'Recuerdo activo'],['timer','Simulacros','10 o 40 preguntas · Todas las áreas'],['lab','Laboratorios',s.labs.length+' de 3 completados']]
- return `<div class="hero">${art('az')}<div class="heroBody"><small class="pill">${icon('play')} ${next?'Área '+pad(i+1)+' · Lección '+pad(lessons.indexOf(next)+1):'Temario completado'}</small>
- <h2>${next?next.title:'Pon a prueba lo aprendido'}</h2><p>${next?domains[i].name+' · '+next.terms.length+' conceptos':'Simulacro completo · 45 min'}</p>
+ const quick=[['practice','Test rápido','10 preguntas mixtas'],['cards','Tarjetas',words.filter(due).length?words.filter(due).length+' para hoy':'Recuerdo activo'],['timer','Simulacros','10 o '+course.full+' preguntas · Todas las áreas'],['lab','Laboratorios',s.labs.length+' de '+exercises.length+' completados']]
+ return `<div class="hero">${art(course.art)}<div class="heroBody"><small class="pill">${icon('play')} ${next?'Área '+pad(i+1)+' · Lección '+pad(lessons.indexOf(next)+1):'Temario completado'}</small>
+ <h2>${next?next.title:'Pon a prueba lo aprendido'}</h2><p>${next?domains[i].name+' · '+next.terms.length+' conceptos':'Simulacro completo · '+mockFormats[course.full].minutes+' min'}</p>
  ${link(next?'lesson/'+next.id:'timer',(next?(s.reading||s.done.length?'Continuar estudio':'Empezar a estudiar'):'Ir a simulacros')+' '+icon('arrow'),'btn white')}</div></div>
  <div class="panel metrics">${group([['book','Lecciones',s.done.length+'/'+lessons.length],['practice','Preguntas vistas',n+'/'+bank.length],['stats','Aciertos',percent(attempts.filter(a=>a.ok).length,n)],['review','Por repasar',bank.filter(weak).length]],([id,t,v],i)=>link(id,box(id,i)+'<div><b>'+v+'</b><small>'+t+'</small></div>'))}</div>
  <div class="split"><section class="panel pad"><div class="between"><h2>Ruta de estudio</h2>${link('book','Ver todo '+icon('next'))}</div>
  ${group(domains,domainRow)}</section>
- <section class="panel pad"><h2>Entrenamiento</h2>${group(quick,([id,t,desc],i)=>`<button class="quick" onclick="${i===0?'start(bank,10)':"go('"+id+"')"}">${box(id,i)}<div class="grow">${t}<small>${desc}</small></div>${icon('next')}</button>`)}</section></div>
+ <section class="panel pad"><h2>Entrenamiento</h2>${group(quick,([id,t,desc],i)=>`<button class="quick" onclick="${i===0?'start(bank,10)':"go('"+id+"')"}">${box(id,i)}<div class="grow">${t}<small>${desc}</small></div>${icon('next')}</button>`)}${course.extra?.()||''}</section></div>
  ${n?recommendation():''}`
 }
 function book(){
  return `<div class="row tabs">${link('book','Todas','btn '+(sub===undefined?'on':''))}${group(domains,(d,i)=>link('book/'+i,'Área '+(i+1),'btn '+(sub===String(i)?'on':'')))}</div>
  ${group(domains,(d,i)=>sub!==undefined&&sub!==String(i)?'':`<section class="panel pad d${i}"><div class="row">${box(d.icon,i)}<div class="grow"><small class="caps">Área ${i+1} · ${d.weight}</small><h2>${d.name}</h2></div></div>
  ${group(inDomain(i),l=>link('lesson/'+l.id,`<b class="num ${done(l)?'good':''}">${done(l)?icon('check'):pad(lessons.indexOf(l)+1)}</b><span class="grow">${l.title}</span>${icon('next')}`,'line'))}
- <div class="row space">${link('practice/'+i,'Practicar área '+(i+1),'btn on')}${external(source(i),'Microsoft Learn')}</div></section>`)}`
+ <div class="row space">${link('practice/'+i,'Practicar área '+(i+1),'btn on')}${external(source(i),course.ref)}</div></section>`)}`
 }
 function complete(id){
  s.done=s.done.includes(id)?s.done.filter(k=>k!==id):[...s.done,id]
@@ -767,24 +884,24 @@ function lessonPage(){
  const l=lesson(sub),index=lessons.indexOf(l),next=lessons[index+1]
  s.reading=l.id;save()
  return `<article class="panel pad prose d${l.domain}">${link('book/'+l.domain,icon('back')+' '+domains[l.domain].name)}
- <small class="caps">Lección ${pad(index+1)} de ${lessons.length}</small><h2>${l.title}</h2>
+ <small class="caps">Lección ${pad(index+1)} de ${lessons.length}${l.code?' · '+l.code:''}</small><h2>${l.title}</h2>
  <p>${l.intro}</p><div class="note"><b>${icon('spark')} En la práctica</b><p>${l.example}</p></div>
  ${visual(l.id)}
  <h3>Conceptos clave</h3>${group(l.terms,([t,def])=>`<div class="definition"><b>${t}</b><p>${def}</p></div>`)}
- <div class="row space">${external(l.url,'Ampliar en Microsoft Learn')}${link('cards/'+l.domain,'Tarjetas del área')}</div>
+ <div class="row space">${external(l.url,course.ref)}${link('cards/'+l.domain,'Tarjetas del área')}</div>
  </article>
  <section class="panel pad"><h2>Comprueba lo aprendido</h2><p>Intenta explicar cada concepto con tus palabras antes de responder.</p>
  <div class="row space">${btn('Test de la lección '+icon('arrow'),"start(bank.filter(q=>q.lesson==='"+l.id+"'),5)",'primary')}${btn(icon('check')+(done(l)?'Completada · Desmarcar':'Marcar como completada'),"complete('"+l.id+"')",done(l)?'on':'')}
  ${link(next?'lesson/'+next.id:'timer',(next?'Siguiente':'Simulacros')+' '+icon('next'),'btn')}</div></section>`
 }
 function searchOpen(){
- modal('Buscar en el curso','<input type="search" id="query" aria-label="Buscar temas" placeholder="Ej. RBAC, precios, redes…" oninput="find(this.value)"><div id="hits"></div>')
+ modal('Buscar en el curso','<input type="search" id="query" aria-label="Buscar temas" placeholder="Buscar un tema o una sigla…" oninput="find(this.value)"><div id="hits"></div>')
  find('');$('query').focus()
 }
 function find(value){
  const clean=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
  const q=clean(value.trim())
- const hits=lessons.filter(l=>clean([l.title,l.intro,l.example,...l.terms.flat()].join(' ')).includes(q))
+ const hits=lessons.filter(l=>clean([l.code,l.title,l.intro,l.example,...l.terms.flat()].join(' ')).includes(q))
  $('hits').innerHTML=group(hits,l=>link('lesson/'+l.id,'<span>'+l.title+'<small>'+l.terms.map(t=>t[0]).join(' · ')+'</small></span>'+icon('next'),'line'))||'<p>Sin resultados. Prueba otro término.</p>'
 }
 function areaSelect(d=-1){
@@ -823,20 +940,6 @@ function rate(ok){
  save()
  if(s.deck)render();else{go('cards');setTimeout(()=>{if($('msg'))$('msg').textContent='Tanda completada. Próximo repaso a partir de mañana.'},60)}
 }
-function resources(){
- const base='https://learn.microsoft.com/es-es/credentials/'
- const list=[
- ['Guía oficial de AZ-900','Objetivos y pesos · versión del 20 de julio de 2026',base+'certifications/resources/study-guides/az-900'],
- ['Evaluación de práctica gratuita','Banco de práctica de Microsoft Learn. Puede pedir inicio de sesión.',base+'certifications/azure-fundamentals/practice/assessment?assessment-type=practice&assessmentId=23&practice-assessment-type=certification'],
- ['Entorno de demostración del examen','Practica la interfaz y los formatos. No mide tu nivel de Azure.','https://go.microsoft.com/fwlink/?linkid=2226877'],
- ['Azure Fundamentals','Idiomas, duración, inscripción y preparación oficial.',base+'certifications/azure-fundamentals/'],
- ...domains.map((d,i)=>[d.name,'Ruta de aprendizaje '+(i+1)+' · Microsoft Learn',source(i)]),
- ['Proyectos guiados','Ejercicios prácticos con Azure. Comprueba los requisitos y costes.','https://learn.microsoft.com/es-es/training/paths/introduction-cloud-infrastructure-apply-azure-skills-guided-projects/'],
- ['Laboratorios de Microsoft Learning','Guías en inglés. Si usas tu suscripción, elimina los recursos creados al acabar.','https://github.com/MicrosoftLearning/AZ-900-Microsoft-Azure-Fundamentals'],
- ['Calculadora de precios','Explora las tarifas actuales de Azure antes de desplegar.','https://azure.microsoft.com/es-es/pricing/calculator/']]
- return `<section class="panel pad"><h2>Microsoft Learn y Azure</h2><p>Los enlaces se abren en otra pestaña. Las preguntas y laboratorios de Aula Studio son originales e independientes.</p>
- ${group(list,([t,d,url])=>`<div class="definition">${external(url,t)}<p>${d}</p></div>`)}</section>`
-}
 
 </script>
 <script>
@@ -860,25 +963,21 @@ function practice(){
  if(!pool.length){$('msg').textContent='Sin preguntas para ese filtro. Cambia la selección.';return}
  start(pool,+$('count').value,0,mode==='mixed')
 }
-const mockFormats={
- 10:{name:'corto',minutes:12,counts:[3,4,3]},
- 40:{name:'completo',minutes:45,counts:[11,16,13]}
-}
 function mockPage(){
  return `<div class="grid">${group(Object.entries(mockFormats),([n,f])=>`
  <section class="panel pad stack"><small class="caps">Simulacro ${f.name}</small>
  <h2>${n} preguntas · ${f.minutes} min</h2>
- <p>${n==='10'?'Diez lecciones distintas de las tres áreas.':'Las tres áreas con el reparto del examen de práctica.'}</p>
+ <p>${n==='10'?'Diez lecciones distintas de todas las áreas.':'Reparto según los pesos del temario.'}</p>
  <div class="note">${group(domains,(d,i)=>`<div class="between"><b>${d.name}</b><span>${f.counts[i]}</span></div>`)}</div>
  ${btn('Iniciar simulacro '+f.name+' '+icon('timer'),'mock('+n+')','primary')}</section>`)}</div>
  <section class="panel pad stack"><h2>Cómo funciona</h2>
  <p>Responde sin pistas. Puedes cambiar respuestas, marcar dudas y navegar entre preguntas. El reloj sigue contando aunque cierres la pestaña. Al agotarse el tiempo se entrega el intento.</p>
  <p>Cada pregunta vale un punto y las de respuesta doble requieren ambos aciertos. Las incompletas cuentan como fallos. Recibirás la corrección al finalizar.</p>
- <small>El porcentaje de acierto no equivale a la puntuación escalada de Microsoft ni predice el aprobado.</small>
- ${link('link','Evaluación oficial '+icon('next'))}</section>
+ <small>El número de preguntas y los formatos son decisiones de práctica. El porcentaje de aciertos no predice el resultado del examen oficial.</small>
+ ${link('link','Recursos oficiales '+icon('next'))}</section>
  ${historyList(true)}`
 }
-function mock(n=40){
+function mock(n=course.full){
  const {counts,minutes}=mockFormats[n]
  const pool=counts.flatMap((count,i)=>{
   const sorted=shuffle(inDomain(i,bank)).sort((a,b)=>(s.last[a.id]?.time||0)-(s.last[b.id]?.time||0))
@@ -1008,7 +1107,7 @@ function results(){
  <p>${list.filter(q=>!ready(r,q)).length} incompletas · ${list.filter(q=>r.flags[q.id]).length} con dudas · ${Math.floor(r.elapsed/60000)} min ${Math.floor(r.elapsed/1000)%60} s</p>
  ${breakdown(list,q=>correct(r,q))}
  <div class="row">${missed.length?btn('Repetir fallos y dudas ('+missed.length+')','retry()','primary'):link('timer','Ir a simulacros','btn primary')}${link('stats','Ver progreso','btn')}</div>
- <small>Porcentaje de práctica. Microsoft utiliza una escala de puntuación distinta.</small></section>
+ <small>Porcentaje de práctica. La puntuación oficial sigue otra escala.</small></section>
  <section class="panel pad"><h2>Corrección explicada</h2>${missed.length?'<label class="row space"><input type="checkbox" onchange="onlyWeak(this.checked)"> Solo fallos y dudas</label>':''}
  ${group(list,(q,i)=>detail(r,q,i))}</section>`
 }
@@ -1044,82 +1143,8 @@ function historyList(mockOnly=false){
 function stats(){
  const list=bank.filter(q=>s.last[q.id])
  return `<div class="panel pad stack"><h2>Aciertos por área</h2><p>Última respuesta en cada pregunta · ${list.length} de ${bank.length} vistas</p>${breakdown(list,q=>s.last[q.id].ok)}
- <div class="tags"><span>${s.done.length}/${lessons.length} lecciones</span><span>${s.labs.length}/3 laboratorios</span><span>${Object.keys(s.memory).length}/${words.length} tarjetas vistas</span></div>
+ <div class="tags"><span>${s.done.length}/${lessons.length} lecciones</span><span>${s.labs.length}/${exercises.length} laboratorios</span><span>${Object.keys(s.memory).length}/${words.length} tarjetas vistas</span></div>
  ${link('review','Ir al repaso '+icon('arrow'))}</div>${recommendation()}${historyList()}`
-}
-
-</script>
-<script>
-'use strict'
-// Laboratorios sin llamadas a Azure. Las tarifas del primero son ficticias.
-const exercises=[
- {
-  title:'Ajusta el gasto de una aplicación',lesson:'meters',icon:'stats',domain:0,
-  task:'El portal de una academia requiere 2 instancias durante 160 horas de clase al mes. Fuera de ese horario puedes desasignarlas. Conserva los discos todo el mes, respeta un límite de 55 € y configura un aviso al 80 %.',
-  model:'Tarifas ficticias de este ejercicio. Cada VM cuesta 0,10 €/h asignada y su disco persistente 8 €/mes. Mes simulado de 720 h. El presupuesto no apaga las máquinas.',
-  inputs:[['Instancias','1','2','3'],['Horario de VM','Siempre asignada','Apagada en el SO fuera de clase','Desasignada fuera de clase'],['Discos','Eliminar tras cada clase','Conservar el mes completo'],['Aviso de presupuesto','Sin aviso','44 €','55 €']],
-  eval([n,h,d,b]){
-   const hours=h===2?160:720,compute=(n+1)*hours*.1,disks=(n+1)*(d?8:0),cost=compute+disks
-   return [`Cómputo ${compute.toFixed(2)} € + discos ${disks} € = ${cost.toFixed(2)} € / mes`,[
-    [n>=1,'Cubres la demanda simultánea.','Con una sola instancia no cubres las dos que exige el portal.'],
-    [d,'Los datos persisten entre clases.','No elimines el almacenamiento que debe conservar los datos.'],
-    [cost<=55,'Gasto dentro del objetivo.','Reduce las horas asignadas o la capacidad sobrante. Apagar el sistema no desasigna la VM.'],
-    [b===1,'El aviso se activa en el 80 % de 55 €.','El aviso debe adelantarse al límite. Multiplica el presupuesto por 0,8.']]]
-  },
-  end:'Las VM desasignadas dejan de generar cómputo de pago por uso. Los discos persisten y se facturan. El aviso llegará antes de superar el presupuesto.'
- },
- {
-  title:'Protege el archivo de auditoría',lesson:'redund',icon:'layers',domain:1,
-  task:'Diseña el almacenamiento de informes que deben poder leerse en segundos durante 150 días. Hay pocas lecturas. Elige el nivel en línea de menor coste de capacidad habitual. Los datos no pueden salir de la región y deben tolerar la caída de una zona. La aplicación solo debe entrar desde su VNet por IP privada.',
-  model:'Cuenta estándar GPv2 y región compatibles. El DNS privado ya está configurado. Considera que cada informe se consulta una vez y que prima el coste de capacidad.',
-  inputs:[['Nivel del blob','Hot','Cool','Cold','Archive'],['Redundancia','LRS','ZRS','GRS','GZRS'],['Ruta de acceso','Punto público','Punto privado en la VNet'],['Red pública','Habilitada para todos','Deshabilitada']],
-  eval([t,r,p,a]){
-   return [`${['Hot','Cool','Cold','Archive'][t]} · ${['1 ubicación','3 zonas','2 regiones','Zonas + región secundaria'][r]} · ${p?'IP privada':'IP pública'}`,[
-    [t===2,'El nivel frío sigue en línea y los 150 días superan la referencia de 90 días.',t===3?'Archive requiere rehidratar los datos antes de leer.':'Hay un nivel en línea con menor coste habitual de capacidad para este patrón.'],
-    [r===1,'Las copias síncronas se reparten entre zonas de la región.',r===0?'Una ubicación no basta ante un fallo de zona.':'La copia geográfica saca los datos de la región.'],
-    [p,'El punto privado proporciona la IP en la VNet.','Necesitas una interfaz privada dentro de la red.'],
-    [a,'La ruta pública está deshabilitada.','Crear un punto privado por sí solo no desactiva el acceso público.']]]
-  },
-  end:'La redundancia mejora la disponibilidad. Para recuperarte de borrados accidentales, evalúa además versionado o eliminación temporal.'
- },
- {
-  title:'Delega sin perder el control',lesson:'govern',icon:'shield',domain:2,
-  task:'La consultora solo necesita leer la configuración del grupo rg-app. Los desarrolladores actuales podrán editar los recursos, pero deben evitar el borrado accidental del grupo. En toda la suscripción hay que impedir despliegues nuevos fuera de regiones aprobadas.',
-  model:'El grupo y la suscripción ya existen. El requisito se limita al plano de administración. No hay otras asignaciones de acceso para la consultora.',
-  inputs:[['Rol de la consultora','Propietario','Colaborador','Lector'],['Ámbito del rol','Suscripción','Grupo rg-app','Solo una VM'],['Protección de rg-app','Sin bloqueo','ReadOnly','CanNotDelete'],['Directiva de ubicación en la suscripción','Sin regla','Audit','Deny']],
-  eval([role,scope,lock,policy]){
-   return [`Prueba de edición del equipo · ${lock===1?'Bloqueada':'Permitida'} / Despliegue en región no aprobada · ${policy===2?'Denegado':'Permitido'}`,[
-    [role===2,'Solo puede leer configuración.','El rol permite escribir. Elimina privilegios que no necesita.'],
-    [scope===1,'La asignación cubre el grupo exacto.',scope===0?'Una asignación en la suscripción se hereda en otros grupos.':'El permiso en una VM no alcanza a los demás recursos del grupo.'],
-    [lock===2,'Se permiten cambios, pero el grupo está protegido contra eliminación.',lock===1?'ReadOnly impide también la edición que necesita el equipo.':'Sin bloqueo hay riesgo de eliminación accidental.'],
-    [policy===2,'Policy rechaza las nuevas implementaciones no conformes.','Auditar aporta visibilidad. Para impedir una operación necesitas un efecto de denegación.']]]
-  },
-  end:'Se han usado tres controles complementarios. RBAC regula quién puede actuar, el bloqueo previene accidentes y Policy limita las configuraciones aceptadas.'
- }
-]
-function labs(){
- const lab=exercises.find((_,i)=>String(i)===sub)
- if(!lab)return `<div class="panel pad"><h2>Laboratorio local</h2><p>Resuelve tres encargos cambiando la configuración y observa el resultado. Todo ocurre en el navegador, sin suscripción ni gastos de Azure.</p>
- ${group(exercises,(x,i)=>link('lab/'+i,`${box(x.icon,i)}<div class="grow"><small>Laboratorio ${pad(i+1)} · ${s.labs.includes(i)?'Completado':'Pendiente'}</small><h3>${x.title}</h3></div>${icon('next')}`,'line'))}</div>`
- return `<section class="panel pad stack">${link('lab',icon('back')+' Laboratorios')}
- <h2>${lab.title}</h2><p>${lab.task}</p><small>${lab.model}</small>
- <div class="grid">${group(lab.inputs,([name,...options],i)=>`<label>${name}<select id="lab${i}" onchange="previewLab()">${group(options,o=>'<option>'+o+'</option>')}</select></label>`)}</div>
- <div class="note" id="simulation" aria-live="polite">${lab.eval([0,0,0,0])[0]}</div>
- <div class="row">${btn('Comprobar diseño','previewLab(true)','primary')}${link('lesson/'+lab.lesson,'Consultar teoría')}</div>
- <div id="report" aria-live="polite"></div></section>`
-}
-function previewLab(check=false){
- const lab=exercises[+sub]
- const [result,checks]=lab.eval(lab.inputs.map((x,i)=>$('lab'+i).selectedIndex))
- $('simulation').textContent=result
- $('report').innerHTML=''
- if(!check)return
- const ok=checks.every(c=>c[0])
- if(ok&&!s.labs.includes(+sub)){s.labs.push(+sub);save()}
- $('report').innerHTML=`<h3>${ok?'Laboratorio completado':'Ajusta el diseño y vuelve a probar'}</h3>
- ${group(checks,([valid,pass,fail])=>`<div class="line ${valid?'good':'bad'}">${icon(valid?'check':'cross')}${valid?pass:fail}</div>`)}
- ${ok?'<p>'+lab.end+'</p>'+link('lab','Volver a laboratorios '+icon('arrow'),'btn space'):''}`
- $('report').scrollIntoView({block:'nearest'})
 }
 
 </script>

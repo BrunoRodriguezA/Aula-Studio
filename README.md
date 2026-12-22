@@ -4,6 +4,12 @@ Abre [index.html](index.html) en un navegador para elegir curso. La versión loc
 
 El progreso se guarda en el almacenamiento local del navegador, con una clave por curso. No se sincroniza entre dispositivos. Los navegadores pueden gestionar de forma diferente el almacenamiento de los archivos locales. El modo privado o borrar los datos del navegador puede eliminar el historial.
 
+## Preparación de Cisco CCNA
+
+El [curso CCNA](CCNA-Study/index.html) y su [versión portátil](CCNA-Offline.html) siguen el [temario 200-301 v1.1](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf). Cisco mantiene esta versión hasta el 2 de febrero de 2027. Para citas desde el 3 de febrero consulta los [objetivos v2.0](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf). El curso aún no cubre toda la v2.0.
+
+Las 36 lecciones incluyen 144 tarjetas y 156 preguntas originales. El simulacro largo consta de 100 preguntas de práctica en 120 minutos. Reparte 20, 20, 25, 10, 15 y 10 entre los seis dominios. Alterna los seis laboratorios del navegador con las guías de VLAN y OSPF para Packet Tracer. Complementa el estudio con las [preguntas de Cisco](https://learningnetwork.cisco.com/s/article/200-301-ccna-practice) y [Cisco Exam Review](https://u.cisco.com/exams/cisco-exam-review-ccna-4525).
+
 ## Preparación de AZ-900
 
 1. Empieza por el test rápido para identificar temas débiles o sigue las lecciones en orden. Marca los aciertos dudosos para revisarlos.
@@ -16,14 +22,15 @@ Las 128 preguntas son casos de práctica propios. El reparto de los simulacros s
 
 ## Simulacros cortos
 
-En ambos cursos puedes elegir 10 preguntas de temas distintos en 12 minutos con corrección al finalizar. Azure incluye 3 de conceptos, 4 de arquitectura y 3 de gobernanza. CC incluye 2 de cada uno de sus 5 dominios. Al elegir las preguntas se da prioridad a las que aún no hayas visto y después a las que lleves más tiempo sin responder.
+En los tres cursos puedes elegir 10 preguntas de temas distintos en 12 minutos con corrección al finalizar. CCNA incluye 2, 2, 2, 1, 2 y 1 por dominio. Azure incluye 3 de conceptos, 4 de arquitectura y 3 de gobernanza. CC incluye 2 de cada uno de sus 5 dominios. Se priorizan las preguntas que aún no hayas visto y después las que lleves más tiempo sin responder.
 
 ## Estructura y ampliaciones
 
 - `studio/courses.js` registra las entradas del catálogo. Añade una ficha con identificador único, etiquetas, icono, ruta y descripción por curso. Revisa las cifras de la ficha al ampliar un banco.
 - `studio/base.css`, `ui.js` y `art.js` contienen los estilos, iconos e ilustraciones comunes. Los cursos nuevos pueden reutilizarlos mediante rutas relativas.
 - `AZ-900-Study/content.js` contiene lecciones, módulos oficiales, preguntas y explicaciones. Mantén estables los identificadores y el orden de las opciones originales para conservar las referencias de intentos anteriores.
-- `AZ-900-Study/app.js` contiene la navegación, el glosario y las tarjetas. `maps.js`, `quiz.js` y `labs.js` gestionan esquemas, sesiones y laboratorios. Usa una clave propia de almacenamiento por curso.
+- `studio/engine.js` y `studio/quiz.js` gestionan la navegación, el glosario, las tarjetas y las sesiones de Azure y CCNA. Cada curso configura sus recursos, clave de progreso, esquemas, simulacros y laboratorios en su carpeta.
+- Genera el HTML de CCNA con `python CCNA-Study/build.py` y comprueba el curso con `python tests/test_ccna.py`.
 - Genera la copia portátil después de cada cambio con `python AZ-900-Study/build.py` desde la raíz. CC conserva su propio generador. El catálogo añade el parámetro `?aula=1` para activar el retorno desde CC.
 - Ejecuta `python tests/test_studio.py` con Playwright para Python y Microsoft Edge instalados. Las pruebas usan un perfil aislado sin conexión.
 

@@ -30,6 +30,18 @@ button.primary:hover:not(:disabled),.btn.primary:hover{background:#123bb5;color:
 .intro p{font-size:17px}
 .course{overflow:hidden;--ac:var(--blue);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
 .course.cc{--ac:var(--green)}
+.course.net{--ac:var(--purple)}
+.net .cover,.net .hero{background:radial-gradient(ellipse at 80% 115%,#9971ff,transparent 58%),linear-gradient(115deg,#231559,#6133bf)}
+.catalog .wrap{width:min(1210px,93%)}
+@media(min-width:970px){
+ #courses{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ #courses .courseBody{padding:22px}
+ #courses h2{font-size:clamp(20px,1.8vw,25px)}
+ #courses .tags{gap:5px}
+ #courses .tags span{font-size:11px;padding:5px 6px}
+ #courses .code{top:12px;left:12px;font-size:11px}
+ #courses .cover .art{left:1%;top:4%;height:96%}
+}
 .course:hover{transform:translateY(-3px);box-shadow:0 12px 30px #152b5418}
 .cover,.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 115%,#507bff,transparent 58%),linear-gradient(115deg,#102563,#204ad6)}
 .cc .cover{background:radial-gradient(ellipse at 80% 115%,#15bca9,transparent 58%),linear-gradient(115deg,#04303c,#027973)}
