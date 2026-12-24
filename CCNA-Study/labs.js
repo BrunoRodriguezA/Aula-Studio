@@ -34,7 +34,7 @@ const exercises=[
   solution:[1,2,1,0],why:['GET recupera una representación.','Los corchetes delimitan la lista.','Las posiciones comienzan en cero.','false está escrito sin comillas, por lo que es un booleano.'],
   hint:'Primero identifica la operación HTTP. Después distingue entre llaves y corchetes y observa las comillas.'}
 ]
-function newSubnet(){
+function basicSubnet(){
  const bits=25+Math.floor(Math.random()*6),size=2**(32-bits)
  const host=Math.floor(Math.random()*256/size)*size+1+Math.floor(Math.random()*(size-2))
  const {network,end}=subnetInfo(host,bits)
@@ -92,22 +92,23 @@ function labs(){
  const x=exercises[i]
  challenge=i===0?newSubnet():x
  return `<section class="panel pad stack">${link('lab',icon('back')+' Laboratorios')}
- <h2>${x.title}</h2><p>${x.goal}</p><pre class="console">${challenge.trace}</pre>
+ <h2>${x.title}</h2>${i===0?`<label>Dificultad<select id="difficulty" onchange="subnetLevel=+this.value;render(false)">${group(['Básica · último octeto','Intermedia · IPv4, máscara y gateway','Avanzada · VLSM'],(t,k)=>'<option value="'+k+'" '+(subnetLevel===k?'selected':'')+'>'+t+'</option>')}</select></label>`:''}
+ <p>${challenge.goal||x.goal}</p><pre class="console">${challenge.trace}</pre>
  <div class="grid">${group(challenge.fields,([name,...opts],j)=>`<label>${name}
- ${i===0?`<input id="f${j}" inputmode="numeric" maxlength="3" placeholder="0–255">`:`<select id="f${j}"><option value="">Selecciona…</option>${group(opts,(op,k)=>'<option value="'+k+'">'+op+'</option>')}</select>`}</label>`)}</div>
- <details><summary>Ver pista</summary><p>${x.hint}</p></details>
+ ${!opts.length?`<input id="f${j}" inputmode="${subnetLevel?'text':'numeric'}" maxlength="${subnetLevel?15:3}" placeholder="${subnetLevel?(name.includes('CIDR')?'24':'x.x.x.x'):'0–255'}">`:`<select id="f${j}"><option value="">Selecciona…</option>${group(opts,(op,k)=>'<option value="'+k+'">'+op+'</option>')}</select>`}</label>`)}</div>
+ <details><summary>Ver pista</summary><p>${challenge.hint||x.hint}</p></details>
  <div class="row">${btn('Comprobar','verifyLab()','primary')}${i===0?btn('Otra subred','render()'):''}${link('lesson/'+x.lesson,'Consultar teoría')}</div>
  <div id="report" aria-live="polite"></div>${packetTracer(i)}</section>`
 }
 function verifyLab(){
  const i=+sub,answers=challenge.solution.map((_,j)=>$('f'+j).value.trim())
- if(answers.some(value=>!/^\d+$/.test(value)||Number(value)>255)){
-  $('report').textContent='Completa los cuatro campos con valores válidos antes de comprobar.'
+ if(answers.some(value=>!value)){
+  $('report').textContent='Completa todos los campos antes de comprobar.'
   return
  }
- const checks=answers.map((value,j)=>Number(value)===challenge.solution[j])
+ const checks=answers.map((value,j)=>value===String(challenge.solution[j]))
  const ok=checks.every(Boolean)
  if(ok&&!s.labs.includes(i)){s.labs.push(i);save()}
- $('report').innerHTML='<h3>'+(ok?'Laboratorio completado':checks.filter(Boolean).length+' de 4 · Revisa los pasos')+'</h3>'+group(checks,(pass,j)=>`<div class="line ${pass?'good':'bad'}">${icon(pass?'check':'cross')} ${challenge.why[j]}</div>`)+(ok?link('lab','Volver a laboratorios '+icon('arrow'),'btn'):'')
+ $('report').innerHTML='<h3>'+(ok?'Laboratorio completado':checks.filter(Boolean).length+' de '+checks.length+' · Revisa los pasos')+'</h3>'+group(checks,(pass,j)=>`<div class="line ${pass?'good':'bad'}">${icon(pass?'check':'cross')} ${challenge.why[j]}</div>`)+(ok?link('lab','Volver a laboratorios '+icon('arrow'),'btn'):'')
  $('report').scrollIntoView({block:'nearest'})
 }

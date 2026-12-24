@@ -8,7 +8,7 @@ El progreso se guarda en el almacenamiento local del navegador, con una clave po
 
 El [curso CCNA](CCNA-Study/index.html) y su [versión portátil](CCNA-Offline.html) siguen el [temario 200-301 v1.1](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301-CCNA-v1.1.pdf). Cisco mantiene esta versión hasta el 2 de febrero de 2027. Para citas desde el 3 de febrero consulta los [objetivos v2.0](https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf). El curso aún no cubre toda la v2.0.
 
-Las 36 lecciones incluyen 144 tarjetas y 156 preguntas originales. El simulacro largo consta de 100 preguntas de práctica en 120 minutos. Reparte 20, 20, 25, 10, 15 y 10 entre los seis dominios. Alterna los seis laboratorios del navegador con las guías de VLAN y OSPF para Packet Tracer. Complementa el estudio con las [preguntas de Cisco](https://learningnetwork.cisco.com/s/article/200-301-ccna-practice) y [Cisco Exam Review](https://u.cisco.com/exams/cisco-exam-review-ccna-4525).
+Las 36 lecciones incluyen 144 tarjetas y 430 preguntas bilingües. Consulta la [auditoría de objetivos](CCNA-Study/AUDITORIA.md). En Practicar y Simulacros puedes elegir idioma. Mi progreso separa lectura y dominio estimado y permite exportar e importar una copia JSON. El simulacro largo consta de 100 preguntas de práctica en 120 minutos. Reparte 20, 20, 25, 10, 15 y 10 entre los seis dominios. Alterna los seis laboratorios del navegador con las guías de VLAN y OSPF para Packet Tracer. Complementa el estudio con las [preguntas de Cisco](https://learningnetwork.cisco.com/s/article/200-301-ccna-practice) y [Cisco Exam Review](https://u.cisco.com/exams/cisco-exam-review-ccna-4525).
 
 ## Preparación de AZ-900
 
