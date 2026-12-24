@@ -2,10 +2,12 @@ const source=i=>domains[i].url
 const course={
  key:'aula-ccna-301-v11',code:'CCNA 200-301',name:'Cisco CCNA',icon:'network',
  art:'net',full:100,ref:'Temario de Cisco',
+ mockOptions:()=>`<section class="panel pad">${languageSelect()}</section>`,
+ practiceOptions,practiceFilter,progressPanel,
  extra:()=>`<div class="notice"><b>200-301 · v1.1</b>
- <p>Esta versión se examina hasta el 2 de febrero de 2027. Para citas posteriores consulta los cambios de la v2.0.</p>
+ <p>Examen objetivo · 1 de febrero de 2027. Esta versión se examina hasta el 2 de febrero de 2027. Para citas posteriores consulta los cambios de la v2.0.</p>
  ${link('link','Fechas y recursos '+icon('next'))}</div>
- <div class="notice"><b>Práctica de subnetting</b><p>Calcula la red, el broadcast y el rango de hosts de una IPv4 al azar.</p>
+ <div class="notice"><b>Práctica de subnetting</b><p>Practica IPv4, máscaras, gateways y VLSM en tres niveles.</p>
  ${link('lab/0','Resolver una subred '+icon('arrow'))}</div>`
 }
 function resources(){

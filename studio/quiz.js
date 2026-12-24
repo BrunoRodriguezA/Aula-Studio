@@ -7,6 +7,7 @@ const score=r=>items(r).filter(q=>correct(r,q)).length
 function setup(){
  return `<section class="panel pad stack"><h2>Configura tu test</h2><p>${bank.length} preguntas originales. Recibirás una explicación al responder. Marca las dudas aunque hayas acertado.</p>
  <div class="grid">${areaSelect(Number(sub))}<label>Preguntas<select id="count">${group([5,10,15,20,30,40],n=>`<option ${n===10?'selected':''}>${n}</option>`)}</select></label></div>
+ ${course.practiceOptions?.()||''}
  <label>Selección<select id="mode"><option value="mixed">Primero fallos y dudas, después nuevas</option><option value="new">Solo nuevas</option><option value="all">Aleatoria</option><option value="pair">Respuesta doble</option></select></label>
  <div class="row">${btn('Empezar test '+icon('arrow'),'practice()','primary')}${link('review','Revisar pendientes','btn')}</div>
  <small id="msg" role="status">Si hay menos preguntas disponibles, se incluirán todas las que encajen.</small></section>
@@ -14,12 +15,12 @@ function setup(){
 }
 function practice(){
  const mode=$('mode').value
- const pool=inDomain(+$('area').value,bank).filter(q=>mode==='new'?!s.last[q.id]:mode!=='pair'||q.answers.length===2)
+ const pool=inDomain(+$('area').value,bank).filter(q=>!course.practiceFilter||course.practiceFilter(q)).filter(q=>mode==='new'?!s.last[q.id]:mode!=='pair'||q.answers.length===2)
  if(!pool.length){$('msg').textContent='Sin preguntas para ese filtro. Cambia la selección.';return}
- start(pool,+$('count').value,0,mode==='mixed')
+ start(pool,+$('count').value,0,mode==='mixed',$('language')?.value)
 }
 function mockPage(){
- return `<div class="grid">${group(Object.entries(mockFormats),([n,f])=>`
+ return `${course.mockOptions?.()||''}<div class="grid">${group(Object.entries(mockFormats),([n,f])=>`
  <section class="panel pad stack"><small class="caps">Simulacro ${f.name}</small>
  <h2>${n} preguntas · ${f.minutes} min</h2>
  <p>${n==='10'?'Diez lecciones distintas de todas las áreas.':'Reparto según los pesos del temario.'}</p>
@@ -47,26 +48,26 @@ function mock(n=course.full){
   }
   return picks
  })
- start(pool,n,minutes,false)
+ start(pool,n,minutes,false,$('language')?.value)
 }
 let pendingStart
-function start(pool,n,minutes=0,focus=true){
+function start(pool,n,minutes=0,focus=true,language){
  const sorted=shuffle(pool)
  const priority=q=>weak(q)?0:!s.last[q.id]?1:2
  if(focus)sorted.sort((a,b)=>priority(a)-priority(b))
  const ids=shuffle(sorted.slice(0,n)).map(q=>q.id)
  if(!ids.length)return
- pendingStart={ids,minutes}
+ pendingStart={ids,minutes,language}
  if(s.run){
   modal('Hay una sesión abierta',`<p>Al empezar otra perderás el intento sin finalizar. El historial de sesiones terminadas se conserva.</p><div class="row space">${link('quiz','Continuar sesión','btn primary')}${btn('Descartar y empezar','begin()')}</div>`);return
  }
  begin()
 }
 function begin(){
- const {ids,minutes}=pendingStart
+ const {ids,minutes,language}=pendingStart
  const order=Object.fromEntries(ids.map(id=>[id,shuffle(byId[id].options.map((_,i)=>i))]))
  const start=today()
- s.run={ids,mock:minutes>0,order,index:0,picks:{},flags:{},checked:{},start,end:minutes?start+minutes*60000:null}
+ s.run={ids,language,mock:minutes>0,order,index:0,picks:{},flags:{},checked:{},start,end:minutes?start+minutes*60000:null}
  save();go('quiz')
 }
 function tick(){
@@ -88,18 +89,21 @@ function questionPage(){
  ${r.mock?'<b class="clock">'+icon('timer')+' <span id="time"></span></b>':link('home','Guardar y salir')}</div>
  ${meter(i+1,r.ids.length)}
  <div class="between"><span class="caps">${q.answers.length===1?'Elige una opción':'Elige dos opciones'}</span>${btn(icon('flag')+(flag?'Con dudas':'Marcar duda'),'flagQuestion()',flag?'on':'','aria-pressed="'+flag+'" id="flag"')}</div>
- <h2>${q.prompt}</h2><div class="choices" id="choices">${choices(r,q)}</div>
+ <h2>${r.language==='en'?q.en:q.prompt}</h2><div class="choices" id="choices">${choices(r,q)}</div>
  ${checked?feedback(r,q):''}
  <div class="row controls">
  ${r.mock?btn(icon('back')+' Anterior','jump('+(i-1)+')','',!i?'disabled':'')+btn(icon('home')+' Revisar','overview()')+btn(last?'Entregar':'Siguiente '+icon('arrow'),last?'overview()':'jump('+(i+1)+')','primary'):
  checked?btn(last?'Ver resultados':'Siguiente '+icon('arrow'),last?'finish(false)':'jump('+(i+1)+')','primary'):btn('Comprobar','check()','primary','id="check" '+(ready(r,q)?'':'disabled'))}
  </div></section>`
 }
+function questionOption(r,q,j){
+ return r.language==='en'&&q.enOptions?q.enOptions[j]:q.options[j]
+}
 function choices(r,q){
  return group(r.order[q.id],(j,k)=>{
   const checked=r.checked[q.id],picked=picks(r,q).includes(j),ok=q.answers.includes(j)
   const cls=checked?(ok?'right':picked?'wrong':''):picked?'on':''
-  return btn('<b class="letter">'+String.fromCharCode(65+k)+'</b><span class="grow">'+q.options[j]+'</span>'+(checked&&ok?icon('check'):checked&&picked?icon('cross'):picked?icon('check'):''),'choose('+j+')','option '+cls,'id="pick'+j+'" aria-pressed="'+picked+'" '+(checked?'disabled':''))
+  return btn('<b class="letter">'+String.fromCharCode(65+k)+'</b><span class="grow">'+questionOption(r,q,j)+'</span>'+(checked&&ok?icon('check'):checked&&picked?icon('cross'):picked?icon('check'):''),'choose('+j+')','option '+cls,'id="pick'+j+'" aria-pressed="'+picked+'" '+(checked?'disabled':''))
  })
 }
 function choose(j){
@@ -127,12 +131,12 @@ function check(){
 function feedback(r,q){
  const ok=correct(r,q)
  return `<div class="stack" id="feedback" role="status"><div class="note ${ok?'right':'wrong'}"><b>${ok?'Respuesta correcta':'Conviene repasarlo'}</b>
- ${group(q.answers,j=>`<p><strong>${q.options[j]}.</strong> ${q.why[j]}</p>`)}</div>
- ${group(picks(r,q).filter(j=>!q.answers.includes(j)),j=>`<p><b>${q.options[j]}.</b> ${q.why[j]}</p>`)}
+ ${group(q.answers,j=>`<p><strong>${questionOption(r,q,j)}.</strong> ${q.why[j]}</p>`)}</div>
+ ${group(picks(r,q).filter(j=>!q.answers.includes(j)),j=>`<p><b>${questionOption(r,q,j)}.</b> ${q.why[j]}</p>`)}
  <details><summary>Comparar todas las opciones</summary>${explanation(r,q)}</details></div>`
 }
 function explanation(r,q){
- return group(r.order[q.id],j=>`<div class="definition"><b class="${q.answers.includes(j)?'good':picks(r,q).includes(j)?'bad':''}">${q.answers.includes(j)?'✓ ':''}${q.options[j]}${picks(r,q).includes(j)?' · Tu elección':''}</b><p>${q.why[j]}</p></div>`)+link('lesson/'+q.lesson,'Estudiar '+lesson(q.lesson).title+' '+icon('next'))
+ return group(r.order[q.id],j=>`<div class="definition"><b class="${q.answers.includes(j)?'good':picks(r,q).includes(j)?'bad':''}">${q.answers.includes(j)?'✓ ':''}${questionOption(r,q,j)}${picks(r,q).includes(j)?' · Tu elección':''}</b><p>${q.why[j]}</p></div>`)+link('lesson/'+q.lesson,'Estudiar '+lesson(q.lesson).title+' '+icon('next'))
 }
 function overview(){
  const r=s.run,missing=items(r).filter(q=>!ready(r,q)).length
@@ -152,7 +156,7 @@ function finish(expired){
 }
 function detail(r,q,i){
  const ok=correct(r,q)
- return `<details class="answer" data-weak="${!ok||!!r.flags[q.id]}"><summary><span class="${ok?'good':'bad'}">${i+1} · ${ok?'Acierto':ready(r,q)?'Fallo':'Incompleta'}${r.flags[q.id]?' · Con dudas':''}</span><br>${q.prompt}</summary>${explanation(r,q)}</details>`
+ return `<details class="answer" data-weak="${!ok||!!r.flags[q.id]}"><summary><span class="${ok?'good':'bad'}">${i+1} · ${ok?'Acierto':ready(r,q)?'Fallo':'Incompleta'}${r.flags[q.id]?' · Con dudas':''}</span><br>${r.language==='en'?q.en:q.prompt}</summary>${explanation(r,q)}</details>`
 }
 function results(){
  const r=s.history.find(h=>String(h.id)===sub)
@@ -169,7 +173,7 @@ function results(){
 function onlyWeak(on){for(const el of document.querySelectorAll('.answer'))el.hidden=on&&el.dataset.weak==='false'}
 function retry(){
  const r=s.history.find(h=>String(h.id)===sub)
- start(items(r).filter(q=>!correct(r,q)||r.flags[q.id]),r.ids.length)
+ start(items(r).filter(q=>!correct(r,q)||r.flags[q.id]),r.ids.length,0,true,r.language)
 }
 function breakdown(list,ok){
  return group(domains,(d,i)=>{
@@ -199,5 +203,5 @@ function stats(){
  const list=bank.filter(q=>s.last[q.id])
  return `<div class="panel pad stack"><h2>Aciertos por área</h2><p>Última respuesta en cada pregunta · ${list.length} de ${bank.length} vistas</p>${breakdown(list,q=>s.last[q.id].ok)}
  <div class="tags"><span>${s.done.length}/${lessons.length} lecciones</span><span>${s.labs.length}/${exercises.length} laboratorios</span><span>${Object.keys(s.memory).length}/${words.length} tarjetas vistas</span></div>
- ${link('review','Ir al repaso '+icon('arrow'))}</div>${recommendation()}${historyList()}`
+ ${link('review','Ir al repaso '+icon('arrow'))}</div>${course.progressPanel?.()||''}${recommendation()}${historyList()}`
 }

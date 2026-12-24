@@ -1,11 +1,11 @@
-"""Pruebas locales. Requiere Playwright y Edge."""
-from pathlib import Path
+"""Pruebas locales. Requiere Playwright y Chromium o Edge."""
 from playwright.sync_api import sync_playwright
+from local_browser import BASE, launch, local_files
 
-ROOT = Path(__file__).resolve().parents[1]
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(channel="msedge")
+    browser = launch(pw)
     p = browser.new_page(viewport={"width": 1366, "height": 850}, offline=True)
+    local_files(p)
     p.set_default_timeout(4000)
     errors = []
     p.on("pageerror", lambda error: errors.append(str(error)))
@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     def layout():
         assert ev("document.documentElement.scrollWidth <= innerWidth"), p.url
 
-    p.goto((ROOT/"index.html").as_uri())
+    p.goto(BASE+"index.html")
     click(".cc")
     p.wait_for_selector("#view .hero")
     ev("go(3)")
@@ -159,7 +159,7 @@ with sync_playwright() as pw:
     click("#modal .courses")
     p.wait_for_selector(".az")
     layout()
-    p.goto((ROOT/"AZ-900-Offline.html").as_uri())
+    p.goto(BASE+"AZ-900-Offline.html")
     assert ev("portable && bank.length===128 && !document.querySelector('.courses')")
     click(".hero .btn")
     p.wait_for_selector(".prose")

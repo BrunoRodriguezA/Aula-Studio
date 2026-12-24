@@ -20,5 +20,6 @@ html = html.replace('<html lang="es">', '<html lang="es" data-portable>')
 html = re.sub(r'<link rel="stylesheet" href="([^"]+)">|<script src="([^"]+)"></script>', inline, html)
 assert "<script src=" not in html and "<link rel=" not in html
 out = course.parent / "CCNA-Offline.html"
-out.write_text(html, encoding="utf-8")
+# Mantén los finales de línea de la copia portátil en cualquier plataforma.
+out.write_bytes(html.replace("\n", "\r\n").encode("utf-8"))
 print(out)

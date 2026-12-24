@@ -1,15 +1,16 @@
-"""Pruebas del curso CCNA, en un perfil temporal de Edge."""
+"""Pruebas del curso CCNA, en un perfil temporal de Chromium o Edge."""
 import ipaddress
 import re
 import sys
-from pathlib import Path
 from playwright.sync_api import sync_playwright
+from local_browser import BASE, launch, local_files
 
-root = Path(__file__).resolve().parents[1]
-base = sys.argv[1] if len(sys.argv)>1 else root.as_uri()+'/'
+base = sys.argv[1] if len(sys.argv)>1 else BASE
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(channel="msedge")
-    p = browser.new_page(viewport={"width":390,"height":844}, offline=base.startswith('file:'))
+    browser = launch(pw)
+    p = browser.new_page(viewport={"width":390,"height":844}, offline=base==BASE or base.startswith('file:'))
+    if base == BASE:
+        local_files(p)
     p.set_default_timeout(8000)
     errors = []
     p.on('pageerror',lambda e: errors.append(str(e)))
@@ -24,9 +25,9 @@ with sync_playwright() as pw:
     p.goto(base+'index.html')
     click('.course.net')
     p.wait_for_selector('.hero')
-    assert ev('[lessons.length,words.length,bank.length,exercises.length]')==[36,144,156,6]
+    assert ev('[lessons.length,words.length,bank.length,exercises.length]')==[36,144,430,6]
     assert ev('bank.every(q=>q.prompt&&q.options.length===4&&new Set(q.options).size===4&&q.why.length===4&&q.why.every(Boolean)&&q.answers.every(j=>q.options[j]))')
-    assert ev('new Set(bank.map(q=>q.prompt)).size===156 && new Set(bank.map(q=>q.id)).size===156')
+    assert ev('new Set(bank.map(q=>q.prompt)).size===430 && new Set(bank.map(q=>q.id)).size===430')
     assert ev('bank.filter(q=>q.answers.length===2).length===12')
     assert ev('lessons.every(l=>l.terms.length===4&&l.terms.every(t=>t.length===3&&t.every(Boolean)))')
     click('.hero .btn')
@@ -98,7 +99,7 @@ with sync_playwright() as pw:
     assert ev("s.done.length===0 && s.history.length===0 && bank.length===128")
     p.goto(base+'CCNA-Offline.html')
     p.wait_for_selector('.hero')
-    assert ev('portable && bank.length===156')
+    assert ev('portable && bank.length===430')
     assert not errors,errors
     print('CCNA · Simulacros, repaso, progreso independiente y HTML portátil OK')
     browser.close()

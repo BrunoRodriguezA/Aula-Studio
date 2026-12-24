@@ -15,3 +15,6 @@ body.net{--blue:#6336cb;--soft:#efeafd}
 .net input[type=range]{padding:0;accent-color:var(--blue)}
 .net .hero h2,.net .flash h2{overflow-wrap:anywhere}
 @media(max-width:740px){.net .heroBody{width:64%}.net .hero h2{font-size:22px}.net .domain h3{overflow-wrap:anywhere}.net .console{font-size:12px}.net .note{overflow-wrap:anywhere}}
+.net .quiz h2,.net .answer summary{white-space:pre-line;overflow-wrap:anywhere}
+.net .option,.net .definition,.net .diagram,.net .prose{overflow-wrap:anywhere}
+.net input[type=file]{max-width:100%;min-width:0}

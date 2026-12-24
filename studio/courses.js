@@ -2,7 +2,7 @@
 const courses=[
  {id:'net',code:'CCNA',issuer:'Cisco',title:'CCNA 200-301',url:'CCNA-Study/index.html',icon:'network',
   info:'Redes IP, switching, routing, seguridad y automatización. Temario v1.1.',
-  tags:['6 dominios','156 preguntas','6 laboratorios']},
+  tags:['6 dominios','430 preguntas','6 laboratorios']},
  {id:'az',code:'AZ-900',issuer:'Microsoft',title:'Azure Fundamentals',url:'AZ-900-Study/index.html',icon:'cloud',
   info:'Conceptos de la nube, arquitectura, servicios y gobernanza de Microsoft Azure.',
   tags:['3 áreas','128 preguntas','3 laboratorios']},
